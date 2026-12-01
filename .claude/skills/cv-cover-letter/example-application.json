@@ -1,0 +1,12 @@
+{
+  "company": "Example Co",
+  "role": "Senior Frontend Engineer, Design Systems",
+  "greeting": "Dear {company} hiring team,",
+  "cover": [
+    "I'm applying for the {role} role. For seven years I've built the shared foundations of one React and TypeScript product: its monorepo, its component library, and the templates and standards other engineers build on.",
+    "At MarketMuse I maintained our Create React App product at scale and moved it into an Nx monorepo one feature at a time, with isomorphic base packages that work under both SSR and React Server Components. I built our Storybook component library and the shared packages for styles, i18n and access control that every app used. I made the app faster by splitting heavy features into their own chunks and cutting needless re-renders, and later led our upgrade to React 18.",
+    "Outside work I designed the design system for Brew Map, my app for finding craft beverage spots. One token file feeds its light and dark themes, map styling and third-party sign-in screens. Its design rules live in the repo, so AI coding agents build to the same system I do.",
+    "Tooling decides how fast every team moves. Our CI only builds, tests and deploys what a change affects, and a service template I built took new APIs from weeks to a day. I write design proposals first, so teams agree on a change before anyone builds it.",
+    "In my first months I'd learn where {company}'s product teams lose time, then ship the patterns and tooling that remove that friction. I'd welcome the chance to talk."
+  ]
+}

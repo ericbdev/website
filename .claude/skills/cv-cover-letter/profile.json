@@ -1,0 +1,122 @@
+{
+  "name": "Eric Bright",
+  "headline": "Principal Software Engineer · Frontend Platform & Design Systems",
+  "location": "Cornwall, Ontario",
+  "links": [
+    { "label": "ericbdev.com", "href": "https://ericbdev.com" },
+    { "label": "github.com/ericbdev", "href": "https://github.com/ericbdev" },
+    { "label": "linkedin.com/in/eric-bright", "href": "https://www.linkedin.com/in/eric-bright" }
+  ],
+  "summary": "Frontend engineer with 14 years on the web and 7 on one React and TypeScript product, from senior developer to principal. I built that product's Nx monorepo and Storybook component library, and moved a monolithic SPA into it feature by feature. Most of my work is leverage: templates, shared components and standards that make many engineers faster. I also build with LLMs every day, from production writing tools to the agent skills and guardrails my teams use.",
+  "skills": [
+    { "label": "Design systems", "items": ["React component libraries", "Storybook", "Design tokens", "Tailwind CSS", "styled-components", "Figma"] },
+    { "label": "Languages", "items": ["TypeScript", "JavaScript", "CSS", "HTML", "GraphQL", "Python"] },
+    { "label": "Frameworks", "items": ["React 16–18", "Next.js", "Create React App", "SSR & Server Components", "Remix", "Redux Toolkit", "Apollo"] },
+    { "label": "Tooling & CI", "items": ["Nx", "Turborepo", "Webpack", "Rollup", "Vite", "GitHub Actions", "Docker"] },
+    { "label": "Testing", "items": ["Jest", "Testing Library", "Cypress", "Playwright", "pytest", "pytest-asyncio", "moto"] },
+    { "label": "Python", "items": ["Python 3.12", "FastAPI", "Pydantic", "asyncio & aioboto3", "Lambda Powertools", "uv", "Ruff", "ty", "Cookiecutter"] },
+    { "label": "NLP & data", "items": ["spaCy", "NumPy & SciPy", "trafilatura & lxml", "Embeddings", "OpenAI & Instructor"] },
+    { "label": "AI", "items": ["OpenAI & AWS Bedrock APIs", "Agent skills & guardrails", "LLM evaluation", "Claude Code"] },
+    { "label": "Cloud", "items": ["AWS Lambda, API Gateway, DynamoDB, CloudFront", "Kubernetes", "Terraform", "OpenTelemetry"] }
+  ],
+  "experience": [
+    {
+      "company": "Siteimprove (MarketMuse)",
+      "period": "2019 – present",
+      "roles": [
+        {
+          "title": "Principal Software Engineer",
+          "period": "2024 – present",
+          "bullets": [
+            "Built a reusable service template so teams could stand up a secure, observable and tested API in a day instead of weeks.",
+            "Wrote shared AI engineering standards (agent skills and guardrails) that other teams adopt.",
+            "Defined how leadership measures AI adoption across engineering, and built the reporting for it.",
+            "Moved a Chrome extension into a monorepo, then added CI and automated tests.",
+            "Wrote design proposals and architecture decision records to align teams before building.",
+            "Cut monthly authorization costs by nearly $10k USD and brought cloud services up to enterprise security requirements."
+          ],
+          "extraBullets": [
+            "Moved a production service onto the company's Kubernetes platform.",
+            "Shipped a third-party AI integration in the core product's large shared codebase.",
+            "Built internal tooling to provision customer accounts."
+          ]
+        },
+        {
+          "title": "Lead Frontend Developer",
+          "period": "2021 – 2024",
+          "bullets": [
+            "Maintained the product's Create React App application at scale and moved it into an Nx monorepo feature by feature. Its shared base packages were isomorphic, working under both SSR and React Server Components.",
+            "Built the shared component library in Storybook (layout, buttons, tables, navigation, badges), plus shared packages for styles, i18n and access control.",
+            "Made the app faster to load and render: split heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts, and memoized expensive table and heatmap rendering.",
+            "Upgraded the product's frontend to React 18 and sped up its test suite by moving Jest to SWC.",
+            "Built an LLM-assisted writing service on proprietary SEO data and OpenAI.",
+            "Contributed to an open-source rich-text editor library built on Slate, then sped up matching and highlighting in the product's editor.",
+            "Migrated the product's data tables to react-table v8 and set up Cypress end-to-end tests against a Dockerized build.",
+            "Merged three products into one, leading two direct reports. Made over 6,000 commits to the monorepo from 2021 to 2025."
+          ]
+        },
+        {
+          "title": "Senior JavaScript Developer",
+          "period": "2019 – 2021",
+          "bullets": [
+            "Migrated 50k users off custom auth systems, ending account-sharing abuse.",
+            "Built a Webpack templating system that made transactional email changes simple.",
+            "Led a team of Python engineers to rebuild a Node.js backend-for-frontend, improving reliability."
+          ]
+        }
+      ]
+    }
+  ],
+  "earlier": {
+    "period": "2012 – 2019",
+    "items": [
+      "**Freelance**, 2018 – 2019: a custom Shopify Plus theme for a retail client, and a React checkout for BigCommerce stores.",
+      "**Pixel Union**, 2015 – 2018: themes that generated hundreds of thousands of dollars in sales, an automation tool to build and ship them, a multi-currency pricing library, and contributions to the shared core library behind BigCommerce themes.",
+      "**Design Shopp**, 2012 – 2015: custom WordPress themes as CMS solutions, and cross-device Cordova apps with custom REST endpoints."
+    ]
+  },
+  "projects": [
+    {
+      "name": "Brew Map",
+      "href": "https://thebrewmap.app/",
+      "meta": "thebrewmap.app",
+      "intro": "A mobile-first app for finding, rating and sharing craft beverage spots. I designed and built its design system:",
+      "bullets": [
+        "One token file is the single source of truth for brand colour (OKLCH), type and surfaces. It feeds light and dark CSS variables, the map styling and third-party sign-in screens.",
+        "Shared components keep pages consistent, such as one spot view used by both the owner's page and the public share page.",
+        "A design and UX audit tightened token use, contrast, accessibility and mobile ergonomics.",
+        "Design and product rules live in the repo, so AI coding agents build to the system too."
+      ],
+      "tags": ["React", "TypeScript", "Tailwind CSS", "Convex", "Clerk", "Playwright"]
+    },
+    {
+      "name": "Topic Model",
+      "meta": "Private",
+      "intro": "A research tool that maps the topics behind a search query, to help writers plan content.",
+      "bullets": [
+        "A Python NLP pipeline (spaCy, embeddings) finds topics and related terms, and an LLM judge checks them before they count.",
+        "An evaluation harness measures each change. Measuring live runs cut LLM calls by 77% with the same results.",
+        "Typed, ports-and-adapters Python with Ruff and ty gates in CI, behind a FastAPI service and queue workers on AWS. A React front end uses generated API types."
+      ],
+      "tags": ["Python", "FastAPI", "spaCy", "AWS Bedrock", "OpenAI", "React", "Terraform"]
+    },
+    {
+      "name": "ericbdev.com",
+      "href": "https://ericbdev.com",
+      "meta": "github.com/ericbdev/website",
+      "metaHref": "https://github.com/ericbdev/website",
+      "intro": "My portfolio in Remix and Tailwind CSS, with an animated logotype. The styling on this page comes from it."
+    }
+  ],
+  "extraProjects": [
+    {
+      "name": "Python starter",
+      "href": "https://github.com/ericbdev/ai",
+      "meta": "github.com/ericbdev/ai",
+      "intro": "A starter for typed Python services: a ports-and-adapters layout, Pydantic settings, a CLI entry point, and Ruff, ty and pytest gates that only ever tighten.",
+      "tags": ["Python", "Pydantic", "uv", "Ruff", "ty", "pytest"]
+    }
+  ],
+  "education": { "title": "DEC in Publication Design and Hypermedia Technology", "where": "John Abbott College, 2009" },
+  "roots": "I trained in graphic design before I wrote code. My diploma is in publication design, and I spent my early career building Shopify and WordPress themes, where craft and conversion went hand in hand. That led me to UI and to building MarketMuse's component library. Lately my work has shifted to platform and AI tooling."
+}
