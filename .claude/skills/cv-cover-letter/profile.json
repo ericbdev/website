@@ -53,6 +53,9 @@
             "Contributed to an open-source rich-text editor library built on Slate, then sped up matching and highlighting in the product's editor.",
             "Migrated the product's data tables to react-table v8 and set up Cypress end-to-end tests against a Dockerized build.",
             "Merged three products into one, leading two direct reports. Made over 6,000 commits to the monorepo from 2021 to 2025."
+          ],
+          "extraBullets": [
+            "Built login and MFA security alerting, using geo-IP context to flag suspicious account activity."
           ]
         },
         {
