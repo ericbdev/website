@@ -1,0 +1,59 @@
+/* Print styles for the CV and cover letter. Tokens mirror tailwind.config.ts; fonts are inlined by render.mjs. */
+:root{
+  --accent-dark:#178f95;--accent-base:#1eb9c1;--accent-light:#21ced7;--accent-lighter:#5fdfe6;
+  --ink:#1f2937;--body:#4b5563;--muted:#9ca3af;--rule:#f3f4f6;
+}
+@page{size:letter;margin:0.55in 0.6in}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Open Sans",system-ui,sans-serif;font-size:8.9pt;line-height:1.5;color:var(--body);background:#fff}
+a{color:var(--accent-dark);text-decoration:none}
+h1,h2,h3,.display{font-family:"Roboto",system-ui,sans-serif;font-weight:700;color:var(--ink)}
+
+/* Masthead: logo + name, echoing the site header */
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:12px;margin-bottom:16px;border-bottom:2px solid var(--accent-base)}
+.masthead h1{font-size:27pt;line-height:1;letter-spacing:-0.01em}
+.masthead .headline{font-family:"Roboto";font-weight:400;font-size:11pt;color:var(--accent-dark);margin-top:5px}
+.masthead .logo{width:92px;color:var(--accent-base);flex-shrink:0;margin-bottom:2px}
+.contact{display:flex;flex-wrap:wrap;gap:2px 0;font-size:8.3pt;color:var(--body);margin-top:8px}
+.contact>*+*::before{content:"\00B7";color:var(--accent-base);margin:0 7px;font-weight:700}
+
+/* Sections */
+section{margin-bottom:13px}
+h2{font-size:11.5pt;color:var(--accent-dark);margin-bottom:7px;break-after:avoid;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+p{margin-bottom:6px}
+
+/* Skills: label column + pills, like the About page */
+.skills{display:grid;grid-template-columns:96px 1fr;gap:5px 10px;align-items:start}
+.skills dt{font-weight:600;color:var(--muted);font-size:8pt;padding-top:1px}
+.skills dd{display:flex;flex-wrap:wrap;gap:0}
+.pill{display:inline-block;color:var(--accent-dark);font-size:8.2pt;font-weight:600;line-height:1.6}
+.pill+.pill::before{content:"\00B7";color:var(--accent-lighter);margin:0 6px;font-weight:700}
+
+/* Experience: company header, roles on a hairline rail, en-dash bullets */
+.company{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 6px;break-after:avoid}
+.company h3{font-size:11pt}
+.when{font-size:8pt;color:var(--muted);white-space:nowrap}
+.roles{border-left:1px solid #e5e7eb;padding-left:12px}
+.role{margin-bottom:9px}
+.role-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;break-after:avoid}
+.role-head strong{font-weight:600;color:var(--ink);font-size:9.2pt}
+ul.dash{list-style:none}
+ul.dash li{position:relative;padding-left:13px;margin-bottom:2.5px;break-inside:avoid}
+ul.dash li::before{content:"–";position:absolute;left:0;color:var(--accent-base);font-weight:700}
+.earlier li b{color:var(--ink);font-weight:600}
+
+/* Projects as light cards, like the Projects page */
+.project{border:1px solid #eceff1;border-radius:8px;padding:9px 12px;margin-bottom:7px;break-inside:avoid}
+.project-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.project h3{font-size:10.2pt;color:var(--accent-dark)}
+.project .tags{display:flex;flex-wrap:wrap;gap:0;margin-top:4px}
+
+/* Cover letter */
+body.cover{font-size:10.2pt;line-height:1.62}
+.re{font-family:"Roboto";font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-dark);font-weight:700;margin:26px 0 18px}
+.letter p{margin-bottom:11px}
+.signoff{margin-top:18px}
+.signature{font-family:"Roboto";font-weight:700;font-size:15pt;color:var(--ink);margin-top:4px}
+.signature-rule{width:44px;height:3px;background:var(--accent-base);border-radius:2px;margin-top:8px}

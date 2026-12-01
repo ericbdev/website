@@ -5,3 +5,7 @@ node_modules
 /public/build
 .env
 package-lock.json
+
+# CV / cover letter skill: private contact details and rendered applications
+.claude/skills/cv-cover-letter/profile.local.json
+/.applications
