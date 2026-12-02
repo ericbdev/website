@@ -135,16 +135,13 @@
             "Brought distributed cloud services up to enterprise security requirements.",
             "Defined how leadership measures AI adoption across engineering, and built the reporting for it.",
             "Wrote shared AI engineering standards (agent skills and guardrails) that other teams adopt.",
-            "Moved a Chrome extension into a monorepo, then added CI and automated tests.",
-            {
-              "text": "Moved a production service onto the company's Kubernetes platform.",
-              "cv": false
-            },
             "Reduced monthly authorization costs by nearly $10k USD."
           ],
           "extraBullets": [
             "Shipped a third-party AI integration in the core product's large shared codebase.",
-            "Built internal tooling to provision customer accounts."
+            "Built internal tooling to provision customer accounts.",
+            "Moved a Chrome extension into a monorepo, then added CI and automated tests.",
+            "Moved a production service onto the company's Kubernetes platform."
           ]
         },
         {
@@ -152,21 +149,19 @@
           "period": "2021 – 2024",
           "bullets": [
             "Maintained the product's Create React App application at scale and moved it into an Nx monorepo feature by feature. The shared base packages were isomorphic, working under both SSR and React Server Components. Kept it current through major Nx upgrades, with CI that builds, tests and deploys only the apps a change affects.",
-            "Built the shared component library in Storybook (layout, buttons, tables, navigation, badges), plus shared packages for styles, i18n and access control.",
             "Made the app faster to load and render: split out heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts and styles, and memoized expensive table and heatmap rendering.",
-            "Upgraded the product's frontend to React 18 and sped up its test suite by switching Jest to SWC.",
-            "Contributed to an open-source rich-text editor library built on Slate, then sped up string matching and highlighting in the product's editor.",
-            "Migrated the product's data tables to react-table v8, and set up Cypress end-to-end tests against a Dockerized build.",
             {
               "text": "Built login and MFA security alerting, using geo-IP context to flag suspicious account activity.",
               "cv": false
             },
             "Built an LLM-assisted writing service using proprietary SEO data and OpenAI to aid content creators.",
-            "Unified three separate products into one cohesive experience, leading two direct reports through the effort.",
-            {
-              "text": "Made over 6,000 commits to the product monorepo between 2021 and 2025.",
-              "cv": false
-            }
+            "Unified three separate products into one cohesive experience, leading two direct reports through the effort."
+          ],
+          "extraBullets": [
+            "Built the shared component library in Storybook (layout, buttons, tables, navigation, badges), plus shared packages for styles, i18n and access control.",
+            "Upgraded the product's frontend to React 18 and sped up its test suite by switching Jest to SWC.",
+            "Contributed to an open-source rich-text editor library built on Slate, then sped up string matching and highlighting in the product's editor.",
+            "Migrated the product's data tables to react-table v8, and set up Cypress end-to-end tests against a Dockerized build."
           ]
         },
         {
@@ -174,8 +169,10 @@
           "period": "2019 – 2021",
           "bullets": [
             "Migrated 50k users off custom auth systems, eliminating account-sharing abuse.",
-            "Created a Webpack templating system for painless transactional email updates.",
             "Led a team of Python engineers to rebuild a BFFE platform from Node.js, improving reliability and stability."
+          ],
+          "extraBullets": [
+            "Created a Webpack templating system for painless transactional email updates."
           ]
         }
       ]
