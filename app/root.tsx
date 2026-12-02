@@ -31,9 +31,15 @@ export const meta: MetaFunction = () => [
 
 export default function App() {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        {/* Lets CSS tell "JS will run" apart from no-JS before hydration. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <Meta />
         <Links />
@@ -54,10 +60,6 @@ export default function App() {
           </div>
           <Footer />
         </div>
-        <div
-          id={SELECTORS_MAIN.SITE_PORTAL}
-          className={cx(["absolute", "top-0", "left-0", "z-20"])}
-        />
         <Scripts />
         <LiveReload />
       </body>
