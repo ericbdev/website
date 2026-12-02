@@ -106,6 +106,12 @@ export default function Component() {
           {profile.valueStatement}
         </p>
 
+        {profile.approach ? (
+          <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-gray-600">
+            {profile.approach}
+          </p>
+        ) : null}
+
         {profile.status ? (
           <p className="mt-4 text-sm text-gray-500">{profile.status}</p>
         ) : null}
