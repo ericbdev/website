@@ -2,7 +2,7 @@ import cx from "classnames";
 import { GitHub, Twitter, Linkedin } from "react-feather";
 
 const iconClass = cx([
-  "text-gray-400",
+  "text-gray-600",
   "hover:text-accent-base",
   "transition-colors",
   "duration-300",
@@ -29,7 +29,7 @@ export function Footer() {
           "gap-4",
         ])}
       >
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-gray-600">
           &copy; {new Date().getFullYear()} Eric Bright
         </p>
 
