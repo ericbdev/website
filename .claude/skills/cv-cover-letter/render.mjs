@@ -58,6 +58,10 @@ const earlierBlock =
         items: condensed.map((c) => `**${c.company}**, ${c.period}: ${c.roles.flatMap((r) => forCv(r.bullets).map(text)).join(" ")}`),
       }
     : null);
+// The summary is the About page's intro, so the CV says what the site says:
+// value statement, approach, then the `about` paragraphs not marked `cv: false`.
+const summary =
+  app.summary ?? cv.summary ?? [cv.valueStatement, cv.approach, ...forCv(cv.about).map(text)].filter(Boolean).join(" ");
 const fill = (s) => s.replaceAll("{company}", app.company ?? "").replaceAll("{role}", app.role ?? "");
 
 // --- helpers ---------------------------------------------------------------
@@ -116,7 +120,7 @@ function resumeHtml() {
     .join("");
   return `${head(`${cv.name} — Resume`)}<body>
 ${masthead({ withProfiles: true })}
-<section><h2>Summary</h2><p>${md(app.summary ?? cv.summary ?? [cv.valueStatement, cv.approach].filter(Boolean).join(" "))}</p></section>
+<section><h2>Summary</h2><p>${md(summary)}</p></section>
 <section><h2>Skills</h2><dl class="skills">${skills}</dl></section>
 <section><h2>Experience</h2>${experience}${earlier}</section>
 ${projects ? `<section><h2>Projects</h2>${projects}</section>` : ""}

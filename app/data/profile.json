@@ -4,9 +4,11 @@
   "valueStatement": "I'm a full stack engineer who brings ideas to life from first principles.",
   "approach": "I start with the problem and write the design down, so the team agrees before anyone builds. Then I build it end to end: React and TypeScript interfaces, Python and Node.js services, and the AWS infrastructure under them. I measure as I go, so each change earns its place.",
   "about": [
-    "I've been building for the web for over 14 years. At my heart I'm a full stack developer, and my passion is user experience — creating tools that people actually want to use, whether that's a graphical interface, a command line application, or a suite of APIs.",
-    "My roots are in frontend development, but I've built up real depth in backend and infrastructure over the years. That range lets me understand the full end-to-end cycle regardless of where the work lives in the stack.",
-    "TypeScript is my primary language — that's where my strength is. Python is my second, and I reach for it often. Right now I'm a Principal Software Engineer at MarketMuse (Siteimprove), and this site is my own corner of the internet to build and ship ideas outside of work."
+    "I've built for the web since 2012, and I care most about making tools people actually want to use, whether that's an interface, a command line tool or a suite of APIs. TypeScript is my primary language and Python my second.",
+    {
+      "text": "I trained in graphic design before I wrote code. My diploma is in publication design, and I spent my early career building Shopify and WordPress themes, where craft and conversion went hand in hand. That led me to UI, then down the stack to services, infrastructure and AI tooling.",
+      "cv": false
+    }
   ],
   "highlights": [
     {
@@ -307,6 +309,5 @@
         "pytest"
       ]
     }
-  ],
-  "roots": "I trained in graphic design before I wrote code. My diploma is in publication design, and I spent my early career building Shopify and WordPress themes, where craft and conversion went hand in hand. That led me to UI and to building MarketMuse's component library. Lately my work has shifted to platform and AI tooling."
+  ]
 }

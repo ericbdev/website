@@ -56,7 +56,10 @@ export type ProfileData = {
   valueStatement: string;
   /** How the work gets done; a short paragraph under the value statement. */
   approach: string;
-  /** The About page's intro, one paragraph each. A `cv: false` paragraph is site-only. */
+  /**
+   * The About intro after the value statement and approach, one paragraph
+   * each. The CV summary is the same intro, minus `cv: false` paragraphs.
+   */
   about: Bullet[];
   /** Site-only: the same outcomes are in the CV's bullets. */
   highlights: Highlight[];

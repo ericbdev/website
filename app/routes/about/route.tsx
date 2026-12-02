@@ -28,17 +28,17 @@ export default function Component() {
         About
       </h1>
 
+      {/* The intro is also the CV summary (cv-cover-letter/render.mjs). */}
       <div className="mb-14 max-w-[65ch]">
-        {profile.about.map((paragraph, i) => (
+        <p className="text-lg leading-relaxed text-gray-700 mb-4">
+          {profile.valueStatement}
+        </p>
+        {[profile.approach, ...profile.about.map(bulletText)].map((text) => (
           <p
-            key={i}
-            className={
-              i === 0
-                ? "text-lg leading-relaxed text-gray-700 mb-4"
-                : "text-base leading-relaxed text-gray-600 mb-4 last:mb-0"
-            }
+            key={text}
+            className="text-base leading-relaxed text-gray-600 mb-4 last:mb-0"
           >
-            {bulletText(paragraph)}
+            {text}
           </p>
         ))}
       </div>
