@@ -1,18 +1,16 @@
 import type { MetaFunction } from "@remix-run/node";
+import { profile } from "~/data/profile";
+
+const description = `Personal projects by ${profile.name}, ${profile.headline.replace(
+  " · ",
+  ", "
+)}: apps and tools built outside of work.`;
 
 export const meta: MetaFunction = () => [
   { title: "Projects | @ericbdev" },
-  {
-    name: "description",
-    content:
-      "Personal projects by Eric Bright — apps and tools built outside of work.",
-  },
+  { name: "description", content: description },
   { property: "og:title", content: "Projects | @ericbdev" },
-  {
-    property: "og:description",
-    content:
-      "Personal projects by Eric Bright — apps and tools built outside of work.",
-  },
+  { property: "og:description", content: description },
   { property: "og:type", content: "website" },
   { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:creator", content: "@ericbdev" },
