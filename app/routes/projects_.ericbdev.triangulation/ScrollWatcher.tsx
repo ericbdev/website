@@ -4,12 +4,13 @@
 // https://dev.to/n8tb1t/tracking-scroll-position-with-react-hooks-3bbj
 
 import React, { useEffect, useCallback, useState, useRef } from "react";
+import type { MutableRefObject } from "react";
 import { useScrollPosition } from "@n8tb1t/use-scroll-position";
 import cx from "classnames";
 
-import { getRectangle } from "~/utils/getRectangle";
+import { getRectangle } from "./getRectangle";
 
-const getScrollPercentage = (y, height, offset = 0) =>
+const getScrollPercentage = (y: number, height: number, offset = 0) =>
   Math.min(1, (y + offset) / height);
 
 // raster based sizings
@@ -36,13 +37,15 @@ type Props = {
     scrollParams: { pct: number };
   }) => JSX.Element;
   offset?: number;
+  // Accepted but unused: the track is always 400vh (see the className).
+  height?: string;
 
   id: string;
 };
 
 const ScrollWatcher: React.FC<Props> = ({ children, id, offset }) => {
   const [scrollParams, setParams] = useState<{ pct: number }>(initParams);
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const boundsRect = getRectangle(ref.current);
 
   const cb = useCallback(
@@ -56,10 +59,18 @@ const ScrollWatcher: React.FC<Props> = ({ children, id, offset }) => {
     [boundsRect, offset]
   );
 
+  // Runs once on mount, as in the original; cb is intentionally omitted.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => cb(initPos), []);
 
   // scroll monitoring
-  useScrollPosition(cb, [cb, boundsRect, ref], ref, true, null);
+  useScrollPosition(
+    cb,
+    [cb, boundsRect, ref],
+    ref as unknown as MutableRefObject<HTMLElement | undefined>,
+    true,
+    undefined
+  );
 
   return (
     <div

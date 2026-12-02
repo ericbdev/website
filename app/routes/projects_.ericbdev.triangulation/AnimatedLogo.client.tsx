@@ -3,12 +3,12 @@ import cx from "classnames";
 
 import { SELECTORS_HEADER } from "~/config/domSelectors";
 import { LOGO_SIZES } from "~/config/constants";
-import { getRectangle } from "~/utils/getRectangle";
+import { getRectangle } from "./getRectangle";
 import useWindowSize from "./useWindowSize";
 
 import { LogoFull } from "~/components/Logo/LogoFull";
 
-const getTrxDelta = (a1, a2, pct) => a1 - (a1 - a2) * pct;
+const getTrxDelta = (a1: number, a2: number, pct: number) => a1 - (a1 - a2) * pct;
 const getPositionDestination = () => {
   if (typeof document === "undefined") {
     return { x: 0, y: 0 };
@@ -32,7 +32,7 @@ function useStyles({
   ref,
 }: {
   pct: number;
-  ref: React.MutableRefObject<HTMLOrSVGElement>;
+  ref: React.RefObject<SVGSVGElement>;
 }) {
   const winSize = useWindowSize();
   const destination = getPositionDestination();
@@ -40,8 +40,8 @@ function useStyles({
   const src = useMemo(() => {
     const logoRect = getRectangle(ref.current);
     const initParams = getPositionInitial();
-    const x = winSize.width / 2 - logoRect.width / 2;
-    const y = winSize.height / 2 - logoRect.height / 2;
+    const x = (winSize.width as number) / 2 - logoRect.width / 2;
+    const y = (winSize.height as number) / 2 - logoRect.height / 2;
 
     return { x: isNaN(x) ? initParams.x : x, y: isNaN(y) ? initParams.y : y };
   }, [winSize, ref]);
@@ -58,7 +58,7 @@ function useStyles({
 
 // moves a logo from a designated x/y coord to a final rect
 const AnimatedLogo: React.FC<{ pct: number }> = ({ pct = 0 }) => {
-  const ref = useRef(null);
+  const ref = useRef<SVGSVGElement>(null);
   const styles = useStyles({ pct, ref });
 
   return (

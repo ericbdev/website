@@ -1,18 +1,18 @@
-import type { V2_MetaFunction } from "@remix-run/node";
+import type { MetaFunction } from "@remix-run/node";
+import { Link } from "@remix-run/react";
 
-export const meta: V2_MetaFunction = () => [
+import { profile } from "~/data/profile";
+
+const description = `Personal projects by ${profile.name}, ${profile.headline.replace(
+  " · ",
+  ", "
+)}: apps and tools built outside of work.`;
+
+export const meta: MetaFunction = () => [
   { title: "Projects | @ericbdev" },
-  {
-    name: "description",
-    content:
-      "Personal projects by Eric Bright — apps and tools built outside of work.",
-  },
+  { name: "description", content: description },
   { property: "og:title", content: "Projects | @ericbdev" },
-  {
-    property: "og:description",
-    content:
-      "Personal projects by Eric Bright — apps and tools built outside of work.",
-  },
+  { property: "og:description", content: description },
   { property: "og:type", content: "website" },
   { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:creator", content: "@ericbdev" },
@@ -50,6 +50,8 @@ const projects = [
     url: "https://ericbdev.com",
     github: "https://github.com/ericbdev/website",
     showGithub: true,
+    // The original full-page scroller, kept as a standalone exercise.
+    triangulation: "/projects/ericbdev/triangulation",
   },
 ];
 
@@ -81,7 +83,7 @@ export default function Component() {
               {project.tech.map((t) => (
                 <li
                   key={t}
-                  className="px-3 py-1 rounded-full border border-accent-base text-accent-dark text-sm font-medium"
+                  className="px-3 py-1 rounded-full border-[1.5px] border-accent-base text-accent-dark text-sm font-medium"
                 >
                   {t}
                 </li>
@@ -107,6 +109,14 @@ export default function Component() {
                 >
                   GitHub
                 </a>
+              )}
+              {"triangulation" in project && project.triangulation && (
+                <Link
+                  to={project.triangulation}
+                  className="text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 text-sm"
+                >
+                  Logo triangulation
+                </Link>
               )}
             </div>
           </div>

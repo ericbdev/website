@@ -5,6 +5,11 @@ export const SELECTORS_HEADER = {
   NAV_LOGO: "data-navigation-logo",
 } as const;
 
+// home
+export const SELECTORS_HOME = {
+  LOGO_START: "data-logo-start",
+} as const;
+
 // body
 export const SELECTORS_MAIN = {
   ROOT: "root",

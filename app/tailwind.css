@@ -16,9 +16,30 @@
     transition: transform 0.3s ease;
   }
 
+  /* The flying home logo sits above the sticky header (z-masthead) and
+     tracks scroll 1:1, so it skips the transform easing. */
+  .eb-logo--flyer {
+    z-index: 1001;
+    transition: none;
+  }
+
   .eb-logo path {
     transform-origin: 50% 50%;
     transition: transform 300ms ease-in-out, opacity 200ms linear;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eb-logo path {
+      transition: none;
+    }
+  }
+
+  /* On the home page the header logo waits for the flying logo to land.
+     Only when JS is running and motion is allowed; otherwise it shows. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .logo--await-flight {
+      opacity: 0;
+    }
   }
 
   .eb-logo.logo--short .logo--letter-1,

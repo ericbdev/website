@@ -1,5 +1,6 @@
 import cx from "classnames";
-import { NavLink, useLocation } from "@remix-run/react";
+import type { MouseEvent } from "react";
+import { Link, NavLink, useLocation } from "@remix-run/react";
 
 import { SELECTORS_HEADER } from "~/config/domSelectors";
 import { LogoShort } from "~/components/Logo/LogoShort";
@@ -15,12 +16,7 @@ const wrapperClassNames = cx([
   "z-masthead",
 ]);
 
-const innerClassNames = cx([
-  "layout--outer",
-  "flex",
-  "flex-row",
-  // "items-end",
-]);
+const innerClassNames = cx(["layout--outer", "flex", "flex-row"]);
 
 const listClassNames = cx([
   "flex",
@@ -33,17 +29,48 @@ const listClassNames = cx([
 
 export function Header() {
   const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  // The triangulation exercise flies its own logo into this slot.
+  const isLab = pathname === "/projects/ericbdev/triangulation";
+
+  // On the home page the logo link scrolls back to the top, which replays
+  // the logo flight in reverse.
+  const onLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isHome) return;
+    event.preventDefault();
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+
   return (
     <div className={wrapperClassNames}>
       <nav className={cx(innerClassNames)}>
-        <LogoShort
-          dataAttrs={{ [SELECTORS_HEADER.NAV_LOGO]: "" }}
+        <Link
+          to="/"
+          aria-label="Eric Bright, home"
+          onClick={onLogoClick}
           className={cx([
-            "h-logo-eb",
-            "w-logo-eb--short",
-            pathname === "/" && "invisible",
+            "rounded-sm",
+            "focus-visible:outline",
+            "focus-visible:outline-2",
+            "focus-visible:outline-offset-2",
+            "focus-visible:outline-accent-base",
           ])}
-        />
+        >
+          <LogoShort
+            aria-hidden
+            dataAttrs={{ [SELECTORS_HEADER.NAV_LOGO]: "" }}
+            className={cx([
+              "block",
+              "h-logo-eb",
+              "w-logo-eb--short",
+              isHome && "logo--await-flight",
+              isLab && "invisible",
+            ])}
+          />
+        </Link>
         <ul className={listClassNames}>
           <li>
             <NavLink to="/">Home</NavLink>

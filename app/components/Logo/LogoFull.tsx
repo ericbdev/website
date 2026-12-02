@@ -1,9 +1,9 @@
 import React from "react";
 
-export const LogoFull: React.FC<{
-  className: string;
-  style: CSSStyleDeclaration;
-}> = React.forwardRef(({ className, style = {} }, ref: SVGElement) => {
+type Props = React.SVGProps<SVGSVGElement>;
+
+export const LogoFull = React.forwardRef<SVGSVGElement, Props>(
+  function LogoFull(props, ref) {
   return (
     <svg
       width="370"
@@ -11,8 +11,9 @@ export const LogoFull: React.FC<{
       viewBox="0 0 370 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      style={style}
+      focusable="false"
+      {...props}
+      ref={ref}
     >
       <path
         fill="currentColor"
@@ -62,5 +63,3 @@ export const LogoFull: React.FC<{
     </svg>
   );
 });
-
-LogoFull.displayName = "LogoFull";

@@ -1,9 +1,11 @@
 import React from "react";
 
-export const LogoShort: React.FC<{
-  className: string;
+type Props = React.SVGProps<SVGSVGElement> & {
   dataAttrs?: Record<string, string | boolean>;
-}> = React.forwardRef(({ className, dataAttrs = {} }, ref: SVGElement) => {
+};
+
+export const LogoShort = React.forwardRef<SVGSVGElement, Props>(
+  function LogoShort({ dataAttrs = {}, ...props }, ref) {
   return (
     <svg
       width="212"
@@ -11,8 +13,10 @@ export const LogoShort: React.FC<{
       viewBox="0 0 212 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      focusable="false"
+      {...props}
       {...dataAttrs}
+      ref={ref}
     >
       <path
         fill="currentColor"
@@ -33,5 +37,3 @@ export const LogoShort: React.FC<{
     </svg>
   );
 });
-
-LogoShort.displayName = "LogoShort";

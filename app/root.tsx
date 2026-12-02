@@ -1,4 +1,4 @@
-import type { LinksFunction, V2_MetaFunction } from "@remix-run/node";
+import type { LinksFunction, MetaFunction } from "@remix-run/node";
 import {
   Links,
   LiveReload,
@@ -23,7 +23,7 @@ export const links: LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
 ];
 
-export const meta: V2_MetaFunction = () => [
+export const meta: MetaFunction = () => [
   { property: "og:image", content: "/og-image.png" },
   { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:site", content: "@ericbdev" },
@@ -31,9 +31,15 @@ export const meta: V2_MetaFunction = () => [
 
 export default function App() {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        {/* Lets CSS tell "JS will run" apart from no-JS before hydration. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <Meta />
         <Links />
@@ -49,7 +55,12 @@ export default function App() {
           >
             <Header />
 
-            <Outlet />
+            <main
+              id={SELECTORS_MAIN.MAIN}
+              className={cx(["flex", "flex-col", "flex-1"])}
+            >
+              <Outlet />
+            </main>
             <ScrollRestoration />
           </div>
           <Footer />

@@ -7,7 +7,7 @@ import { useMemo } from "react";
 
 import { SELECTORS_MAIN } from "~/config/domSelectors";
 
-const Portal: React.FC<{ root?: string }> = ({ children, root }) => {
+const Portal: React.FC<{ root?: string; children?: React.ReactNode }> = ({ children, root }) => {
   const portalRoot = useMemo(() => {
     if (typeof document === "undefined") {
       return null;
