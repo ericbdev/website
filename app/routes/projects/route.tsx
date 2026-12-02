@@ -1,4 +1,6 @@
 import type { MetaFunction } from "@remix-run/node";
+import { Link } from "@remix-run/react";
+
 import { profile } from "~/data/profile";
 
 const description = `Personal projects by ${profile.name}, ${profile.headline.replace(
@@ -48,6 +50,8 @@ const projects = [
     url: "https://ericbdev.com",
     github: "https://github.com/ericbdev/website",
     showGithub: true,
+    // The original full-page scroller, kept as a standalone exercise.
+    triangulation: "/projects/ericbdev/triangulation",
   },
 ];
 
@@ -105,6 +109,14 @@ export default function Component() {
                 >
                   GitHub
                 </a>
+              )}
+              {"triangulation" in project && project.triangulation && (
+                <Link
+                  to={project.triangulation}
+                  className="text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 text-sm"
+                >
+                  Logo triangulation
+                </Link>
               )}
             </div>
           </div>

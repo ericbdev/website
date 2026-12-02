@@ -33,6 +33,8 @@ const listClassNames = cx([
 
 export function Header() {
   const { pathname } = useLocation();
+  // The triangulation exercise flies its own logo into this slot.
+  const isLab = pathname === "/projects/ericbdev/triangulation";
   return (
     <div className={wrapperClassNames}>
       <nav className={cx(innerClassNames)}>
@@ -41,7 +43,7 @@ export function Header() {
           className={cx([
             "h-logo-eb",
             "w-logo-eb--short",
-            pathname === "/" && "invisible",
+            (pathname === "/" || isLab) && "invisible",
           ])}
         />
         <ul className={listClassNames}>
