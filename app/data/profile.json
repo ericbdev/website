@@ -8,6 +8,28 @@
     "My roots are in frontend development, but I've built up real depth in backend and infrastructure over the years. That range lets me understand the full end-to-end cycle regardless of where the work lives in the stack.",
     "TypeScript is my primary language — that's where my strength is. Python is my second, and I reach for it often. Right now I'm a Principal Software Engineer at MarketMuse (Siteimprove), and this site is my own corner of the internet to build and ship ideas outside of work."
   ],
+  "highlights": [
+    {
+      "figure": "Weeks → 1 day",
+      "line": "To stand up a secure, observable, tested API, with a reusable service template.",
+      "role": "Principal Software Engineer"
+    },
+    {
+      "figure": "~$10k a month",
+      "line": "Cut from authorization costs.",
+      "role": "Principal Software Engineer"
+    },
+    {
+      "figure": "3 → 1",
+      "line": "Products unified into one experience, leading two direct reports.",
+      "role": "Lead Frontend Developer"
+    },
+    {
+      "figure": "50k users",
+      "line": "Moved off custom auth, ending account-sharing abuse.",
+      "role": "Senior JavaScript Developer"
+    }
+  ],
   "location": "Cornwall, Ontario",
   "links": [
     {

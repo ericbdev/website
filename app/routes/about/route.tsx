@@ -3,6 +3,7 @@ import type { MetaFunction } from "@remix-run/node";
 import { bulletText, profile, siteLinks } from "~/data/profile";
 
 import { Experience } from "./Experience";
+import { Highlights } from "./Highlights";
 import { Skills } from "./Skills";
 
 const description = `${profile.name}, ${profile.headline.replace(
@@ -42,14 +43,14 @@ export default function Component() {
         ))}
       </div>
 
-      <section aria-labelledby="about-skills" className="mb-14">
+      <section aria-labelledby="about-highlights" className="mb-14">
         <h2
-          id="about-skills"
+          id="about-highlights"
           className="text-2xl font-light font-display mb-6 text-accent-dark"
         >
-          Skills
+          Highlights
         </h2>
-        <Skills groups={profile.skills} />
+        <Highlights items={profile.highlights} />
       </section>
 
       <section aria-labelledby="about-experience" className="mb-14">
@@ -60,6 +61,16 @@ export default function Component() {
           Experience
         </h2>
         <Experience companies={profile.experience} />
+      </section>
+
+      <section aria-labelledby="about-skills" className="mb-14">
+        <h2
+          id="about-skills"
+          className="text-2xl font-light font-display mb-6 text-accent-dark"
+        >
+          Skills
+        </h2>
+        <Skills groups={profile.skills} />
       </section>
 
       <section aria-labelledby="about-education" className="mb-14">
