@@ -6,7 +6,8 @@ export const JumpTo = ({
   onClick,
 }: {
   scrollPct: number;
-  onClick: (MouseEvent) => void;
+  onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  children?: React.ReactNode;
 }) => {
   const opacity = Math.max(0, 1 - scrollPct * scrollPct * 1000);
   const transform = `translate3d(-50%, ${1500 * scrollPct}px, 0)`;

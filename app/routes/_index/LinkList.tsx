@@ -2,7 +2,7 @@ import React from "react";
 import cx from "classnames";
 import { LOGO_SIZES } from "~/config/constants";
 
-export const LinkList: React.FC<{ scrollPct: number }> = ({
+export const LinkList: React.FC<{ scrollPct: number; children?: React.ReactNode }> = ({
   scrollPct,
   children,
 }) => {

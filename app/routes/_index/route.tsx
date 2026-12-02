@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, lazy, Suspense, useCallback } from "react";
-import type { V2_MetaFunction } from "@remix-run/node";
+import type { MetaFunction } from "@remix-run/node";
 import cx from "classnames";
 import { GitHub, Twitter, Linkedin } from "react-feather";
 
@@ -19,7 +19,7 @@ const iconLinkClassnames = cx([
   "duration-300",
 ]);
 
-export const meta: V2_MetaFunction = () => [
+export const meta: MetaFunction = () => [
   { title: "@ericbdev — Eric Bright" },
   {
     name: "description",

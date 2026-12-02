@@ -23,16 +23,16 @@ const config = {
         },
       },
       height: {
-        "logo-eb": LOGO_SIZES.full.height / 2,
+        "logo-eb": `${LOGO_SIZES.full.height / 2}px`,
       },
       width: {
-        "logo-eb--full": LOGO_SIZES.full.width / 2,
-        "logo-eb--short": LOGO_SIZES.short.width / 2,
+        "logo-eb--full": `${LOGO_SIZES.full.width / 2}px`,
+        "logo-eb--short": `${LOGO_SIZES.short.width / 2}px`,
       },
       zIndex: {
-        root: 100,
-        masthead: 1000,
-        main: 500,
+        root: "100",
+        masthead: "1000",
+        main: "500",
       },
       fontFamily: {
         display: ["Roboto", "system-ui", "sans-serif"],
