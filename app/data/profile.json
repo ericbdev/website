@@ -1,13 +1,14 @@
 {
   "name": "Eric Bright",
-  "headline": "Principal Software Engineer · Frontend Platform & Design Systems",
+  "headline": "Principal Software Engineer · Full Stack",
   "location": "Cornwall, Ontario",
   "links": [
     { "label": "ericbdev.com", "href": "https://ericbdev.com" },
     { "label": "github.com/ericbdev", "href": "https://github.com/ericbdev" },
     { "label": "linkedin.com/in/eric-bright", "href": "https://www.linkedin.com/in/eric-bright" }
   ],
-  "summary": "Frontend engineer with 14 years on the web and 7 on one React and TypeScript product, from senior developer to principal. I built that product's Nx monorepo and Storybook component library, and moved a monolithic SPA into it feature by feature. Most of my work is leverage: templates, shared components and standards that make many engineers faster. I also build with LLMs every day, from production writing tools to the agent skills and guardrails my teams use.",
+  "valueStatement": "I'm a full stack engineer who brings ideas to life from first principles.",
+  "approach": "I start with the problem and write the design down, so the team agrees before anyone builds. Then I build it end to end: React and TypeScript interfaces, Python and Node.js services, and the AWS infrastructure under them. I measure as I go, so each change earns its place.",
   "skills": [
     { "label": "Design systems", "items": ["React component libraries", "Storybook", "Design tokens", "Tailwind CSS", "styled-components", "Figma"] },
     { "label": "Languages", "items": ["TypeScript", "JavaScript", "CSS", "HTML", "GraphQL", "Python"] },

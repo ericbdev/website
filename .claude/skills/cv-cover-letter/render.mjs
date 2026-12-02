@@ -3,8 +3,9 @@
 //
 //   node .claude/skills/cv-cover-letter/render.mjs <application.json> [outDir]
 //
-// The application file names the position and overrides any field of
-// profile.json (see example-application.json). Contact details come from
+// The shared profile is app/data/profile.json, which the website also reads.
+// The application file names the position and overrides any field of it
+// (see example-application.json). Contact details come from
 // profile.local.json (git-ignored) or the CV_PHONE / CV_EMAIL env vars.
 // Output: <outDir>/<Name> - Resume.pdf, <Name> - Cover Letter.pdf, plus the HTML.
 
@@ -28,7 +29,8 @@ const outDir = path.resolve(outArg ?? path.join(repo, ".applications", path.base
 fs.mkdirSync(outDir, { recursive: true });
 
 // --- data ------------------------------------------------------------------
-const profile = readJson(path.join(here, "profile.json"));
+// Shared with the website, so the CV and the site never disagree.
+const profile = readJson(path.join(repo, "app/data/profile.json"));
 const app = readJson(appPath);
 const localPath = path.join(here, "profile.local.json");
 const local = fs.existsSync(localPath) ? readJson(localPath) : {};
@@ -112,7 +114,7 @@ function resumeHtml() {
     .join("");
   return `${head(`${cv.name} — Resume`)}<body>
 ${masthead({ withProfiles: true })}
-<section><h2>Summary</h2><p>${md(app.summary ?? cv.summary)}</p></section>
+<section><h2>Summary</h2><p>${md(app.summary ?? cv.summary ?? [cv.valueStatement, cv.approach].filter(Boolean).join(" "))}</p></section>
 <section><h2>Skills</h2><dl class="skills">${skills}</dl></section>
 <section><h2>Experience</h2>${experience}${earlier}</section>
 ${projects ? `<section><h2>Projects</h2>${projects}</section>` : ""}

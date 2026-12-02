@@ -1,9 +1,10 @@
-// Profile data used by the site's home hero and page meta.
-//
-// Values are taken from .claude/skills/cv-cover-letter/profile.json, the
-// source the PDF résumé is rendered from. When the site and the PDF share one
-// source (#8), replace the body of this file with an import from it; nothing
-// that reads `profile` should need to change.
+// The site's view of app/data/profile.json, the single source of profile
+// data for both the website and the PDF résumé
+// (.claude/skills/cv-cover-letter/render.mjs). Edit the JSON, not this file.
+// One-off tailoring for an application belongs in that application's
+// .applications/*.json overrides, never in the shared profile.
+
+import data from "./profile.json";
 
 export type ProfileLink = {
   label: string;
@@ -16,6 +17,7 @@ export type Profile = {
   valueStatement: string;
   /** How the work gets done; a short paragraph under the value statement. */
   approach?: string;
+  location: string;
   /** e.g. "Cornwall, Ontario · Eastern Time". Rendered only when set (#7). */
   status?: string;
   /** Public URL of the PDF résumé. Rendered only when set (#7). */
@@ -23,26 +25,25 @@ export type Profile = {
   links: {
     linkedin: ProfileLink;
     github: ProfileLink;
-    twitter: ProfileLink;
   };
 };
 
+const findLink = (host: string, label: string): ProfileLink => {
+  const link = data.links.find(({ href }) => new URL(href).host === host);
+  if (!link) {
+    throw new Error(`app/data/profile.json: no link for ${host}`);
+  }
+  return { label, href: link.href };
+};
+
 export const profile: Profile = {
-  name: "Eric Bright",
-  headline: "Principal Software Engineer · Full Stack",
-  valueStatement:
-    "I'm a full stack engineer who brings ideas to life from first principles.",
-  // Grounded in the CV: design proposals and ADRs, the React/TypeScript
-  // product work, the Python and Node.js services, AWS and Kubernetes, and
-  // the evaluation harness behind Topic Model.
-  approach:
-    "I start with the problem and write the design down, so the team agrees before anyone builds. Then I build it end to end: React and TypeScript interfaces, Python and Node.js services, and the AWS infrastructure under them. I measure as I go, so each change earns its place.",
+  name: data.name,
+  headline: data.headline,
+  valueStatement: data.valueStatement,
+  approach: data.approach,
+  location: data.location,
   links: {
-    linkedin: {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/eric-bright/",
-    },
-    github: { label: "GitHub", href: "https://github.com/ericbdev/" },
-    twitter: { label: "Twitter", href: "https://twitter.com/ericbdev" },
+    linkedin: findLink("www.linkedin.com", "LinkedIn"),
+    github: findLink("github.com", "GitHub"),
   },
 };
