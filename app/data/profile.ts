@@ -29,7 +29,7 @@ export type Profile = {
 
 export const profile: Profile = {
   name: "Eric Bright",
-  headline: "Principal Software Engineer · Frontend Platform & Design Systems",
+  headline: "Principal Software Engineer · Full Stack",
   valueStatement:
     "I'm a full stack engineer who brings ideas to life from first principles.",
   // Grounded in the CV: design proposals and ADRs, the React/TypeScript
