@@ -58,6 +58,10 @@ const earlierBlock =
         items: condensed.map((c) => `**${c.company}**, ${c.period}: ${c.roles.flatMap((r) => forCv(r.bullets).map(text)).join(" ")}`),
       }
     : null);
+// The summary is the About page's intro, so the CV says what the site says:
+// value statement, approach, then the `about` paragraphs not marked `cv: false`.
+const summary =
+  app.summary ?? cv.summary ?? [cv.valueStatement, cv.approach, ...forCv(cv.about).map(text)].filter(Boolean).join(" ");
 const fill = (s) => s.replaceAll("{company}", app.company ?? "").replaceAll("{role}", app.role ?? "");
 
 // --- helpers ---------------------------------------------------------------
@@ -71,22 +75,6 @@ const link = (l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`;
 const dash = (items) => `<ul class="dash">${items.map((b) => `<li>${md(b)}</li>`).join("")}</ul>`;
 const tags = (items, cls = "tags") => `<div class="${cls}">${items.map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</div>`;
 
-function fontFaces() {
-  const fonts = [
-    ["Roboto", 400, "fontsource-roboto/files/roboto-latin-400-normal.woff2"],
-    ["Roboto", 700, "fontsource-roboto/files/roboto-latin-700-normal.woff2"],
-    ["Open Sans", 400, "fontsource-open-sans/files/open-sans-latin-400-normal.woff2"],
-    ["Open Sans", 600, "fontsource-open-sans/files/open-sans-latin-600-normal.woff2"],
-    ["Open Sans", 700, "fontsource-open-sans/files/open-sans-latin-700-normal.woff2"],
-  ];
-  return fonts
-    .map(([family, weight, rel]) => {
-      const data = fs.readFileSync(path.join(repo, "node_modules", rel)).toString("base64");
-      return `@font-face{font-family:"${family}";font-weight:${weight};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
-    })
-    .join("\n");
-}
-
 function logo() {
   // Reuse the site's logotype so the PDFs never drift from the website.
   const src = read(path.join(repo, "app/components/Logo/LogoFull.tsx"));
@@ -95,7 +83,7 @@ function logo() {
 }
 
 const head = (title, extraCss = "") => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>
-<style>${fontFaces()}\n${read(path.join(here, "style.css"))}\n${extraCss}</style></head>`;
+<style>${read(path.join(here, "style.css"))}\n${extraCss}</style></head>`;
 
 function masthead({ withProfiles }) {
   const line1 = [esc(cv.location), contact.phone && esc(contact.phone), contact.email && `<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`].filter(Boolean);
@@ -132,7 +120,7 @@ function resumeHtml() {
     .join("");
   return `${head(`${cv.name} — Resume`)}<body>
 ${masthead({ withProfiles: true })}
-<section><h2>Summary</h2><p>${md(app.summary ?? cv.summary ?? [cv.valueStatement, cv.approach].filter(Boolean).join(" "))}</p></section>
+<section><h2>Summary</h2><p>${md(summary)}</p></section>
 <section><h2>Skills</h2><dl class="skills">${skills}</dl></section>
 <section><h2>Experience</h2>${experience}${earlier}</section>
 ${projects ? `<section><h2>Projects</h2>${projects}</section>` : ""}

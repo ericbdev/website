@@ -35,7 +35,20 @@ export type ProfileLink = {
   cv?: boolean;
 };
 
-export type SkillGroup = { label: string; items: string[] };
+/** An outcome for the About highlights. No company or product names. */
+export type Highlight = {
+  figure: string;
+  line: string;
+  /** A role title from `experience`, without the company suffix. */
+  role: string;
+};
+
+export type SkillGroup = {
+  label: string;
+  items: string[];
+  /** Working knowledge: plain text on the site, not outlined tags. */
+  plain?: boolean;
+};
 
 export type ProfileData = {
   name: string;
@@ -43,9 +56,18 @@ export type ProfileData = {
   valueStatement: string;
   /** How the work gets done; a short paragraph under the value statement. */
   approach: string;
+  /**
+   * The About intro after the value statement and approach, one paragraph
+   * each. The CV summary is the same intro, minus `cv: false` paragraphs.
+   */
+  about: Bullet[];
+  /** Site-only: the same outcomes are in the CV's bullets. */
+  highlights: Highlight[];
   location: string;
   links: ProfileLink[];
   skills: SkillGroup[];
+  /** Verified skills kept for tailoring a CV. Never shown on the site. */
+  extraSkills?: string[];
   experience: Company[];
   education: { title: string; where: string };
 };
@@ -70,11 +92,22 @@ const findLink = (host: string) => {
   return link;
 };
 
+// A highlight names the role it came from, so a renamed role fails the build
+// instead of leaving a stale card.
+const roleTitles = data.experience.flatMap((c) => c.roles.map((r) => r.title));
+for (const { role } of data.highlights) {
+  if (!roleTitles.some((title) => title.startsWith(role))) {
+    throw new Error(`app/data/profile.json: highlight role "${role}" isn't a role`);
+  }
+}
+
 export const profile = {
   name: data.name,
   headline: data.headline,
   valueStatement: data.valueStatement,
   approach: data.approach,
+  about: data.about,
+  highlights: data.highlights,
   location: data.location,
   /** e.g. "Cornwall, Ontario · Eastern Time". Rendered only when set (#7). */
   status: undefined as string | undefined,

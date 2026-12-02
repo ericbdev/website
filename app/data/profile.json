@@ -3,6 +3,35 @@
   "headline": "Principal Software Engineer · Full Stack",
   "valueStatement": "I'm a full stack engineer who brings ideas to life from first principles.",
   "approach": "I start with the problem and write the design down, so the team agrees before anyone builds. Then I build it end to end: React and TypeScript interfaces, Python and Node.js services, and the AWS infrastructure under them. I measure as I go, so each change earns its place.",
+  "about": [
+    "I've built for the web since 2012, and I care most about making tools people actually want to use, whether that's an interface, a command line tool or a suite of APIs. TypeScript is my primary language and Python my second.",
+    {
+      "text": "I trained in graphic design before I wrote code. My diploma is in publication design, and I spent my early career building Shopify and WordPress themes, where craft and conversion went hand in hand. That led me to UI, then down the stack to services, infrastructure and AI tooling.",
+      "cv": false
+    }
+  ],
+  "highlights": [
+    {
+      "figure": "Weeks → 1 day",
+      "line": "To stand up a secure, observable, tested API, with a reusable service template.",
+      "role": "Principal Software Engineer"
+    },
+    {
+      "figure": "~$10k a month",
+      "line": "Cut from authorization costs.",
+      "role": "Principal Software Engineer"
+    },
+    {
+      "figure": "3 → 1",
+      "line": "Products unified into one experience, leading two direct reports.",
+      "role": "Lead Frontend Developer"
+    },
+    {
+      "figure": "50k users",
+      "line": "Moved off custom auth, ending account-sharing abuse.",
+      "role": "Senior JavaScript Developer"
+    }
+  ],
   "location": "Cornwall, Ontario",
   "links": [
     {
@@ -29,92 +58,82 @@
   ],
   "skills": [
     {
-      "label": "Languages",
+      "label": "Deep",
       "items": [
         "TypeScript",
-        "Python",
-        "Node.js",
-        "GraphQL",
-        "CSS",
-        "HTML"
-      ]
-    },
-    {
-      "label": "Web Platform",
-      "items": [
         "React",
-        "Remix (SSR)",
-        "Next.js",
-        "Create React App",
-        "SSR & React Server Components",
-        "Redux / RTK",
-        "Nx",
-        "Turborepo",
-        "Design Systems",
-        "Storybook",
-        "WCAG Accessibility",
-        "Tailwind CSS",
-        "Apollo",
-        "Webpack",
-        "Vite"
-      ]
-    },
-    {
-      "label": "Python",
-      "items": [
-        "Python 3.12",
+        "Node.js",
+        "Python",
         "FastAPI",
+        "SSR (Remix, Next.js, RSC)",
+        "AWS serverless (Lambda, API Gateway, DynamoDB)",
+        "Monorepos (Nx)",
+        "LLM evaluation",
+        "System design & ADRs"
+      ]
+    },
+    {
+      "label": "Working knowledge",
+      "items": [
+        "GraphQL",
         "Pydantic",
-        "asyncio & aioboto3",
-        "boto3",
-        "AWS Lambda Powertools",
-        "Pytest",
-        "pytest-asyncio",
-        "moto",
-        "uv",
-        "Ruff",
-        "ty",
-        "Cookiecutter"
-      ]
-    },
-    {
-      "label": "NLP & AI",
-      "items": [
-        "spaCy",
-        "NumPy & SciPy",
-        "trafilatura & lxml",
-        "TF-IDF / NMF",
-        "Embeddings & Similarity",
-        "LLM-as-Judge Evaluation",
-        "OpenAI & Instructor",
-        "AWS Bedrock"
-      ]
-    },
-    {
-      "label": "Cloud",
-      "items": [
-        "AWS Lambda",
-        "API Gateway",
-        "DynamoDB",
-        "CloudFront / WAF",
-        "KMS",
-        "Kubernetes",
+        "Terraform",
         "Docker",
-        "Terraform"
-      ]
-    },
-    {
-      "label": "Quality & Ops",
-      "items": [
+        "Kubernetes",
         "OpenTelemetry",
-        "X-Ray",
         "Datadog",
-        "Jest",
-        "Cypress",
         "Playwright",
-        "Architecture Decision Records"
-      ]
+        "spaCy & NLP",
+        "OpenAI & Bedrock"
+      ],
+      "plain": true
     }
+  ],
+  "extraSkills": [
+    "CSS",
+    "HTML",
+    "Remix (SSR)",
+    "Next.js",
+    "Create React App",
+    "SSR & React Server Components",
+    "Redux / RTK",
+    "Nx",
+    "Turborepo",
+    "Design Systems",
+    "Storybook",
+    "WCAG Accessibility",
+    "Tailwind CSS",
+    "Apollo",
+    "Webpack",
+    "Vite",
+    "Python 3.12",
+    "asyncio & aioboto3",
+    "boto3",
+    "AWS Lambda Powertools",
+    "Pytest",
+    "pytest-asyncio",
+    "moto",
+    "uv",
+    "Ruff",
+    "ty",
+    "Cookiecutter",
+    "spaCy",
+    "NumPy & SciPy",
+    "trafilatura & lxml",
+    "TF-IDF / NMF",
+    "Embeddings & Similarity",
+    "LLM-as-Judge Evaluation",
+    "OpenAI & Instructor",
+    "AWS Bedrock",
+    "AWS Lambda",
+    "API Gateway",
+    "DynamoDB",
+    "CloudFront / WAF",
+    "KMS",
+    "X-Ray",
+    "Jest",
+    "Cypress",
+    "Architecture Decision Records"
   ],
   "experience": [
     {
@@ -125,52 +144,50 @@
           "title": "Principal Software Engineer — MarketMuse",
           "period": "2024 – Present",
           "bullets": [
-            "Built a reusable service template so teams could stand up a secure, observable and tested API in a day instead of weeks.",
-            "Wrote design proposals and architecture decision records to align teams before building.",
-            "Brought distributed cloud services up to enterprise security requirements.",
-            "Defined how leadership measures AI adoption across engineering, and built the reporting for it.",
-            "Wrote shared AI engineering standards (agent skills and guardrails) that other teams adopt.",
-            "Moved a Chrome extension into a monorepo, then added CI and automated tests.",
-            {
-              "text": "Moved a production service onto the company's Kubernetes platform.",
-              "cv": false
-            },
-            "Reduced monthly authorization costs by nearly $10k USD."
+            "Wrote the AI engineering standards (agent skills and guardrails) that other teams adopt, and defined how leadership measures AI adoption, with reporting I built.",
+            "Wrote the design proposals and architecture decision records that teams align on before building.",
+            "Cut the time to stand up a secure, observable, tested API from weeks to a day with a reusable service template.",
+            "Cut authorization costs by nearly $10k USD a month.",
+            "Brought distributed cloud services up to enterprise security requirements."
           ],
           "extraBullets": [
             "Shipped a third-party AI integration in the core product's large shared codebase.",
-            "Built internal tooling to provision customer accounts."
+            "Built internal tooling to provision customer accounts.",
+            "Moved a Chrome extension into a monorepo, then added CI and automated tests.",
+            "Moved a production service onto the company's Kubernetes platform."
           ]
         },
         {
           "title": "Lead Frontend Developer — MarketMuse",
           "period": "2021 – 2024",
           "bullets": [
-            "Maintained the product's Create React App application at scale and moved it into an Nx monorepo feature by feature. The shared base packages were isomorphic, working under both SSR and React Server Components. Kept it current through major Nx upgrades, with CI that builds, tests and deploys only the apps a change affects.",
-            "Built the shared component library in Storybook (layout, buttons, tables, navigation, badges), plus shared packages for styles, i18n and access control.",
-            "Made the app faster to load and render: split out heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts and styles, and memoized expensive table and heatmap rendering.",
-            "Upgraded the product's frontend to React 18 and sped up its test suite by switching Jest to SWC.",
-            "Contributed to an open-source rich-text editor library built on Slate, then sped up string matching and highlighting in the product's editor.",
-            "Migrated the product's data tables to react-table v8, and set up Cypress end-to-end tests against a Dockerized build.",
+            "Unified three products into one experience, leading two direct reports.",
+            "Broke up the legacy React monolith into an Nx monorepo, feature by feature, with shared packages that run under SSR and React Server Components, and CI that ships only what a change affects.",
+            "Built an LLM-assisted writing service that pairs proprietary SEO data with OpenAI to help content creators.",
             {
               "text": "Built login and MFA security alerting, using geo-IP context to flag suspicious account activity.",
               "cv": false
             },
-            "Built an LLM-assisted writing service using proprietary SEO data and OpenAI to aid content creators.",
-            "Unified three separate products into one cohesive experience, leading two direct reports through the effort.",
-            {
-              "text": "Made over 6,000 commits to the product monorepo between 2021 and 2025.",
-              "cv": false
-            }
+            "Made the app faster to load and render by code-splitting heavy features and the rich-text editor, and lazy-loading third-party scripts."
+          ],
+          "extraBullets": [
+            "Maintained the product's Create React App application at scale and moved it into an Nx monorepo feature by feature. The shared base packages were isomorphic, working under both SSR and React Server Components. Kept it current through major Nx upgrades, with CI that builds, tests and deploys only the apps a change affects.",
+            "Made the app faster to load and render: split out heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts and styles, and memoized expensive table and heatmap rendering.",
+            "Built the shared component library in Storybook (layout, buttons, tables, navigation, badges), plus shared packages for styles, i18n and access control.",
+            "Upgraded the product's frontend to React 18 and sped up its test suite by switching Jest to SWC.",
+            "Contributed to an open-source rich-text editor library built on Slate, then sped up string matching and highlighting in the product's editor.",
+            "Migrated the product's data tables to react-table v8, and set up Cypress end-to-end tests against a Dockerized build."
           ]
         },
         {
           "title": "Senior JavaScript Developer — MarketMuse",
           "period": "2019 – 2021",
           "bullets": [
-            "Migrated 50k users off custom auth systems, eliminating account-sharing abuse.",
-            "Created a Webpack templating system for painless transactional email updates.",
-            "Led a team of Python engineers to rebuild a BFFE platform from Node.js, improving reliability and stability."
+            "Led a team of Python engineers rebuilding the backend-for-frontend layer from Node.js, making it more reliable.",
+            "Migrated 50k users off custom auth systems, eliminating account-sharing abuse."
+          ],
+          "extraBullets": [
+            "Created a Webpack templating system for painless transactional email updates."
           ]
         }
       ]
@@ -201,7 +218,9 @@
           "bullets": [
             "Built an in-house automation tool to build and ship Shopify themes.",
             "Developed a library to convert prices across currencies using Shopify rates.",
-            "Built and maintained themes generating hundreds of thousands of dollars in sales.",
+            "Built and maintained themes generating hundreds of thousands of dollars in sales."
+          ],
+          "extraBullets": [
             "Contributed to the shared core library behind BigCommerce themes."
           ]
         }
@@ -290,6 +309,5 @@
         "pytest"
       ]
     }
-  ],
-  "roots": "I trained in graphic design before I wrote code. My diploma is in publication design, and I spent my early career building Shopify and WordPress themes, where craft and conversion went hand in hand. That led me to UI and to building MarketMuse's component library. Lately my work has shifted to platform and AI tooling."
+  ]
 }
