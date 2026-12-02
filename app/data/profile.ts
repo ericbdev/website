@@ -43,6 +43,8 @@ export type ProfileData = {
   valueStatement: string;
   /** How the work gets done; a short paragraph under the value statement. */
   approach: string;
+  /** The About page's intro, one paragraph each. A `cv: false` paragraph is site-only. */
+  about: Bullet[];
   location: string;
   links: ProfileLink[];
   skills: SkillGroup[];
@@ -75,6 +77,7 @@ export const profile = {
   headline: data.headline,
   valueStatement: data.valueStatement,
   approach: data.approach,
+  about: data.about,
   location: data.location,
   /** e.g. "Cornwall, Ontario · Eastern Time". Rendered only when set (#7). */
   status: undefined as string | undefined,

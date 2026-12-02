@@ -1,6 +1,6 @@
 import type { MetaFunction } from "@remix-run/node";
 
-import { profile, siteLinks } from "~/data/profile";
+import { bulletText, profile, siteLinks } from "~/data/profile";
 
 import { Experience } from "./Experience";
 import { Skills } from "./Skills";
@@ -27,30 +27,19 @@ export default function Component() {
         About
       </h1>
 
-      {/* Bio */}
-      <div className="mb-14">
-        <p className="text-lg leading-relaxed text-gray-700 mb-4">
-          I've been building for the web for over 14 years. At my heart I'm a
-          full stack developer, and my passion is user experience
-          — creating tools that people actually want to use, whether that's a
-          graphical interface, a command line application, or a suite of APIs.
-        </p>
-        <p className="text-base leading-relaxed text-gray-600 mb-4">
-          My roots are in frontend development, but I've built up real depth in
-          backend and infrastructure over the years. That range lets me
-          understand the full end-to-end cycle regardless of where the work
-          lives in the stack.
-        </p>
-        <p className="text-base leading-relaxed text-gray-600">
-          TypeScript is my primary language — that's where my strength is.
-          Python is my second, and I reach for it often. Right now I'm a
-          Principal Software Engineer at{" "}
-          <span className="text-accent-dark font-medium">
-            MarketMuse (Siteimprove)
-          </span>
-          , and this site is my own corner of the internet to build and ship
-          ideas outside of work.
-        </p>
+      <div className="mb-14 max-w-[65ch]">
+        {profile.about.map((paragraph, i) => (
+          <p
+            key={i}
+            className={
+              i === 0
+                ? "text-lg leading-relaxed text-gray-700 mb-4"
+                : "text-base leading-relaxed text-gray-600 mb-4 last:mb-0"
+            }
+          >
+            {bulletText(paragraph)}
+          </p>
+        ))}
       </div>
 
       <section aria-labelledby="about-skills" className="mb-14">

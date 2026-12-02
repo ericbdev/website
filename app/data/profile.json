@@ -3,6 +3,11 @@
   "headline": "Principal Software Engineer · Full Stack",
   "valueStatement": "I'm a full stack engineer who brings ideas to life from first principles.",
   "approach": "I start with the problem and write the design down, so the team agrees before anyone builds. Then I build it end to end: React and TypeScript interfaces, Python and Node.js services, and the AWS infrastructure under them. I measure as I go, so each change earns its place.",
+  "about": [
+    "I've been building for the web for over 14 years. At my heart I'm a full stack developer, and my passion is user experience — creating tools that people actually want to use, whether that's a graphical interface, a command line application, or a suite of APIs.",
+    "My roots are in frontend development, but I've built up real depth in backend and infrastructure over the years. That range lets me understand the full end-to-end cycle regardless of where the work lives in the stack.",
+    "TypeScript is my primary language — that's where my strength is. Python is my second, and I reach for it often. Right now I'm a Principal Software Engineer at MarketMuse (Siteimprove), and this site is my own corner of the internet to build and ship ideas outside of work."
+  ],
   "location": "Cornwall, Ontario",
   "links": [
     {
