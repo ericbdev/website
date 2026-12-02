@@ -81,7 +81,7 @@ export default function Component() {
               {project.tech.map((t) => (
                 <li
                   key={t}
-                  className="px-3 py-1 rounded-full border border-accent-base text-accent-dark text-sm font-medium"
+                  className="px-3 py-1 rounded-full border-[1.5px] border-accent-base text-accent-dark text-sm font-medium"
                 >
                   {t}
                 </li>

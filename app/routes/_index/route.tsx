@@ -43,7 +43,7 @@ const outlineButton = cx([
   "min-h-[44px]",
   "px-6",
   "rounded-full",
-  "border",
+  "border-[1.5px]",
   "border-accent-base",
   "text-accent-dark",
   "hover:bg-accent-base",

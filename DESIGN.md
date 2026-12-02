@@ -82,8 +82,10 @@ is what this system relies on. See the open decision in the tracker.
 
 ### Shape and line
 
-- Borders are `1px`. Hairlines are `border-gray-100`; interactive outlines
-  are `border-accent-base`.
+- Small outlined elements (pill buttons, tags) use a slightly heavier
+  `border-[1.5px]`, so they hold their own beside the wordmark's stroke.
+  Large containers (cards, dividers) keep a `1px` hairline.
+- Hairlines are `border-gray-100`; interactive outlines are `border-accent-base`.
 - Radius: `rounded-full` for buttons, tags and icon buttons; `rounded-lg`
   for cards.
 - No shadows.
@@ -106,9 +108,9 @@ wordmark relative to their size (8.3% vs 4.3%). Use `strokeWidth={1.5}`.
 
 | Component | Classes (core) |
 |---|---|
-| Outline button | `inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full border border-accent-base text-accent-dark hover:bg-accent-base hover:text-white transition-colors duration-300` |
+| Outline button | `inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full border-[1.5px] border-accent-base text-accent-dark hover:bg-accent-base hover:text-white transition-colors duration-300` |
 | Text link | `text-accent-base hover:text-accent-dark underline underline-offset-2 transition-colors duration-300` |
-| Tag | `px-3 py-1 rounded-full border border-accent-base text-accent-dark text-sm font-medium` |
+| Tag | `px-3 py-1 rounded-full border-[1.5px] border-accent-base text-accent-dark text-sm font-medium` |
 | Card | `rounded-lg border border-gray-100 p-6` (hover: `border-accent-base`) |
 | Icon link | `w-[44px] h-[44px] rounded-full text-accent-base hover:text-accent-dark`, with `aria-label` |
 | Focus | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-base` |
