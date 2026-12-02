@@ -20,9 +20,6 @@ const config = {
           base: "#1eb9c1",
           light: "#21ced7",
           lighter: "#5fdfe6",
-          // 5.9:1 on white. Use for text and filled controls; the lighter
-          // accents fail WCAG AA contrast for body-size text.
-          ink: "#0f6f74",
         },
       },
       height: {

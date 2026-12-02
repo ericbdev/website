@@ -18,8 +18,8 @@ export type Profile = {
   status?: string;
   /** Public URL of the PDF résumé. Rendered only when set (#7). */
   resumeUrl?: string;
-  /** Write-up on how the logo animation works. Rendered only when set (#10). */
-  logoWriteupUrl?: string;
+  /** The original full-page logo scroller, kept as a standalone page. */
+  labUrl?: string;
   links: {
     linkedin: ProfileLink;
     github: ProfileLink;
@@ -31,7 +31,8 @@ export const profile: Profile = {
   name: "Eric Bright",
   headline: "Principal Software Engineer · Frontend Platform & Design Systems",
   valueStatement:
-    "I build the templates, component libraries and standards that make whole engineering teams faster.",
+    "I'm a full stack engineer who brings ideas to life from first principles.",
+  labUrl: "/lab/triangulation",
   links: {
     linkedin: {
       label: "LinkedIn",

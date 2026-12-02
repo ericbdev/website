@@ -31,39 +31,36 @@ const focusRing = cx([
   "focus-visible:outline",
   "focus-visible:outline-2",
   "focus-visible:outline-offset-2",
-  "focus-visible:outline-accent-ink",
+  "focus-visible:outline-accent-base",
 ]);
 
-const buttonBase = cx([
+// Outlined pill, matching the tech tags on About and Projects.
+const outlineButton = cx([
   "inline-flex",
   "items-center",
   "justify-center",
   "gap-2",
   "min-h-[44px]",
-  "px-5",
-  "rounded",
-  "font-bold",
-  "motion-safe:transition-colors",
-  "motion-safe:duration-150",
+  "px-6",
+  "rounded-full",
+  "border",
+  "border-accent-base",
+  "text-accent-dark",
+  "hover:bg-accent-base",
+  "hover:text-white",
+  "transition-colors",
+  "duration-300",
   focusRing,
 ]);
 
-const primaryButton = cx([
-  buttonBase,
-  "flex-1",
-  "sm:flex-none",
-  "bg-accent-ink",
-  "text-white",
-  "hover:bg-gray-900",
-]);
-
-const secondaryButton = cx([
-  buttonBase,
-  "border-2",
-  "border-accent-ink",
-  "text-accent-ink",
-  "hover:bg-accent-ink",
-  "hover:text-white",
+const textLink = cx([
+  "text-accent-base",
+  "hover:text-accent-dark",
+  "transition-colors",
+  "duration-300",
+  "underline",
+  "underline-offset-2",
+  focusRing,
 ]);
 
 const proofLinks = [
@@ -73,8 +70,6 @@ const proofLinks = [
 
 export default function Component() {
   const { linkedin, github } = profile.links;
-  // LinkedIn is the contact route. It leads until the résumé PDF exists (#7).
-  const linkedinClass = profile.resumeUrl ? secondaryButton : primaryButton;
 
   return (
     <div className="layout--outer w-full">
@@ -90,7 +85,7 @@ export default function Component() {
           "flex-col",
           "justify-center",
           "min-h-[calc(100svh-76px-96px)]",
-          "py-10",
+          "py-12",
         ])}
       >
         <LogoFull
@@ -102,55 +97,32 @@ export default function Component() {
             "h-[84px]",
             "md:w-[370px]",
             "md:h-[120px]",
-            "mb-8",
+            "mb-10",
           ])}
         />
 
         <h1
           id="home-title"
-          className={cx([
-            "font-display",
-            "font-bold",
-            "leading-tight",
-            "text-[2rem]",
-            "md:text-[2.75rem]",
-          ])}
+          className="font-display font-bold leading-tight text-4xl md:text-5xl"
         >
           {profile.name}
         </h1>
 
-        <p
-          className={cx([
-            "mt-2",
-            "text-lg",
-            "md:text-xl",
-            "font-bold",
-            "text-accent-ink",
-          ])}
-        >
+        <p className="mt-3 text-lg md:text-xl text-accent-dark">
           {profile.headline}
         </p>
 
-        <p
-          className={cx([
-            "mt-4",
-            "max-w-[40ch]",
-            "text-lg",
-            "md:text-xl",
-            "leading-relaxed",
-            "text-gray-700",
-          ])}
-        >
+        <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-gray-600">
           {profile.valueStatement}
         </p>
 
         {profile.status ? (
-          <p className="mt-3 text-sm text-gray-600">{profile.status}</p>
+          <p className="mt-4 text-sm text-gray-500">{profile.status}</p>
         ) : null}
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-10 flex flex-wrap items-center gap-4">
           {profile.resumeUrl ? (
-            <a href={profile.resumeUrl} className={primaryButton}>
+            <a href={profile.resumeUrl} className={outlineButton}>
               Résumé (PDF)
             </a>
           ) : null}
@@ -158,7 +130,7 @@ export default function Component() {
             href={linkedin.href}
             target="_blank"
             rel="noreferrer"
-            className={linkedinClass}
+            className={outlineButton}
           >
             <Linkedin aria-hidden size={18} color="currentColor" />
             Message me on {linkedin.label}
@@ -174,11 +146,11 @@ export default function Component() {
               "justify-center",
               "w-[44px]",
               "h-[44px]",
-              "rounded",
-              "text-gray-700",
-              "hover:text-accent-ink",
-              "motion-safe:transition-colors",
-              "motion-safe:duration-150",
+              "rounded-full",
+              "text-accent-base",
+              "hover:text-accent-dark",
+              "transition-colors",
+              "duration-300",
               focusRing,
             ])}
           >
@@ -186,13 +158,10 @@ export default function Component() {
           </a>
         </div>
 
-        {profile.logoWriteupUrl ? (
-          <p className="mt-6 text-sm">
-            <Link
-              to={profile.logoWriteupUrl}
-              className={cx(["text-gray-600", "underline", focusRing])}
-            >
-              How the logo animation works →
+        {profile.labUrl ? (
+          <p className="mt-8 text-sm">
+            <Link to={profile.labUrl} className={textLink}>
+              Play with the original full-page scroller
             </Link>
           </p>
         ) : null}
@@ -200,29 +169,26 @@ export default function Component() {
 
       <nav
         aria-label="More about Eric"
-        className={cx(["border-t", "border-gray-100", "pt-8", "pb-16"])}
+        className={cx(["border-t", "border-gray-100", "pt-10", "pb-16"])}
       >
-        <ul className={cx(["grid", "gap-4", "sm:grid-cols-2"])}>
+        <ul className={cx(["grid", "gap-6", "sm:grid-cols-2"])}>
           {proofLinks.map(({ to, label }) => (
             <li key={to}>
               <Link
                 to={to}
                 className={cx([
-                  "group",
                   "flex",
                   "items-center",
                   "justify-between",
-                  "min-h-[44px]",
                   "rounded-lg",
                   "border",
-                  "border-gray-200",
-                  "p-5",
-                  "font-display",
-                  "font-bold",
+                  "border-gray-100",
+                  "hover:border-accent-base",
+                  "p-6",
                   "text-lg",
-                  "hover:border-accent-ink",
-                  "motion-safe:transition-colors",
-                  "motion-safe:duration-150",
+                  "text-gray-700",
+                  "transition-colors",
+                  "duration-300",
                   focusRing,
                 ])}
               >
@@ -230,7 +196,7 @@ export default function Component() {
                 <ArrowRight
                   aria-hidden
                   size={20}
-                  className="text-accent-ink"
+                  className="text-accent-base"
                 />
               </Link>
             </li>
