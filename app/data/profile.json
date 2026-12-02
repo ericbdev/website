@@ -130,12 +130,11 @@
           "title": "Principal Software Engineer — MarketMuse",
           "period": "2024 – Present",
           "bullets": [
-            "Built a reusable service template so teams could stand up a secure, observable and tested API in a day instead of weeks.",
-            "Wrote design proposals and architecture decision records to align teams before building.",
-            "Brought distributed cloud services up to enterprise security requirements.",
-            "Defined how leadership measures AI adoption across engineering, and built the reporting for it.",
-            "Wrote shared AI engineering standards (agent skills and guardrails) that other teams adopt.",
-            "Reduced monthly authorization costs by nearly $10k USD."
+            "Wrote the AI engineering standards (agent skills and guardrails) that other teams adopt, and defined how leadership measures AI adoption, with reporting I built.",
+            "Wrote the design proposals and architecture decision records that teams align on before building.",
+            "Cut the time to stand up a secure, observable, tested API from weeks to a day with a reusable service template.",
+            "Cut authorization costs by nearly $10k USD a month.",
+            "Brought distributed cloud services up to enterprise security requirements."
           ],
           "extraBullets": [
             "Shipped a third-party AI integration in the core product's large shared codebase.",
@@ -148,16 +147,18 @@
           "title": "Lead Frontend Developer — MarketMuse",
           "period": "2021 – 2024",
           "bullets": [
-            "Maintained the product's Create React App application at scale and moved it into an Nx monorepo feature by feature. The shared base packages were isomorphic, working under both SSR and React Server Components. Kept it current through major Nx upgrades, with CI that builds, tests and deploys only the apps a change affects.",
-            "Made the app faster to load and render: split out heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts and styles, and memoized expensive table and heatmap rendering.",
+            "Unified three products into one experience, leading two direct reports.",
+            "Broke up the legacy React monolith into an Nx monorepo, feature by feature, with shared packages that run under SSR and React Server Components, and CI that ships only what a change affects.",
+            "Built an LLM-assisted writing service that pairs proprietary SEO data with OpenAI to help content creators.",
             {
               "text": "Built login and MFA security alerting, using geo-IP context to flag suspicious account activity.",
               "cv": false
             },
-            "Built an LLM-assisted writing service using proprietary SEO data and OpenAI to aid content creators.",
-            "Unified three separate products into one cohesive experience, leading two direct reports through the effort."
+            "Made the app faster to load and render by code-splitting heavy features and the rich-text editor, and lazy-loading third-party scripts."
           ],
           "extraBullets": [
+            "Maintained the product's Create React App application at scale and moved it into an Nx monorepo feature by feature. The shared base packages were isomorphic, working under both SSR and React Server Components. Kept it current through major Nx upgrades, with CI that builds, tests and deploys only the apps a change affects.",
+            "Made the app faster to load and render: split out heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts and styles, and memoized expensive table and heatmap rendering.",
             "Built the shared component library in Storybook (layout, buttons, tables, navigation, badges), plus shared packages for styles, i18n and access control.",
             "Upgraded the product's frontend to React 18 and sped up its test suite by switching Jest to SWC.",
             "Contributed to an open-source rich-text editor library built on Slate, then sped up string matching and highlighting in the product's editor.",
@@ -168,8 +169,8 @@
           "title": "Senior JavaScript Developer — MarketMuse",
           "period": "2019 – 2021",
           "bullets": [
-            "Migrated 50k users off custom auth systems, eliminating account-sharing abuse.",
-            "Led a team of Python engineers to rebuild a BFFE platform from Node.js, improving reliability and stability."
+            "Led a team of Python engineers rebuilding the backend-for-frontend layer from Node.js, making it more reliable.",
+            "Migrated 50k users off custom auth systems, eliminating account-sharing abuse."
           ],
           "extraBullets": [
             "Created a Webpack templating system for painless transactional email updates."
