@@ -65,6 +65,10 @@ export default function App() {
           </div>
           <Footer />
         </div>
+        <div
+          id={SELECTORS_MAIN.SITE_PORTAL}
+          className={cx(["absolute", "top-0", "left-0", "z-20"])}
+        />
         <Scripts />
         <LiveReload />
       </body>

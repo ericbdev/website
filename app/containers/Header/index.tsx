@@ -30,6 +30,8 @@ const listClassNames = cx([
 export function Header() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
+  // The triangulation lab flies its own logo into this slot.
+  const isLab = pathname === "/lab/triangulation";
 
   // On the home page the logo link scrolls back to the top, which replays
   // the logo flight in reverse.
@@ -54,7 +56,7 @@ export function Header() {
             "focus-visible:outline",
             "focus-visible:outline-2",
             "focus-visible:outline-offset-2",
-            "focus-visible:outline-accent-ink",
+            "focus-visible:outline-accent-base",
           ])}
         >
           <LogoShort
@@ -65,6 +67,7 @@ export function Header() {
               "h-logo-eb",
               "w-logo-eb--short",
               isHome && "logo--await-flight",
+              isLab && "invisible",
             ])}
           />
         </Link>

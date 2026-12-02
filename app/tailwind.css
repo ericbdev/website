@@ -11,9 +11,16 @@
     @apply relative;
   }
 
-  /* The flying home logo sits above the sticky header (z-masthead). */
+  .eb-logo {
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+
+  /* The flying home logo sits above the sticky header (z-masthead) and
+     tracks scroll 1:1, so it skips the transform easing. */
   .eb-logo--flyer {
     z-index: 1001;
+    transition: none;
   }
 
   .eb-logo path {
