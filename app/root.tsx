@@ -49,7 +49,12 @@ export default function App() {
           >
             <Header />
 
-            <Outlet />
+            <main
+              id={SELECTORS_MAIN.MAIN}
+              className={cx(["flex", "flex-col", "flex-1"])}
+            >
+              <Outlet />
+            </main>
             <ScrollRestoration />
           </div>
           <Footer />
