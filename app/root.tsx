@@ -9,11 +9,6 @@ import {
 } from "@remix-run/react";
 import cx from "classnames";
 
-import "fontsource-roboto/400.css";
-import "fontsource-roboto/700.css";
-import "fontsource-open-sans/400.css";
-import "fontsource-open-sans/700.css";
-
 import { Header } from "~/containers/Header";
 import { Footer } from "~/components/Footer";
 import { SELECTORS_MAIN } from "~/config/domSelectors";
