@@ -103,7 +103,7 @@ export default function Component() {
 
         <h1
           id="home-title"
-          className="font-display font-bold leading-tight text-4xl md:text-5xl"
+          className="font-display font-light leading-tight text-4xl md:text-5xl"
         >
           {profile.name}
         </h1>
@@ -132,7 +132,7 @@ export default function Component() {
             rel="noreferrer"
             className={outlineButton}
           >
-            <Linkedin aria-hidden size={18} color="currentColor" />
+            <Linkedin aria-hidden size={18} strokeWidth={1.5} color="currentColor" />
             Message me on {linkedin.label}
           </a>
           <a
@@ -154,7 +154,7 @@ export default function Component() {
               focusRing,
             ])}
           >
-            <GitHub aria-hidden size={24} color="currentColor" />
+            <GitHub aria-hidden size={24} strokeWidth={1.5} color="currentColor" />
           </a>
         </div>
 
@@ -196,6 +196,7 @@ export default function Component() {
                 <ArrowRight
                   aria-hidden
                   size={20}
+                  strokeWidth={1.5}
                   className="text-accent-base"
                 />
               </Link>
