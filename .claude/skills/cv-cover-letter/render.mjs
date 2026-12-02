@@ -42,6 +42,22 @@ if (!contact.phone || !contact.email) {
   console.warn("warning: no phone/email; copy profile.local.example.json to profile.local.json");
 }
 const cv = { ...profile, ...app.cv }; // the application may override any CV field
+
+// The shared profile also feeds the website, so some entries are marked for
+// one or the other: a link or bullet with `cv: false` is site-only, and a
+// company with `cvCondensed: true` prints as one line under "Earlier roles".
+const forCv = (items = []) => items.filter((i) => typeof i === "string" || i.cv !== false);
+const text = (i) => (typeof i === "string" ? i : i.text);
+const years = (period) => (period.match(/\d{4}/g) ?? []).map(Number);
+const condensed = cv.experience.filter((c) => c.cvCondensed);
+const earlierBlock =
+  cv.earlier ??
+  (condensed.length
+    ? {
+        period: `${Math.min(...condensed.flatMap((c) => years(c.period)))} – ${Math.max(...condensed.flatMap((c) => years(c.period)))}`,
+        items: condensed.map((c) => `**${c.company}**, ${c.period}: ${c.roles.flatMap((r) => forCv(r.bullets).map(text)).join(" ")}`),
+      }
+    : null);
 const fill = (s) => s.replaceAll("{company}", app.company ?? "").replaceAll("{role}", app.role ?? "");
 
 // --- helpers ---------------------------------------------------------------
@@ -83,7 +99,8 @@ const head = (title, extraCss = "") => `<!doctype html><html lang="en"><head><me
 
 function masthead({ withProfiles }) {
   const line1 = [esc(cv.location), contact.phone && esc(contact.phone), contact.email && `<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`].filter(Boolean);
-  const links = withProfiles ? cv.links : cv.links.slice(0, 1);
+  const cvLinks = forCv(cv.links);
+  const links = withProfiles ? cvLinks : cvLinks.slice(0, 1);
   const line2 = links.map(link);
   const lines = withProfiles
     ? `<div class="contact">${line1.map((x) => `<span>${x}</span>`).join("")}</div><div class="contact" style="margin-top:2px">${line2.join("")}</div>`
@@ -95,15 +112,16 @@ function masthead({ withProfiles }) {
 function resumeHtml() {
   const skills = cv.skills.map((g) => `<dt>${esc(g.label)}</dt><dd>${g.items.map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</dd>`).join("");
   const experience = cv.experience
+    .filter((c) => !c.cvCondensed)
     .map(
       (c) => `<div class="company"><h3>${esc(c.company)}</h3><span class="when">${esc(c.period)}</span></div>
 <div class="roles">${c.roles
-        .map((r) => `<div class="role"><div class="role-head"><strong>${esc(r.title)}</strong><span class="when">${esc(r.period)}</span></div>${dash(r.bullets)}</div>`)
+        .map((r) => `<div class="role"><div class="role-head"><strong>${esc(r.title)}</strong><span class="when">${esc(r.period)}</span></div>${dash(forCv(r.bullets).map(text))}</div>`)
         .join("")}</div>`,
     )
     .join("");
-  const earlier = cv.earlier
-    ? `<div class="company" style="margin-top:6px"><h3>Earlier roles</h3><span class="when">${esc(cv.earlier.period)}</span></div><div class="roles"><ul class="dash earlier">${cv.earlier.items.map((i) => `<li>${md(i)}</li>`).join("")}</ul></div>`
+  const earlier = earlierBlock
+    ? `<div class="company" style="margin-top:6px"><h3>Earlier roles</h3><span class="when">${esc(earlierBlock.period)}</span></div><div class="roles"><ul class="dash earlier">${earlierBlock.items.map((i) => `<li>${md(i)}</li>`).join("")}</ul></div>`
     : "";
   const projects = (cv.projects ?? [])
     .map((p) => {

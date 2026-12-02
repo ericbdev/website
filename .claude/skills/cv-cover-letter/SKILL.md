@@ -16,7 +16,7 @@ Produces a reproducible, tailored CV (2 pages max) and cover letter (1 page) for
 
 | File | What it holds |
 | --- | --- |
-| `app/data/profile.json` (repo root) | The master profile, **shared with the website**: name, headline, value statement and approach (the CV summary), links, and every verified fact, bullet and project. Change it only when the site should change too. `bullets` are the defaults; `extraBullets` and `extraProjects` are verified extras to swap in when a posting calls for them (Python-heavy roles: the Python starter, the Python and NLP skill rows first). |
+| `app/data/profile.json` (repo root) | The master profile, **shared with the website** (the home and About pages read it): name, headline, value statement and approach (the CV summary), links, skills, experience, education and projects. The site's wording is canonical; change it only when the site should change too. Markers decide where an entry appears: a bullet or link with `"cv": false` is site-only, a link with `"site": false` is CV-only, a company with `"cvCondensed": true` prints as one line under "Earlier roles", and `extraBullets` are CV-only extras the site never shows. `app/data/profile.ts` types the file, so `yarn typecheck` fails if it drifts. `bullets` are the defaults; `extraBullets` and `extraProjects` are verified extras to swap in when a posting calls for them (Python-heavy roles: the Python starter, the Python and NLP skill rows first). |
 | `example-application.json` | The shape of one application. Copy it per position. |
 | `style.css` | Print styles. Keep tokens in step with `tailwind.config.ts`. |
 | `render.mjs` | Builds the HTML and PDFs, then checks the page counts. |

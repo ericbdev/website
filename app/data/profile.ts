@@ -1,49 +1,92 @@
-// The site's view of app/data/profile.json, the single source of profile
-// data for both the website and the PDF résumé
+// The site's typed view of app/data/profile.json, the single source of
+// profile data for both the website and the PDF résumé
 // (.claude/skills/cv-cover-letter/render.mjs). Edit the JSON, not this file.
 // One-off tailoring for an application belongs in that application's
 // .applications/*.json overrides, never in the shared profile.
 
-import data from "./profile.json";
+import json from "./profile.json";
 
-export type ProfileLink = {
-  label: string;
-  href: string;
+/** A bullet is shown on the site and the CV, unless marked `cv: false`. */
+export type Bullet = string | { text: string; cv: boolean };
+
+export type Role = {
+  title: string;
+  period: string;
+  bullets: Bullet[];
+  /** Verified extras for tailoring a CV. Never shown on the site. */
+  extraBullets?: string[];
 };
 
-export type Profile = {
+export type Company = {
+  company: string;
+  period: string;
+  /** Printed as one line under "Earlier roles" on the CV. */
+  cvCondensed?: boolean;
+  roles: Role[];
+};
+
+export type ProfileLink = {
+  /** How the CV prints it, e.g. "github.com/ericbdev". */
+  label: string;
+  href: string;
+  /** How the site names it, e.g. "GitHub". */
+  name?: string;
+  site?: boolean;
+  cv?: boolean;
+};
+
+export type SkillGroup = { label: string; items: string[] };
+
+export type ProfileData = {
   name: string;
   headline: string;
   valueStatement: string;
   /** How the work gets done; a short paragraph under the value statement. */
-  approach?: string;
+  approach: string;
   location: string;
-  /** e.g. "Cornwall, Ontario · Eastern Time". Rendered only when set (#7). */
-  status?: string;
-  /** Public URL of the PDF résumé. Rendered only when set (#7). */
-  resumeUrl?: string;
-  links: {
-    linkedin: ProfileLink;
-    github: ProfileLink;
-  };
+  links: ProfileLink[];
+  skills: SkillGroup[];
+  experience: Company[];
+  education: { title: string; where: string };
 };
 
-const findLink = (host: string, label: string): ProfileLink => {
-  const link = data.links.find(({ href }) => new URL(href).host === host);
+// Fails the typecheck if the JSON drifts from the shape the site and the CV
+// rely on, such as a missing field or a malformed bullet.
+const data: ProfileData = json;
+
+export const bulletText = (bullet: Bullet) =>
+  typeof bullet === "string" ? bullet : bullet.text;
+
+/** Links the site shows, named for the site (GitHub, LinkedIn, …). */
+export const siteLinks = data.links
+  .filter((link) => link.site !== false)
+  .map((link) => ({ ...link, label: link.name ?? link.label }));
+
+const findLink = (host: string) => {
+  const link = siteLinks.find(({ href }) => new URL(href).host === host);
   if (!link) {
     throw new Error(`app/data/profile.json: no link for ${host}`);
   }
-  return { label, href: link.href };
+  return link;
 };
 
-export const profile: Profile = {
+export const profile = {
   name: data.name,
   headline: data.headline,
   valueStatement: data.valueStatement,
   approach: data.approach,
   location: data.location,
+  /** e.g. "Cornwall, Ontario · Eastern Time". Rendered only when set (#7). */
+  status: undefined as string | undefined,
+  /** Public URL of the PDF résumé. Rendered only when set (#7). */
+  resumeUrl: undefined as string | undefined,
   links: {
-    linkedin: findLink("www.linkedin.com", "LinkedIn"),
-    github: findLink("github.com", "GitHub"),
+    linkedin: findLink("www.linkedin.com"),
+    github: findLink("github.com"),
   },
+  skills: data.skills,
+  experience: data.experience,
+  education: data.education,
 };
+
+export type Profile = typeof profile;
