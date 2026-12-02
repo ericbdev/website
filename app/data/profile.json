@@ -34,92 +34,82 @@
   ],
   "skills": [
     {
-      "label": "Languages",
+      "label": "Deep",
       "items": [
         "TypeScript",
-        "Python",
-        "Node.js",
-        "GraphQL",
-        "CSS",
-        "HTML"
-      ]
-    },
-    {
-      "label": "Web Platform",
-      "items": [
         "React",
-        "Remix (SSR)",
-        "Next.js",
-        "Create React App",
-        "SSR & React Server Components",
-        "Redux / RTK",
-        "Nx",
-        "Turborepo",
-        "Design Systems",
-        "Storybook",
-        "WCAG Accessibility",
-        "Tailwind CSS",
-        "Apollo",
-        "Webpack",
-        "Vite"
-      ]
-    },
-    {
-      "label": "Python",
-      "items": [
-        "Python 3.12",
+        "Node.js",
+        "Python",
         "FastAPI",
+        "SSR (Remix, Next.js, RSC)",
+        "AWS serverless (Lambda, API Gateway, DynamoDB)",
+        "Monorepos (Nx)",
+        "LLM evaluation",
+        "System design & ADRs"
+      ]
+    },
+    {
+      "label": "Working knowledge",
+      "items": [
+        "GraphQL",
         "Pydantic",
-        "asyncio & aioboto3",
-        "boto3",
-        "AWS Lambda Powertools",
-        "Pytest",
-        "pytest-asyncio",
-        "moto",
-        "uv",
-        "Ruff",
-        "ty",
-        "Cookiecutter"
-      ]
-    },
-    {
-      "label": "NLP & AI",
-      "items": [
-        "spaCy",
-        "NumPy & SciPy",
-        "trafilatura & lxml",
-        "TF-IDF / NMF",
-        "Embeddings & Similarity",
-        "LLM-as-Judge Evaluation",
-        "OpenAI & Instructor",
-        "AWS Bedrock"
-      ]
-    },
-    {
-      "label": "Cloud",
-      "items": [
-        "AWS Lambda",
-        "API Gateway",
-        "DynamoDB",
-        "CloudFront / WAF",
-        "KMS",
-        "Kubernetes",
+        "Terraform",
         "Docker",
-        "Terraform"
-      ]
-    },
-    {
-      "label": "Quality & Ops",
-      "items": [
+        "Kubernetes",
         "OpenTelemetry",
-        "X-Ray",
         "Datadog",
-        "Jest",
-        "Cypress",
         "Playwright",
-        "Architecture Decision Records"
-      ]
+        "spaCy & NLP",
+        "OpenAI & Bedrock"
+      ],
+      "plain": true
     }
+  ],
+  "extraSkills": [
+    "CSS",
+    "HTML",
+    "Remix (SSR)",
+    "Next.js",
+    "Create React App",
+    "SSR & React Server Components",
+    "Redux / RTK",
+    "Nx",
+    "Turborepo",
+    "Design Systems",
+    "Storybook",
+    "WCAG Accessibility",
+    "Tailwind CSS",
+    "Apollo",
+    "Webpack",
+    "Vite",
+    "Python 3.12",
+    "asyncio & aioboto3",
+    "boto3",
+    "AWS Lambda Powertools",
+    "Pytest",
+    "pytest-asyncio",
+    "moto",
+    "uv",
+    "Ruff",
+    "ty",
+    "Cookiecutter",
+    "spaCy",
+    "NumPy & SciPy",
+    "trafilatura & lxml",
+    "TF-IDF / NMF",
+    "Embeddings & Similarity",
+    "LLM-as-Judge Evaluation",
+    "OpenAI & Instructor",
+    "AWS Bedrock",
+    "AWS Lambda",
+    "API Gateway",
+    "DynamoDB",
+    "CloudFront / WAF",
+    "KMS",
+    "X-Ray",
+    "Jest",
+    "Cypress",
+    "Architecture Decision Records"
   ],
   "experience": [
     {

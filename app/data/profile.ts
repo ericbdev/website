@@ -35,7 +35,12 @@ export type ProfileLink = {
   cv?: boolean;
 };
 
-export type SkillGroup = { label: string; items: string[] };
+export type SkillGroup = {
+  label: string;
+  items: string[];
+  /** Working knowledge: plain text on the site, not outlined tags. */
+  plain?: boolean;
+};
 
 export type ProfileData = {
   name: string;
@@ -48,6 +53,8 @@ export type ProfileData = {
   location: string;
   links: ProfileLink[];
   skills: SkillGroup[];
+  /** Verified skills kept for tailoring a CV. Never shown on the site. */
+  extraSkills?: string[];
   experience: Company[];
   education: { title: string; where: string };
 };
