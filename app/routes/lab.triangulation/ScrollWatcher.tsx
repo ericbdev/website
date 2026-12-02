@@ -59,6 +59,8 @@ const ScrollWatcher: React.FC<Props> = ({ children, id, offset }) => {
     [boundsRect, offset]
   );
 
+  // Runs once on mount, as in the original; cb is intentionally omitted.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => cb(initPos), []);
 
   // scroll monitoring

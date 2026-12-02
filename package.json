@@ -10,6 +10,7 @@
     "dev": "remix dev --manual",
     "start": "remix-serve build",
     "typecheck": "tsc",
+    "lint": "eslint app --ext .ts,.tsx",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

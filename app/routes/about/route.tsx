@@ -1,5 +1,4 @@
 import type { MetaFunction } from "@remix-run/node";
-import cx from "classnames";
 
 export const meta: MetaFunction = () => [
   { title: "About | @ericbdev" },
