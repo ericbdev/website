@@ -11,6 +11,12 @@ here anything the repo already says (stack, scripts, paths, types).
   site and the PDF résumé. Change it only when the site should change too;
   one-off tailoring for a job application goes in the git-ignored
   `.applications/*.json`, never in the shared profile.
+- **The CV inherits from the site.** Whether it renders as JSX or a PDF,
+  every sentence comes from `profile.json`. The CV summary and cover-letter
+  framing are the About intro (`valueStatement`, `approach`, `about`); the
+  CV never carries a story the site doesn't tell. CV-only material is
+  limited to the verified reserves (`extraBullets`, `extraSkills`,
+  `extraProjects`) and links marked `"site": false`.
 - **`DESIGN.md` is the design system.** Follow it, and tick its tracker as
   items land.
 - **The triangulation page is deliberate.** It keeps the original
