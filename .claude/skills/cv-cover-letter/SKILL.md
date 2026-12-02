@@ -5,7 +5,7 @@ description: Tailor Eric Bright's CV and cover letter to a job posting and rende
 
 # CV and cover letter
 
-Produces a reproducible, tailored CV (2 pages max) and cover letter (1 page) for one position, styled after ericbdev.com: Roboto and Open Sans, the teal accent tokens from `tailwind.config.ts`, and the site's logotype.
+Produces a reproducible, tailored CV (2 pages max) and cover letter (1 page) for one position, styled after ericbdev.com: `system-ui` type, the teal accent tokens from `tailwind.config.ts`, and the site's logotype.
 
 ## Inputs
 

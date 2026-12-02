@@ -71,22 +71,6 @@ const link = (l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`;
 const dash = (items) => `<ul class="dash">${items.map((b) => `<li>${md(b)}</li>`).join("")}</ul>`;
 const tags = (items, cls = "tags") => `<div class="${cls}">${items.map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</div>`;
 
-function fontFaces() {
-  const fonts = [
-    ["Roboto", 400, "fontsource-roboto/files/roboto-latin-400-normal.woff2"],
-    ["Roboto", 700, "fontsource-roboto/files/roboto-latin-700-normal.woff2"],
-    ["Open Sans", 400, "fontsource-open-sans/files/open-sans-latin-400-normal.woff2"],
-    ["Open Sans", 600, "fontsource-open-sans/files/open-sans-latin-600-normal.woff2"],
-    ["Open Sans", 700, "fontsource-open-sans/files/open-sans-latin-700-normal.woff2"],
-  ];
-  return fonts
-    .map(([family, weight, rel]) => {
-      const data = fs.readFileSync(path.join(repo, "node_modules", rel)).toString("base64");
-      return `@font-face{font-family:"${family}";font-weight:${weight};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
-    })
-    .join("\n");
-}
-
 function logo() {
   // Reuse the site's logotype so the PDFs never drift from the website.
   const src = read(path.join(repo, "app/components/Logo/LogoFull.tsx"));
@@ -95,7 +79,7 @@ function logo() {
 }
 
 const head = (title, extraCss = "") => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>
-<style>${fontFaces()}\n${read(path.join(here, "style.css"))}\n${extraCss}</style></head>`;
+<style>${read(path.join(here, "style.css"))}\n${extraCss}</style></head>`;
 
 function masthead({ withProfiles }) {
   const line1 = [esc(cv.location), contact.phone && esc(contact.phone), contact.email && `<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`].filter(Boolean);
