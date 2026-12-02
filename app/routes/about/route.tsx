@@ -229,7 +229,7 @@ export default function Component() {
                 {items.map((skill) => (
                   <li
                     key={skill}
-                    className="px-3 py-1 rounded-full border border-accent-base text-accent-dark text-sm font-medium"
+                    className="px-3 py-1 rounded-full border-[1.5px] border-accent-base text-accent-dark text-sm font-medium"
                   >
                     {skill}
                   </li>
