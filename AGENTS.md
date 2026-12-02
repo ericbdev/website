@@ -26,10 +26,18 @@ conflict with a new request.
 - Headline: **Principal Software Engineer · Full Stack**. Blurb: *"I'm a
   full stack engineer who brings ideas to life from first principles."*
   Don't lead with frontend platform, design systems or "templates"; that's
-  who he was years ago.
+  who he was years ago. Breaking up the legacy React monolith is the
+  exception: tell it as an architecture migration that shows his
+  JavaScript, not as platform or design-system work.
 - Ground every claim in the profile, the CV or Eric's own words. Never
   invent a metric, title or scope. When content is thin, ask.
 - Copy is plain, specific and short.
+- Work stories are anonymized: no company, product or internal service
+  names, and no real architecture. Keep the service template vague, with
+  no team counts or internals.
+- Topic Model is Eric's own tool and IP; its source is private. Brew Map's
+  source is private too, and it has no active users: he built it to plan
+  trips and track his own visits. Don't claim users or link a repo.
 
 **Contact**
 - LinkedIn is the contact route. **No email links, `mailto:`, email
@@ -44,11 +52,17 @@ conflict with a new request.
   pass accessibility checks.
 - Outlines over fills, with small controls a touch heavier than hairlines
   so they hold their own next to the wordmark.
+- Diagrams are drawn in **dark teal** (`accent-dark`), monoline, as inline
+  SVG with real text labels.
 
 **Craft**
 - **Keep the craft, change the stage.** When something Eric built gets in
   the way (like the scroll-jacked logo), move it somewhere it can be enjoyed
   instead of deleting it, and make the new version show off the same skill.
+- Eric designed every character of the wordmark and has the full alphabet
+  in that style. Treat his lettering as part of the identity, and use his
+  own explanation of its shape and scaling logic rather than reverse
+  engineering it (#19).
 - Motion is the logo's job: transform-only, linked to native scroll, never
   intercepting input, with a static fallback for reduced motion and no-JS.
 
