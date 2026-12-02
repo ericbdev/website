@@ -6,10 +6,13 @@ import { Experience } from "./Experience";
 import { Highlights } from "./Highlights";
 import { Skills } from "./Skills";
 
+// About's own description, not the home pitch: what the page covers, and
+// the first of the deep skills.
+const [a, b, c, d] = profile.skills[0].items;
 const description = `${profile.name}, ${profile.headline.replace(
   " · ",
   ", "
-)}. ${profile.valueStatement}`;
+)}. Experience, outcomes and skills across ${a}, ${b}, ${c} and ${d}.`;
 
 export const meta: MetaFunction = () => [
   { title: "About | @ericbdev" },
