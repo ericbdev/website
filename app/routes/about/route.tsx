@@ -58,7 +58,7 @@ export default function Component() {
         <div className="flex flex-col gap-4">
           {profile.skills.map(({ label: category, items }) => (
             <div key={category} className="flex flex-col sm:flex-row sm:items-start gap-2">
-              <span className="text-sm font-medium text-gray-400 w-28 shrink-0 pt-1">
+              <span className="text-sm font-medium text-gray-500 w-28 shrink-0 pt-1">
                 {category}
               </span>
               <ul className="flex flex-wrap gap-2">
@@ -86,7 +86,7 @@ export default function Component() {
             <div key={company}>
               <div className="flex items-baseline justify-between mb-4">
                 <h3 className="text-xl font-normal font-display">{company}</h3>
-                <span className="text-sm text-gray-400">{period}</span>
+                <span className="text-sm text-gray-500">{period}</span>
               </div>
               <div className="flex flex-col gap-6 pl-4 border-l border-gray-100">
                 {roles.map((role) => (
@@ -94,7 +94,7 @@ export default function Component() {
                     <div className="flex items-baseline justify-between mb-2">
                       <p className="font-medium text-gray-800">{role.title}</p>
                       {role.period && (
-                        <span className="text-sm text-gray-400">
+                        <span className="text-sm text-gray-500">
                           {role.period}
                         </span>
                       )}
@@ -123,7 +123,7 @@ export default function Component() {
           Education
         </h2>
         <p className="text-gray-700">{profile.education.title}</p>
-        <p className="text-sm text-gray-400">{profile.education.where}</p>
+        <p className="text-sm text-gray-500">{profile.education.where}</p>
       </div>
 
       {/* Find me */}
