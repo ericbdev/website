@@ -35,11 +35,11 @@ const config = {
         main: "500",
       },
       fontFamily: {
-        display: ["Roboto", "system-ui", "sans-serif"],
+        display: ["system-ui", "sans-serif"],
       },
     },
     fontFamily: {
-      sans: ["Open Sans", "system-ui", "sans-serif"],
+      sans: ["system-ui", "sans-serif"],
     },
   },
   plugins: [],

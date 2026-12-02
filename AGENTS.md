@@ -100,13 +100,15 @@ production build in a real browser:
   after; they should match.
 - After a profile change, render the CV and check it's ≤ 2 pages, with no
   stranded headings.
+- Measure the same checks on a build of the commit the branch started
+  from, so a finding is either new or pre-existing, not guessed.
 - Report what was measured, and say plainly when something wasn't checked.
 
 ## Git
 
-- Push only to the branch you were given, or branches Eric approved. Ask
-  before pushing new branches, opening or closing PRs, or rewriting history
-  anyone else might have.
+- Push only to the branch you were given, or branches Eric approved, and
+  open its PR as a **draft**; Eric marks it ready. Ask before pushing new
+  branches, closing PRs or rewriting history anyone else might have.
 - Commits are atomic and explain *why*, in plain sentences. Reference
   issues with `Closes #n` on the commit or PR that finishes them. Don't
   close an issue by hand before its PR merges.
@@ -132,7 +134,13 @@ production build in a real browser:
 
 ## Gotchas
 
-- The `fontsource` CSS imports aren't bundled by the Remix compiler, so the
-  live site renders in `system-ui` (see the open font decision in
-  `DESIGN.md`).
+- `package.json` pins Node 26. On another Node, set `YARN_IGNORE_ENGINES=1`
+  for `yarn` scripts.
+- `yarn remove` re-resolves unrelated lockfile entries. To drop a
+  dependency, delete its `yarn.lock` entry by hand and confirm with
+  `yarn install --frozen-lockfile`.
+- `yarn start` stops with a directory-import error on `build` (seen on Node
+  22); serve with `npx remix-serve build/index.js`.
+- A local `origin/main` can be stale; `git fetch origin main` before using
+  it as a baseline.
 - Vercel previews sit behind Vercel's login; verify locally instead.

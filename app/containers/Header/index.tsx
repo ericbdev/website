@@ -27,6 +27,23 @@ const listClassNames = cx([
   "gap-2",
 ]);
 
+// The active page gets a teal underline: a line, like the wordmark, not a
+// filled pill. NavLink sets aria-current="page" on it as well.
+const navLinkClassNames = ({ isActive }: { isActive: boolean }) =>
+  cx([
+    "rounded-sm",
+    "underline-offset-4",
+    "decoration-[1.5px]",
+    "transition-colors",
+    "duration-300",
+    "hover:text-accent-dark",
+    "focus-visible:outline",
+    "focus-visible:outline-2",
+    "focus-visible:outline-offset-2",
+    "focus-visible:outline-accent-base",
+    isActive && ["underline", "decoration-accent-base"],
+  ]);
+
 export function Header() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
@@ -73,13 +90,19 @@ export function Header() {
         </Link>
         <ul className={listClassNames}>
           <li>
-            <NavLink to="/">Home</NavLink>
+            <NavLink to="/" className={navLinkClassNames}>
+              Home
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/about">About</NavLink>
+            <NavLink to="/about" className={navLinkClassNames}>
+              About
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/projects">Projects</NavLink>
+            <NavLink to="/projects" className={navLinkClassNames}>
+              Projects
+            </NavLink>
           </li>
         </ul>
       </nav>

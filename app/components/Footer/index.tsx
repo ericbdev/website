@@ -41,7 +41,7 @@ export function Footer() {
             aria-label="GitHub"
             className={iconClass}
           >
-            <GitHub size={18} color="currentColor" />
+            <GitHub size={18} color="currentColor" strokeWidth={1.5} />
           </a>
           <a
             href="https://twitter.com/ericbdev"
@@ -50,7 +50,7 @@ export function Footer() {
             aria-label="Twitter"
             className={iconClass}
           >
-            <Twitter size={18} color="currentColor" />
+            <Twitter size={18} color="currentColor" strokeWidth={1.5} />
           </a>
           <a
             href="https://www.linkedin.com/in/eric-bright/"
@@ -59,7 +59,7 @@ export function Footer() {
             aria-label="LinkedIn"
             className={iconClass}
           >
-            <Linkedin size={18} color="currentColor" />
+            <Linkedin size={18} color="currentColor" strokeWidth={1.5} />
           </a>
         </div>
       </div>

@@ -46,7 +46,7 @@ Measured from `app/components/Logo/LogoFull.tsx` (viewBox 370 × 120):
 |---|---|---|
 | ink | `black` / `gray-800` | Headings, the wordmark |
 | body | `gray-600`, `gray-700` | Paragraphs |
-| muted | `gray-400`–`gray-500` | Dates, captions, footer |
+| muted | `gray-500` | Dates, captions, labels. `gray-400` fails AA on white (2.53:1), so it isn't used for text |
 | hairline | `gray-100` | Card borders, dividers |
 | `accent-base` | `#1eb9c1` | Outlines, links, icons, hover fills |
 | `accent-dark` | `#178f95` | Teal text, link hover |
@@ -59,11 +59,11 @@ teal stays on short labels, links and outlines.
 
 ### Type
 
-**Current reality:** `app/root.tsx` imports Roboto and Open Sans from
-`fontsource`, but the Remix compiler doesn't bundle those CSS imports, so no
-`@font-face` ships. The live site renders in **`system-ui`** (San Francisco
-on Apple devices, Segoe UI on Windows). Both have true light weights, which
-is what this system relies on. See the open decision in the tracker.
+**Decision: `system-ui`.** Both `font-sans` and `font-display` resolve to
+`system-ui` (San Francisco on Apple devices, Segoe UI on Windows, Roboto on
+Android). It has a true light weight everywhere, which this system relies
+on, and costs nothing to load. No webfont ships. Identity at display sizes
+comes from Eric's lettering (see *Lettering*), not from a loaded typeface.
 
 | Role | Size | Weight | Notes |
 |---|---|---|---|
@@ -97,6 +97,69 @@ is what this system relies on. See the open decision in the tracker.
 round caps. At their default `strokeWidth={2}` they're heavier than the
 wordmark relative to their size (8.3% vs 4.3%). Use `strokeWidth={1.5}`.
 
+### Diagrams
+
+Architecture and flow diagrams (the case studies in #10) are drawn like the
+wordmark: one line, no mass.
+
+| Trait | Value |
+|---|---|
+| Ink | `accent-dark` (`#178f95`) for strokes and labels |
+| Stroke | `1.5` units at 1:1 scale, one weight for the whole figure |
+| Joins and caps | `stroke-linejoin="round"`, `stroke-linecap="round"` |
+| Nodes | Outlined rectangles with an 8-unit radius (`rounded-lg`), `fill="none"` |
+| Arrows | Open chevrons, stroked, never filled |
+| Labels | Real `<text>`, `font-weight` 300, sentence case, `font-family` inherited |
+| Never | Fills, shadows, gradients, second colours, bold labels |
+
+Diagrams are **inline SVG**, so the labels stay real, selectable and
+indexable text. Each one has `role="img"`, an `aria-labelledby` pointing
+at its `<title>` and `<desc>`, and a `viewBox` with `width="100%"` so it
+scales to its column. The `<desc>` says in a sentence what the diagram
+shows, so a screen reader gets the point, not a list of boxes.
+
+```html
+<svg viewBox="0 0 360 80" width="100%" role="img"
+     aria-labelledby="dg-title dg-desc"
+     fill="none" stroke="#178f95" stroke-width="1.5"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title id="dg-title">Request flow</title>
+  <desc id="dg-desc">A browser request goes to the web app, which reads from the API.</desc>
+  <rect x="2" y="20" width="96" height="40" rx="8" />
+  <rect x="132" y="20" width="96" height="40" rx="8" />
+  <rect x="262" y="20" width="96" height="40" rx="8" />
+  <path d="M98 40h32m-6-5 6 5-6 5" />
+  <path d="M228 40h32m-6-5 6 5-6 5" />
+  <g fill="#178f95" stroke="none" font-size="13" font-weight="300"
+     text-anchor="middle">
+    <text x="50" y="44">Browser</text>
+    <text x="180" y="44">Web app</text>
+    <text x="310" y="44">API</text>
+  </g>
+</svg>
+```
+
+Keep the labels anonymized like the rest of the work stories: roles, not
+company, product or service names.
+
+### Lettering
+
+Eric designed every character of the wordmark and has the full alphabet in
+the same style. It's part of the identity, not a decoration.
+
+**Waiting on the source.** The letters exist only as an Illustrator `.ai`
+file, which can't be uploaded yet. Until it is in the repo:
+
+- don't reverse-engineer the construction from `LogoFull.tsx`; this section
+  records it in Eric's own words (stroke-to-height ratio, bowls, ascenders,
+  terminals, and how the stroke scales with size) once he supplies it;
+- don't draw new words in imitation of the wordmark.
+
+Once the letters are in, they're committed as one SVG per glyph, and the
+first use is chosen from: OG images, diagram title lines, or lowercase
+display headings. Anything drawn as an image keeps a real-text equivalent
+for screen readers and search.
+
 ### Motion
 
 - Colour: `transition-colors duration-300`.
@@ -124,17 +187,18 @@ they're fixed.
 
 - [x] Home hero: outlined pills, light spacing, teal restored (#6).
 - [x] Home `h1` and hero icons: light weight, 1.5 stroke (#6).
-- [ ] **Fonts: decide and make it real.** Either remove the dead
-  `fontsource` imports from `app/root.tsx` and commit to `system-ui`, or
-  load a typeface through `links` (e.g. a geometric sans with a true 300,
-  whose round bowls echo the wordmark). Until then, `font-display` and
-  `font-sans` both resolve to `system-ui`.
-- [ ] About `h1` is `text-6xl font-bold` → `font-light` (`app/routes/about/route.tsx:188`).
-- [ ] About `h2`s are `font-bold` → `font-light` (`about/route.tsx:220, 246, 287, 298`).
-- [ ] About company `h3` is `font-bold` → `font-normal` (`about/route.tsx:253`).
-- [ ] Projects `h1` is `text-6xl font-bold` → `font-light` (`app/routes/projects/route.tsx:59`).
-- [ ] Projects card `h2` is `font-bold` → `font-light` (`projects/route.tsx:74`).
-- [ ] 404 `h1` is `font-bold`, and the eyebrow is `uppercase tracking-widest` → light, sentence case (`app/routes/$.tsx:18-21`).
-- [ ] Footer icons: `strokeWidth={1.5}` (`app/components/Footer/index.tsx:44, 53, 62`).
+- [x] **Fonts:** committed to `system-ui`; the dead `fontsource` imports and
+  dependencies are gone, and Roboto and Open Sans are out of the font lists (#19).
+- [x] About `h1` is `font-light` (`app/routes/about/route.tsx:23`) (#19).
+- [x] About `h2`s are `font-light` (`about/route.tsx:55, 81, 122, 131`) (#19).
+- [x] About company `h3` is `font-normal` (`about/route.tsx:88`) (#19).
+- [x] Projects `h1` is `font-light` (`app/routes/projects/route.tsx:61`) (#19).
+- [x] Projects card `h2` is `font-light` (`projects/route.tsx:76`) (#19).
+- [x] 404 `h1` is `font-light`, and the eyebrow is sentence case without wide tracking (`app/routes/$.tsx:18-21`) (#19).
+- [x] Footer icons: `strokeWidth={1.5}` (`app/components/Footer/index.tsx:44, 53, 62`) (#19).
+- [x] About muted labels moved from `gray-400` to `gray-500` for contrast (`about/route.tsx:61, 89, 97, 126`) (#19).
 - [ ] Footer text was darkened to `gray-600` for contrast; consider `gray-500` as the muted tone.
-- [ ] Nav: no active state. Use a teal underline (line, not a pill fill), plus `aria-current` (#10).
+- [x] Nav: the active link has a 1.5px teal underline, plus `aria-current="page"` from `NavLink` (`app/containers/Header/index.tsx:30-45`) (#19).
+- [x] Diagrams: rules and the accessible SVG pattern are recorded above (#19).
+- [ ] Lettering: commit the letters as SVGs and record their construction in
+  Eric's words. Waits on the `.ai` source (#19).

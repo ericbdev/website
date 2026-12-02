@@ -58,7 +58,7 @@ const projects = [
 export default function Component() {
   return (
     <div className="mx-auto max-w-screen-lg px-6 py-16">
-      <h1 className="leading-tight text-6xl font-bold font-display mb-12">
+      <h1 className="leading-tight text-6xl font-light font-display mb-12">
         Projects
       </h1>
 
@@ -73,7 +73,7 @@ export default function Component() {
             key={project.name}
             className="border border-gray-100 rounded-lg p-6"
           >
-            <h2 className="text-2xl font-bold font-display text-accent-dark mb-3">
+            <h2 className="text-2xl font-light font-display text-accent-dark mb-3">
               {project.name}
             </h2>
             <p className="text-base leading-relaxed text-gray-600 mb-5">
