@@ -15,10 +15,10 @@ export default function NotFound() {
         "gap-6",
       ])}
     >
-      <p className="text-sm font-medium text-accent-base uppercase tracking-widest">
+      <p className="text-sm font-medium text-accent-dark">
         404
       </p>
-      <h1 className="text-5xl font-bold font-display">Page not found</h1>
+      <h1 className="text-5xl font-light font-display">Page not found</h1>
       <p className="text-gray-500 text-lg">
         That page doesn't exist. Head back home?
       </p>

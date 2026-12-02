@@ -20,7 +20,7 @@ export const meta: MetaFunction = () => [
 export default function Component() {
   return (
     <div className="mx-auto max-w-screen-lg px-6 py-16">
-      <h1 className="leading-tight text-6xl font-bold font-display mb-12">
+      <h1 className="leading-tight text-6xl font-light font-display mb-12">
         About
       </h1>
 
@@ -52,7 +52,7 @@ export default function Component() {
 
       {/* Skills */}
       <div className="mb-14">
-        <h2 className="text-2xl font-bold font-display mb-6 text-accent-dark">
+        <h2 className="text-2xl font-light font-display mb-6 text-accent-dark">
           Skills
         </h2>
         <div className="flex flex-col gap-4">
@@ -78,14 +78,14 @@ export default function Component() {
 
       {/* Experience */}
       <div className="mb-14">
-        <h2 className="text-2xl font-bold font-display mb-8 text-accent-dark">
+        <h2 className="text-2xl font-light font-display mb-8 text-accent-dark">
           Experience
         </h2>
         <div className="flex flex-col gap-10">
           {profile.experience.map(({ company, period, roles }) => (
             <div key={company}>
               <div className="flex items-baseline justify-between mb-4">
-                <h3 className="text-xl font-bold font-display">{company}</h3>
+                <h3 className="text-xl font-normal font-display">{company}</h3>
                 <span className="text-sm text-gray-400">{period}</span>
               </div>
               <div className="flex flex-col gap-6 pl-4 border-l border-gray-100">
@@ -119,7 +119,7 @@ export default function Component() {
 
       {/* Education */}
       <div className="mb-14">
-        <h2 className="text-2xl font-bold font-display mb-4 text-accent-dark">
+        <h2 className="text-2xl font-light font-display mb-4 text-accent-dark">
           Education
         </h2>
         <p className="text-gray-700">{profile.education.title}</p>
@@ -128,7 +128,7 @@ export default function Component() {
 
       {/* Find me */}
       <div>
-        <h2 className="text-2xl font-bold font-display mb-4 text-accent-dark">
+        <h2 className="text-2xl font-light font-display mb-4 text-accent-dark">
           Find me
         </h2>
         <ul className="flex flex-col gap-2">
