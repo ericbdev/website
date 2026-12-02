@@ -1,6 +1,9 @@
 import type { MetaFunction } from "@remix-run/node";
 
-import { bulletText, profile, siteLinks } from "~/data/profile";
+import { profile, siteLinks } from "~/data/profile";
+
+import { Experience } from "./Experience";
+import { Skills } from "./Skills";
 
 const description = `${profile.name}, ${profile.headline.replace(
   " · ",
@@ -50,85 +53,42 @@ export default function Component() {
         </p>
       </div>
 
-      {/* Skills */}
-      <div className="mb-14">
-        <h2 className="text-2xl font-light font-display mb-6 text-accent-dark">
+      <section aria-labelledby="about-skills" className="mb-14">
+        <h2
+          id="about-skills"
+          className="text-2xl font-light font-display mb-6 text-accent-dark"
+        >
           Skills
         </h2>
-        <div className="flex flex-col gap-4">
-          {profile.skills.map(({ label: category, items }) => (
-            <div key={category} className="flex flex-col sm:flex-row sm:items-start gap-2">
-              <span className="text-sm font-medium text-gray-500 w-28 shrink-0 pt-1">
-                {category}
-              </span>
-              <ul className="flex flex-wrap gap-2">
-                {items.map((skill) => (
-                  <li
-                    key={skill}
-                    className="px-3 py-1 rounded-full border-[1.5px] border-accent-base text-accent-dark text-sm font-medium"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
+        <Skills groups={profile.skills} />
+      </section>
 
-      {/* Experience */}
-      <div className="mb-14">
-        <h2 className="text-2xl font-light font-display mb-8 text-accent-dark">
+      <section aria-labelledby="about-experience" className="mb-14">
+        <h2
+          id="about-experience"
+          className="text-2xl font-light font-display mb-8 text-accent-dark"
+        >
           Experience
         </h2>
-        <div className="flex flex-col gap-10">
-          {profile.experience.map(({ company, period, roles }) => (
-            <div key={company}>
-              <div className="flex items-baseline justify-between mb-4">
-                <h3 className="text-xl font-normal font-display">{company}</h3>
-                <span className="text-sm text-gray-500">{period}</span>
-              </div>
-              <div className="flex flex-col gap-6 pl-4 border-l border-gray-100">
-                {roles.map((role) => (
-                  <div key={role.title}>
-                    <div className="flex items-baseline justify-between mb-2">
-                      <p className="font-medium text-gray-800">{role.title}</p>
-                      {role.period && (
-                        <span className="text-sm text-gray-500">
-                          {role.period}
-                        </span>
-                      )}
-                    </div>
-                    <ul className="flex flex-col gap-2">
-                      {role.bullets.map((bullet, i) => (
-                        <li
-                          key={i}
-                          className="text-sm text-gray-600 leading-relaxed pl-4 relative before:content-['–'] before:absolute before:left-0 before:text-accent-base"
-                        >
-                          {bulletText(bullet)}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+        <Experience companies={profile.experience} />
+      </section>
 
-      {/* Education */}
-      <div className="mb-14">
-        <h2 className="text-2xl font-light font-display mb-4 text-accent-dark">
+      <section aria-labelledby="about-education" className="mb-14">
+        <h2
+          id="about-education"
+          className="text-2xl font-light font-display mb-4 text-accent-dark"
+        >
           Education
         </h2>
         <p className="text-gray-700">{profile.education.title}</p>
         <p className="text-sm text-gray-500">{profile.education.where}</p>
-      </div>
+      </section>
 
-      {/* Find me */}
-      <div>
-        <h2 className="text-2xl font-light font-display mb-4 text-accent-dark">
+      <section aria-labelledby="about-links">
+        <h2
+          id="about-links"
+          className="text-2xl font-light font-display mb-4 text-accent-dark"
+        >
           Find me
         </h2>
         <ul className="flex flex-col gap-2">
@@ -145,7 +105,7 @@ export default function Component() {
             </li>
           ))}
         </ul>
-      </div>
+      </section>
     </div>
   );
 }
