@@ -101,7 +101,7 @@ wordmark relative to their size (8.3% vs 4.3%). Use `strokeWidth={1.5}`.
 - Colour: `transition-colors duration-300`.
 - The logo: transform only, linked to scroll; see `app/routes/_index/LogoFlight.tsx`.
 - Respect `prefers-reduced-motion`: the logo stays still, and colour changes remain.
-- `/lab/triangulation` keeps the original scroll-jacked animation as an
+- `/projects/ericbdev/triangulation` keeps the original scroll-jacked animation as an
   exercise; it's exempt from these rules.
 
 ## Components

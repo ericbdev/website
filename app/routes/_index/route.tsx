@@ -53,16 +53,6 @@ const outlineButton = cx([
   focusRing,
 ]);
 
-const textLink = cx([
-  "text-accent-base",
-  "hover:text-accent-dark",
-  "transition-colors",
-  "duration-300",
-  "underline",
-  "underline-offset-2",
-  focusRing,
-]);
-
 const proofLinks = [
   { to: "/projects", label: "Selected work" },
   { to: "/about", label: "Experience and skills" },
@@ -158,13 +148,6 @@ export default function Component() {
           </a>
         </div>
 
-        {profile.labUrl ? (
-          <p className="mt-8 text-sm">
-            <Link to={profile.labUrl} className={textLink}>
-              Play with the original full-page scroller
-            </Link>
-          </p>
-        ) : null}
       </section>
 
       <nav

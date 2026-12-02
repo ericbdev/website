@@ -243,10 +243,10 @@ export default function Component() {
           </p>
           <p className="mt-4">
             <Link
-              to="/"
+              to="/projects"
               className="text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2"
             >
-              Back home
+              Back to projects
             </Link>
           </p>
         </div>

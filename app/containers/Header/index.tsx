@@ -30,8 +30,8 @@ const listClassNames = cx([
 export function Header() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
-  // The triangulation lab flies its own logo into this slot.
-  const isLab = pathname === "/lab/triangulation";
+  // The triangulation exercise flies its own logo into this slot.
+  const isLab = pathname === "/projects/ericbdev/triangulation";
 
   // On the home page the logo link scrolls back to the top, which replays
   // the logo flight in reverse.

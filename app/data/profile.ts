@@ -18,8 +18,6 @@ export type Profile = {
   status?: string;
   /** Public URL of the PDF résumé. Rendered only when set (#7). */
   resumeUrl?: string;
-  /** The original full-page logo scroller, kept as a standalone page. */
-  labUrl?: string;
   links: {
     linkedin: ProfileLink;
     github: ProfileLink;
@@ -32,7 +30,6 @@ export const profile: Profile = {
   headline: "Principal Software Engineer · Frontend Platform & Design Systems",
   valueStatement:
     "I'm a full stack engineer who brings ideas to life from first principles.",
-  labUrl: "/lab/triangulation",
   links: {
     linkedin: {
       label: "LinkedIn",

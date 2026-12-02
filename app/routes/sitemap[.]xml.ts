@@ -6,7 +6,7 @@ const routes = [
   { path: "/", priority: "1.0", changefreq: "monthly" },
   { path: "/about", priority: "0.8", changefreq: "monthly" },
   { path: "/projects", priority: "0.8", changefreq: "monthly" },
-  { path: "/lab/triangulation", priority: "0.3", changefreq: "yearly" },
+  { path: "/projects/ericbdev/triangulation", priority: "0.3", changefreq: "yearly" },
 ];
 
 export const loader: LoaderFunction = () => {
