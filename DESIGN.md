@@ -100,9 +100,9 @@ wordmark relative to their size (8.3% vs 4.3%). Use `strokeWidth={1.5}`.
 ### Motion
 
 - Colour: `transition-colors duration-300`.
-- The logo: transform only, linked to native scroll, never scroll-jacked (#6).
+- The logo: transform only, linked to scroll; see `app/routes/_index/LogoFlight.tsx`.
 - Respect `prefers-reduced-motion`: the logo stays still, and colour changes remain.
-- The original scroll-jacked home animation is kept as a standalone
+- `/projects/ericbdev/triangulation` keeps the original scroll-jacked animation as an
   exercise; it's exempt from these rules.
 
 ## Components
@@ -122,8 +122,8 @@ wordmark relative to their size (8.3% vs 4.3%). Use `strokeWidth={1.5}`.
 Places where the site doesn't yet match this document. Tick them off as
 they're fixed.
 
-- [ ] Home hero: outlined pills, light spacing, teal (#6).
-- [ ] Home `h1` and hero icons: light weight, 1.5 stroke (#6).
+- [x] Home hero: outlined pills, light spacing, teal restored (#6).
+- [x] Home `h1` and hero icons: light weight, 1.5 stroke (#6).
 - [ ] **Fonts: decide and make it real.** Either remove the dead
   `fontsource` imports from `app/root.tsx` and commit to `system-ui`, or
   load a typeface through `links` (e.g. a geometric sans with a true 300,
