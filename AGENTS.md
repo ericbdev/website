@@ -1,42 +1,21 @@
 # Working on ericbdev.com
 
-Eric Bright's portfolio and résumé site: Remix 2, React 18, TypeScript,
-Tailwind 3, deployed on Vercel (every push gets a preview). This file
-records how Eric likes work done here. Read it before planning, and keep
-it current when a new preference or decision comes up.
+How Eric likes work done on his portfolio site: decisions and methodology
+that aren't visible in the code or config. Read it before planning, and
+keep it current when a new preference or decision comes up. Don't repeat
+here anything the repo already says (stack, scripts, paths, types).
 
-## Commands
+## Decisions that shape the code
 
-| Task | Command |
-|---|---|
-| Build | `npx remix build` (`yarn build` refuses to run when the local Node isn't the 26.x that `engines` pins) |
-| Serve a build | `PORT=3311 npx remix-serve build/index.js` |
-| Typecheck | `yarn typecheck` (must pass) |
-| Lint | `yarn lint` (must pass) |
-| Render a CV | `node .claude/skills/cv-cover-letter/render.mjs <application.json> [outDir]` (must stay ≤ 2 pages) |
-
-There are no unit tests. Verify in a real browser (below).
-
-## Where things live
-
-- **`app/data/profile.json` is the single source of profile data** for the
-  site *and* the PDF résumé: name, headline, value statement, approach,
-  location, links, skills, experience, education, projects.
-  `app/data/profile.ts` types it, so the typecheck fails if it drifts.
-  - The **site's wording is canonical.** Change the JSON only when the site
-    should change too.
-  - Markers: `"cv": false` is site-only, `"site": false` is CV-only,
-    `"cvCondensed": true` prints a company as one line on the CV, and
-    `extraBullets` are CV-only reserves for tailoring.
-  - One-off tailoring for a job application goes in
-    `.applications/*.json` (git-ignored), never in the shared profile.
-- **`DESIGN.md`** is the design system, drawn from the wordmark. Its tracker
-  lists what doesn't match yet; tick it as items land.
-- **Home** (`app/routes/_index/`) has the hero and `LogoFlight.tsx`, the
-  scroll-linked logo flight.
-- **`/projects/ericbdev/triangulation`** keeps the original scroll-jacked
-  home page as a standalone exercise. It's self-contained, deliberately
-  exempt from the motion rules, and must not be "fixed" or deleted.
+- **One profile, site wording wins.** `app/data/profile.json` feeds both the
+  site and the PDF résumé. Change it only when the site should change too;
+  one-off tailoring for a job application goes in the git-ignored
+  `.applications/*.json`, never in the shared profile.
+- **`DESIGN.md` is the design system.** Follow it, and tick its tracker as
+  items land.
+- **The triangulation page is deliberate.** It keeps the original
+  scroll-jacked home page as a standalone exercise, exempt from the motion
+  rules. Don't "fix" or delete it.
 
 ## Eric's preferences
 
@@ -60,14 +39,11 @@ conflict with a new request.
 **Design** (details in `DESIGN.md`)
 - Light, rounded and airy, like the monoline wordmark. **Dense blocks don't
   match**: no bold headings, no filled panels, no shadows.
-- **Keep the teal** (`accent-base`, `accent-dark`). Teal contrast below WCAG
-  AA is an accepted choice. Don't swap in a darker "accessible" teal;
-  everything else should still pass accessibility checks.
-- Outlines over fills: small outlined controls (pills, tags) use
-  `border-[1.5px]`; link cards use a 1.5px `gray-300` border; plain
-  containers keep a 1px hairline. Feather icons at `strokeWidth={1.5}`.
-- Display type is light (`font-light`); body is normal; medium is the
-  ceiling.
+- **Keep the teal.** Teal contrast below WCAG AA is an accepted choice.
+  Don't swap in a darker "accessible" teal; everything else should still
+  pass accessibility checks.
+- Outlines over fills, with small controls a touch heavier than hairlines
+  so they hold their own next to the wordmark.
 
 **Craft**
 - **Keep the craft, change the stage.** When something Eric built gets in
@@ -95,7 +71,9 @@ Groom lightly: tick what's verified, reword criteria that conflict with
 decisions (e.g. accepted teal contrast), and drop stale problems.
 
 ### Verification
-Check changes in a production build, not just the typecheck:
+Typecheck, lint and build must pass, and the CV must render in ≤ 2 pages,
+but that isn't enough. There are no unit tests, so check changes in a
+production build in a real browser:
 - Playwright screenshots at **1280×800** and **390×844** (and 320px wide for
   overflow): the hero's name, headline, blurb and actions are visible
   without scrolling.
@@ -138,9 +116,9 @@ Check changes in a production build, not just the typecheck:
 - Watch the PR after pushing: CI (Vercel), review comments and merge
   conflicts.
 
-## Environment notes
+## Gotchas
 
-- The `fontsource` CSS imports in `app/root.tsx` aren't bundled by the
-  Remix compiler, so the live site renders in `system-ui`. See the open
-  font decision in `DESIGN.md`.
+- The `fontsource` CSS imports aren't bundled by the Remix compiler, so the
+  live site renders in `system-ui` (see the open font decision in
+  `DESIGN.md`).
 - Vercel previews sit behind Vercel's login; verify locally instead.
