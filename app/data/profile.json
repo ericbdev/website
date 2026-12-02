@@ -216,7 +216,9 @@
           "bullets": [
             "Built an in-house automation tool to build and ship Shopify themes.",
             "Developed a library to convert prices across currencies using Shopify rates.",
-            "Built and maintained themes generating hundreds of thousands of dollars in sales.",
+            "Built and maintained themes generating hundreds of thousands of dollars in sales."
+          ],
+          "extraBullets": [
             "Contributed to the shared core library behind BigCommerce themes."
           ]
         }

@@ -1,10 +1,18 @@
 import { bulletText, type Company } from "~/data/profile";
 
-// Companies, each with its roles on a hairline rail.
+const years = (period: string) => (period.match(/\d{4}/g) ?? []).map(Number);
+
+// Companies, each with its roles on a hairline rail. Companies marked
+// `cvCondensed` share one "Earlier roles" block, one entry each, as the CV
+// prints them (.claude/skills/cv-cover-letter/render.mjs).
 export function Experience({ companies }: { companies: Company[] }) {
+  const recent = companies.filter((c) => !c.cvCondensed);
+  const earlier = companies.filter((c) => c.cvCondensed);
+  const earlierYears = earlier.flatMap((c) => years(c.period));
+
   return (
     <div className="flex flex-col gap-10">
-      {companies.map(({ company, period, roles }) => (
+      {recent.map(({ company, period, roles }) => (
         <div key={company}>
           <div className="flex items-baseline justify-between mb-4">
             <h3 className="text-xl font-normal font-display">{company}</h3>
@@ -34,6 +42,29 @@ export function Experience({ companies }: { companies: Company[] }) {
           </div>
         </div>
       ))}
+
+      {earlier.length > 0 && (
+        <div>
+          <div className="flex items-baseline justify-between mb-4">
+            <h3 className="text-xl font-normal font-display">Earlier roles</h3>
+            <span className="text-sm text-gray-500">
+              {Math.min(...earlierYears)} – {Math.max(...earlierYears)}
+            </span>
+          </div>
+          <ul className="flex flex-col gap-3 pl-4 border-l border-gray-100">
+            {earlier.map(({ company, period, roles }) => (
+              <li
+                key={company}
+                className="text-sm text-gray-600 leading-relaxed pl-4 relative before:content-['–'] before:absolute before:left-0 before:text-accent-base"
+              >
+                <span className="font-medium text-gray-800">{company}</span>,{" "}
+                {period}:{" "}
+                {roles.flatMap((role) => role.bullets.map(bulletText)).join(" ")}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
