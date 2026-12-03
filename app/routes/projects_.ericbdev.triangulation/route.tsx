@@ -189,27 +189,30 @@ export default function Component() {
                 <LinkList scrollPct={pct}>
                   <a
                     href="https://github.com/ericbdev/"
+                    aria-label="GitHub"
                     target="_blank"
                     rel="noreferrer"
                     className={iconLinkClassnames}
                   >
-                    <GitHub color="currentColor" size={28} />
+                    <GitHub aria-hidden color="currentColor" size={28} />
                   </a>
                   <a
                     href="https://twitter.com/ericbdev"
+                    aria-label="Twitter / X"
                     target="_blank"
                     rel="noreferrer"
                     className={iconLinkClassnames}
                   >
-                    <Twitter color="currentColor" size={28} />
+                    <Twitter aria-hidden color="currentColor" size={28} />
                   </a>
                   <a
                     href="https://www.linkedin.com/in/eric-bright/"
+                    aria-label="LinkedIn"
                     target="_blank"
                     rel="noreferrer"
                     className={iconLinkClassnames}
                   >
-                    <Linkedin color="currentColor" size={28} />
+                    <Linkedin aria-hidden color="currentColor" size={28} />
                   </a>
                 </LinkList>
 
@@ -234,6 +237,9 @@ export default function Component() {
             "-translate-x-1/2",
           ])}
         >
+          {/* Visually the logo is the title; this names the page for screen
+              readers and the document outline. */}
+          <h1 className="sr-only">Logo triangulation</h1>
           <p>
             This was my home page: a full-page scroller that triangulates the
             logo between the centre of the viewport and its slot in the
