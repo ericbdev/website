@@ -1,11 +1,18 @@
 import type { LoaderFunction } from "@remix-run/node";
 
-const BASE_URL = "https://ericbdev.com";
+import { caseStudies } from "~/data/profile";
+import { SITE_URL } from "~/utils/seo";
 
 const routes = [
   { path: "/", priority: "1.0", changefreq: "monthly" },
   { path: "/about", priority: "0.8", changefreq: "monthly" },
   { path: "/projects", priority: "0.8", changefreq: "monthly" },
+  // Every case study in the profile, so a new one is listed when it ships.
+  ...caseStudies.map(({ slug }) => ({
+    path: `/projects/${slug}`,
+    priority: "0.7",
+    changefreq: "monthly",
+  })),
   { path: "/projects/ericbdev/triangulation", priority: "0.3", changefreq: "yearly" },
 ];
 
@@ -15,7 +22,7 @@ export const loader: LoaderFunction = () => {
 ${routes
   .map(
     ({ path, priority, changefreq }) => `  <url>
-    <loc>${BASE_URL}${path}</loc>
+    <loc>${SITE_URL}${path}</loc>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`

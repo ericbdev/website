@@ -1,53 +1,46 @@
-import type { MetaFunction } from "@remix-run/node";
+import type { HeadersFunction, MetaFunction } from "@remix-run/node";
 import { Link } from "@remix-run/react";
 
-import { profile } from "~/data/profile";
+import { Tags } from "~/components/Tags";
+import { kindLabels, profile, projects } from "~/data/profile";
+import type { Project } from "~/data/profile";
+import { CDN_CACHE } from "~/utils/cache";
 import { seo } from "~/utils/seo";
 
-const description = `Personal projects by ${profile.name}, ${profile.headline.replace(
+const description = `Case studies by ${profile.name}, ${profile.headline.replace(
   " · ",
   ", "
-)}: apps and tools built outside of work.`;
+)}: ${projects
+  .filter(({ detail }) => detail !== false)
+  .map(({ name }) => name)
+  .join(", ")}.`;
 
 export const meta: MetaFunction = () =>
   seo({ title: "Projects", description, path: "/projects" });
 
-const projects = [
-  {
-    name: "Brew Map",
-    description:
-      "A personal app for tracking and sharing craft beverage locations — breweries, bars, distilleries — on an interactive map. Built for discovering new spots, rating visits, and sharing favorites with friends.",
-    tech: ["React", "TypeScript", "Convex", "Google Maps", "Clerk"],
-    url: "https://thebrewmap.app/",
-    github: "https://github.com/ericbdev/brew-map-app",
-  },
-  {
-    name: "Topic Model",
-    description:
-      "An SEO research tool that models the topics behind a search query from its search results. It combines classic NLP (spaCy, TF-IDF, NMF) with embeddings and a language model used as a judge, all checked by an evaluation harness. Measuring live runs let me cut judge calls by 77% with the same results. It's typed Python in a ports-and-adapters layout, with Ruff and ty checks in CI. A FastAPI service and queue workers run on spot EC2 behind a typed OpenAPI contract.",
-    tech: [
-      "Python",
-      "FastAPI",
-      "spaCy",
-      "AWS Bedrock",
-      "OpenAI",
-      "React",
-      "TypeScript",
-      "Terraform",
-    ],
-  },
-  {
-    name: "ericbdev.com",
-    description:
-      "This website — a minimal portfolio and resume site. Serves as a playground for trying out ideas and shipping things outside of work. My favorite part was animating the logotype — picking start and end positions, mapping their x/y coordinates, and transforming the logo between them.",
-    tech: ["Remix", "React", "TypeScript", "Tailwind CSS"],
-    url: "https://ericbdev.com",
-    github: "https://github.com/ericbdev/website",
-    showGithub: true,
-    // The original full-page scroller, kept as a standalone exercise.
-    triangulation: "/projects/ericbdev/triangulation",
-  },
-];
+export const headers: HeadersFunction = () => CDN_CACHE;
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-base";
+
+const textLink =
+  "text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 text-sm";
+
+/** What a reader scans first: whose work it is, its name, what came of it. */
+function CardBody({ project }: { project: Project }) {
+  return (
+    <>
+      <p className="text-sm text-gray-500">{kindLabels[project.kind]}</p>
+      <h2 className="mt-2 text-2xl font-light font-display text-accent-dark">
+        {project.name}
+      </h2>
+      <p className="mt-3 text-base leading-relaxed text-gray-600">
+        {project.outcome ?? project.intro}
+      </p>
+      {project.tags ? <Tags items={project.tags} className="mt-5" /> : null}
+    </>
+  );
+}
 
 export default function Component() {
   return (
@@ -56,66 +49,44 @@ export default function Component() {
         Projects
       </h1>
 
-      <p className="text-lg leading-relaxed text-gray-700 mb-14">
-        Things I build outside of work — mostly to scratch my own itch, learn
-        something new, or both.
+      <p className="max-w-[60ch] text-lg leading-relaxed text-gray-700 mb-14">
+        Case studies from my work and my own products: what came of each,
+        the decisions behind it, and how it fits together.
       </p>
 
-      <div className="flex flex-col gap-10">
+      <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
-          <div
-            key={project.name}
-            className="border border-gray-100 rounded-lg p-6"
-          >
-            <h2 className="text-2xl font-light font-display text-accent-dark mb-3">
-              {project.name}
-            </h2>
-            <p className="text-base leading-relaxed text-gray-600 mb-5">
-              {project.description}
-            </p>
-            <ul className="flex flex-wrap gap-2 mb-5">
-              {project.tech.map((t) => (
-                <li
-                  key={t}
-                  className="px-3 py-1 rounded-full border-[1.5px] border-accent-base text-accent-dark text-sm font-medium"
-                >
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="flex gap-4">
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 text-sm"
-                >
-                  Visit site
-                </a>
-              )}
-              {"showGithub" in project && project.showGithub && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 text-sm"
-                >
-                  GitHub
-                </a>
-              )}
-              {"triangulation" in project && project.triangulation && (
-                <Link
-                  to={project.triangulation}
-                  className="text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 text-sm"
-                >
-                  Logo triangulation
-                </Link>
-              )}
-            </div>
-          </div>
+          <li key={project.slug} className="flex">
+            {project.detail === false ? (
+              // Link-only: no page of its own, so the card isn't a link.
+              <div className="flex w-full flex-col rounded-lg border border-gray-100 p-6">
+                <CardBody project={project} />
+                {project.github ?? project.href ? (
+                  <a
+                    href={project.github ?? project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`mt-5 self-start ${textLink}`}
+                  >
+                    {project.meta ?? "Visit"}
+                  </a>
+                ) : null}
+              </div>
+            ) : (
+              <Link
+                to={`/projects/${project.slug}`}
+                prefetch="intent"
+                className={`group flex w-full flex-col rounded-lg border-[1.5px] border-gray-300 p-6 transition-colors duration-300 hover:border-accent-base ${focusRing}`}
+              >
+                <CardBody project={project} />
+                <span className="mt-auto pt-5 text-sm text-accent-dark underline-offset-2 group-hover:underline">
+                  Read the case study
+                </span>
+              </Link>
+            )}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
