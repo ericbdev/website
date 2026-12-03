@@ -179,6 +179,8 @@ for screen readers and search.
 | Highlight card (About) | Card (container), with the figure in `font-display font-light leading-tight text-4xl text-gray-800`, then the line in body text and the role in muted `text-sm` |
 | Working knowledge (About skills) | Plain `text-sm text-gray-600` items, no outline or teal, so they sit a tier below the Deep tags |
 | Link card (whole card is a link, e.g. "Selected work") | `rounded-lg border-[1.5px] border-gray-300 p-6 hover:border-accent-base` |
+| Kind label (Projects) | Muted `text-sm text-gray-500` above the title: *Work, anonymized*, *Own project* or *This site* |
+| Decision (case study) | `border-l-[1.5px] border-accent-base pl-4`, body text: a line, not a panel |
 | Icon link | `w-[44px] h-[44px] rounded-full text-accent-base hover:text-accent-dark`, with `aria-label` |
 | Focus | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-base` |
 
@@ -203,5 +205,11 @@ they're fixed.
 - [x] Nav: the active link has a 1.5px teal underline, plus `aria-current="page"` from `NavLink` (`app/containers/Header/index.tsx:30-45`) (#19).
 - [x] Diagrams: rules and the accessible SVG pattern are recorded above (#19).
 - [x] About: highlights as outlined cards with light numerals, and skills in two tiers (Deep tags, plain working knowledge) (#9).
+- [x] Projects: link cards with kind labels; case studies with monoline
+  figures drawn ~340 units wide for phones (#10).
+- [x] Link previews: static 1200×630 cards in the site's light style,
+  from `scripts/og-images.mjs` (#10).
+- [ ] Brew Map: swap the token diagram for a screenshot once Eric supplies
+  one (the live site blocks automated browsers) (#10).
 - [ ] Lettering: commit the letters as SVGs and record their construction in
   Eric's words. Waits on the `.ai` source (#19).

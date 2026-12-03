@@ -151,3 +151,5 @@ production build in a real browser:
 - A local `origin/main` can be stale; `git fetch origin main` before using
   it as a baseline.
 - Vercel previews sit behind Vercel's login; verify locally instead.
+- Link-preview images are static. After changing a project's name,
+  outcome or kind, rerun `node scripts/og-images.mjs` and commit the PNGs.
