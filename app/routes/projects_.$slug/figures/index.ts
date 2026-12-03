@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 
+import { BrewMap } from "./BrewMap";
 import { ReactMonolith } from "./ReactMonolith";
 import { TopicModel } from "./TopicModel";
 
@@ -10,4 +11,5 @@ export type FigureProps = { id: string; title: string; desc: string };
 export const figures: Record<string, ComponentType<FigureProps>> = {
   "topic-model": TopicModel,
   "react-monolith": ReactMonolith,
+  "brew-map": BrewMap,
 };
