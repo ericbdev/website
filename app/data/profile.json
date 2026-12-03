@@ -303,9 +303,9 @@
           "because": "it settled the question before we paid for it: we decided not to use Next.js"
         },
         {
-          "choice": "layering libraries by purpose (data, feature, state, UI), following enterprise guidelines for multi-domain apps",
+          "choice": "one domain per sub-app, each with its own feature, state and data packages over a shared UI, following enterprise guidelines for multi-domain apps",
           "over": "letting any library import any other",
-          "because": "dependencies only ever point one way, down the layers"
+          "because": "dependencies only ever point one way"
         },
         {
           "choice": "deploying based on what a change depends on, and caching packages between deploys",
@@ -314,13 +314,13 @@
         }
       ],
       "also": [
-        "Made the shared base packages isomorphic, so they work under both SSR and React Server Components.",
-        "Split heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts, and memoized expensive table and heatmap rendering.",
+        "Made shared base packages isomorphic, working under both SSR and React Server Components.",
+        "Code-split heavy features and the rich-text editor, lazy-loaded third-party scripts, and memoized expensive tables and heatmaps.",
         "Upgraded the frontend to React 18, and sped up the test suite by moving Jest to SWC."
       ],
       "figure": {
-        "title": "One app, in layers",
-        "desc": "Before: one large Create React App application. After: still one app, in an Nx monorepo, made of many small container-level features. Its libraries are layered by purpose, from data at the top through features and state to UI at the bottom, and each layer depends only on the layers below it. Deploys rebuild only the packages a change touched; the rest come from a cache."
+        "title": "One app, scoped by domain",
+        "desc": "Before: one large Create React App application. After: still one app, in an Nx monorepo. Each domain is a sub-app with its own packages: one domain has two features over one state package and two data packages, another has a single feature. Every domain builds on a shared UI layer, and dependencies only point down. Deploys rebuild only the packages a change touched; the rest come from a cache."
       },
       "tags": [
         "React",
