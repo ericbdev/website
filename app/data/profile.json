@@ -171,7 +171,7 @@
             "Made the app faster to load and render by code-splitting heavy features and the rich-text editor, and lazy-loading third-party scripts."
           ],
           "extraBullets": [
-            "Maintained the product's Create React App application at scale and moved it into an Nx monorepo feature by feature. The shared base packages were isomorphic, working under both SSR and React Server Components. Kept it current through major Nx upgrades, with CI that builds, tests and deploys only the apps a change affects.",
+            "Maintained the product's Create React App application at scale and moved it into an Nx monorepo feature by feature. The shared base packages were isomorphic, working under both SSR and React Server Components. Kept it current through major Nx upgrades, with deploys based on what a change depends on and packages cached between deploys, so only changed packages were rebuilt.",
             "Made the app faster to load and render: split out heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts and styles, and memoized expensive table and heatmap rendering.",
             "Built the shared component library in Storybook (layout, buttons, tables, navigation, badges), plus shared packages for styles, i18n and access control.",
             "Upgraded the product's frontend to React 18 and sped up its test suite by switching Jest to SWC.",
@@ -292,25 +292,25 @@
       "kind": "work",
       "cv": false,
       "name": "Breaking up a legacy React monolith",
-      "intro": "The product's frontend was one large Create React App application, and I wanted it on Next.js.",
+      "intro": "The product's frontend was one large Create React App application.",
       "outcome": "One large app, broken into small container-level features in Nx, layered so dependencies point one way.",
       "role": "Lead Frontend Developer. I moved it and kept it current through major Nx upgrades.",
       "private": "A work story: company, product and service names are left out.",
       "decisions": [
         {
-          "choice": "keeping one large app and breaking out many small, container-level features",
-          "over": "splitting it into separate apps",
-          "because": "the product stayed one app while its features became libraries that could move toward Next.js"
+          "choice": "a Next.js proof of concept",
+          "over": "committing to the move up front",
+          "because": "it settled the question before we paid for it: we decided not to use Next.js"
         },
         {
-          "choice": "splitting libraries by purpose (state, data and UI), following enterprise guidelines for multi-domain apps",
-          "over": "one library per feature holding everything",
-          "because": "every domain gets the same shape, and each layer has one job"
-        },
-        {
-          "choice": "onion layering",
+          "choice": "layering libraries by purpose (data, feature, state, UI), following enterprise guidelines for multi-domain apps",
           "over": "letting any library import any other",
-          "because": "dependencies only ever point one way, inward"
+          "because": "dependencies only ever point one way, down the layers"
+        },
+        {
+          "choice": "deploying based on what a change depends on, and caching packages between deploys",
+          "over": "rebuilding everything on every deploy",
+          "because": "only the packages that changed had to be rebuilt"
         }
       ],
       "also": [
@@ -319,8 +319,8 @@
         "Upgraded the frontend to React 18, and sped up the test suite by moving Jest to SWC."
       ],
       "figure": {
-        "title": "One app, broken into layered features",
-        "desc": "Before: one large Create React App application. After: still one app, in an Nx monorepo, made of many small container-level features. Each feature is split by purpose into UI, state and data libraries, layered like an onion so dependencies only point one way, inward."
+        "title": "One app, in layers",
+        "desc": "Before: one large Create React App application. After: still one app, in an Nx monorepo, made of many small container-level features. Its libraries are layered by purpose, from data at the top through features and state to UI at the bottom, and each layer depends only on the layers below it. Deploys rebuild only the packages a change touched; the rest come from a cache."
       },
       "tags": [
         "React",
