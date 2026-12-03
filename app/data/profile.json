@@ -292,34 +292,35 @@
       "kind": "work",
       "cv": false,
       "name": "Breaking up a legacy React monolith",
-      "intro": "The product's frontend was one Create React App application, maintained at scale. I moved it into an Nx monorepo, feature by feature.",
-      "outcome": "One Create React App application became an Nx monorepo, with CI that builds, tests and deploys only the apps a change affects.",
+      "intro": "The product's frontend was one large Create React App application, and I wanted it on Next.js.",
+      "outcome": "One large app, broken into small container-level features in Nx, layered so dependencies point one way.",
       "role": "Lead Frontend Developer. I moved it and kept it current through major Nx upgrades.",
       "private": "A work story: company, product and service names are left out.",
       "decisions": [
         {
-          "choice": "moving it feature by feature",
-          "over": "a big-bang rewrite",
-          "because": "the product kept shipping while it moved"
+          "choice": "keeping one large app and breaking out many small, container-level features",
+          "over": "splitting it into separate apps",
+          "because": "the product stayed one app while its features became libraries that could move toward Next.js"
         },
         {
-          "choice": "isomorphic shared base packages",
-          "over": "separate client and server copies",
-          "because": "the same code had to work under both SSR and React Server Components"
+          "choice": "splitting libraries by purpose (state, data and UI), following enterprise guidelines for multi-domain apps",
+          "over": "one library per feature holding everything",
+          "because": "every domain gets the same shape, and each layer has one job"
         },
         {
-          "choice": "splitting heavy features and the rich-text editor into their own chunks, and lazy-loading third-party scripts and styles",
-          "over": "one bundle up front",
-          "because": "the app got faster to load and render"
+          "choice": "onion layering",
+          "over": "letting any library import any other",
+          "because": "dependencies only ever point one way, inward"
         }
       ],
       "also": [
-        "Memoized expensive table and heatmap rendering.",
+        "Made the shared base packages isomorphic, so they work under both SSR and React Server Components.",
+        "Split heavy features and the rich-text editor into their own chunks, lazy-loaded third-party scripts, and memoized expensive table and heatmap rendering.",
         "Upgraded the frontend to React 18, and sped up the test suite by moving Jest to SWC."
       ],
       "figure": {
-        "title": "From one app to a monorepo",
-        "desc": "Before: one Create React App application. After: an Nx monorepo of apps built on shared base packages that run under both SSR and React Server Components, with CI that builds, tests and deploys only the apps a change affects."
+        "title": "One app, broken into layered features",
+        "desc": "Before: one large Create React App application. After: still one app, in an Nx monorepo, made of many small container-level features. Each feature is split by purpose into UI, state and data libraries, layered like an onion so dependencies only point one way, inward."
       },
       "tags": [
         "React",
