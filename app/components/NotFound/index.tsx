@@ -18,6 +18,7 @@ export function NotFound() {
     <div
       className={cx([
         "mx-auto",
+        "w-full",
         "max-w-screen-lg",
         "px-6",
         "py-24",
