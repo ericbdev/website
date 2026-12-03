@@ -23,7 +23,7 @@ export const meta: MetaFunction = () =>
 export default function Component() {
   return (
     <div className="mx-auto w-full max-w-screen-lg px-4 py-16">
-      <h1 className="leading-tight text-6xl font-light font-display mb-12">
+      <h1 className="leading-tight text-5xl md:text-6xl font-light font-display mb-12">
         About
       </h1>
 
