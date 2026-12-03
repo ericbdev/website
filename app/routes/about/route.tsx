@@ -1,4 +1,5 @@
 import type { MetaFunction } from "@remix-run/node";
+import { Link } from "@remix-run/react";
 
 import { bulletText, profile, siteLinks } from "~/data/profile";
 import { seo } from "~/utils/seo";
@@ -48,6 +49,14 @@ export default function Component() {
           Highlights
         </h2>
         <Highlights items={profile.highlights} />
+        {/* The numbers live here; the case studies show how they happened. */}
+        <Link
+          to="/projects"
+          prefetch="intent"
+          className="mt-6 inline-block text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2"
+        >
+          Read the case studies
+        </Link>
       </section>
 
       <section aria-labelledby="about-experience" className="mb-14">
