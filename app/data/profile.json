@@ -334,6 +334,7 @@
     {
       "slug": "service-template",
       "kind": "work",
+      "company": "Siteimprove",
       "cv": false,
       "detail": false,
       "name": "Service template",

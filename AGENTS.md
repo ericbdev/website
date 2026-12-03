@@ -39,9 +39,11 @@ conflict with a new request.
 - Ground every claim in the profile, the CV or Eric's own words. Never
   invent a metric, title or scope. When content is thin, ask.
 - Copy is plain, specific and short.
-- Work stories are anonymized: no company, product or internal service
-  names, and no real architecture. Keep the service template vague, with
-  no team counts or internals.
+- Work stories are anonymized: no product or internal service names, and
+  no real architecture. The employer may be named only where Eric has
+  said so (the service template card names Siteimprove, via `company`),
+  and then nothing specific about it. Keep the service template vague,
+  with no team counts or internals.
 - Topic Model is Eric's own tool and IP; its source is private. Brew Map's
   source is private too, and it has no active users: he built it to plan
   trips and track his own visits. Don't claim users or link a repo.

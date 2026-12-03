@@ -2,7 +2,7 @@ import type { HeadersFunction, MetaFunction } from "@remix-run/node";
 import { Link } from "@remix-run/react";
 
 import { Tags } from "~/components/Tags";
-import { kindLabels, profile, projects } from "~/data/profile";
+import { profile, projectLabel, projects } from "~/data/profile";
 import type { Project } from "~/data/profile";
 import { CDN_CACHE } from "~/utils/cache";
 import { seo } from "~/utils/seo";
@@ -30,7 +30,7 @@ const textLink =
 function CardBody({ project }: { project: Project }) {
   return (
     <>
-      <p className="text-sm text-gray-500">{kindLabels[project.kind]}</p>
+      <p className="text-sm text-gray-500">{projectLabel(project)}</p>
       <h2 className="mt-2 text-2xl font-light font-display text-accent-dark">
         {project.name}
       </h2>

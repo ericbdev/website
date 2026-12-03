@@ -68,11 +68,21 @@ export const kindLabels = {
 
 export type ProjectKind = keyof typeof kindLabels;
 
+/** The card's label: "Work at {company}" when the employer is named. */
+export const projectLabel = ({ kind, company }: { kind: ProjectKind; company?: string }) =>
+  kind === "work" && company ? `Work at ${company}` : kindLabels[kind];
+
 /** As stored in the JSON, where `kind` is a plain string until checked. */
 type ProjectData = {
   /** The URL segment: /projects/{slug}, and public/og/{slug}.png. */
   slug: string;
   kind: string;
+  /**
+   * Work only: the employer, when Eric is happy to name it. Names the
+   * company, never the product, team or internals. Must be a company in
+   * `experience`.
+   */
+  company?: string;
   name: string;
   /** Context: one or two sentences. Also the CV's project line. */
   intro: string;
@@ -172,6 +182,12 @@ export const projects: Project[] = data.projects.map((project) => {
   const { slug, kind } = project;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(slug, "needs a kebab-case slug");
   if (!isKind(kind)) return fail(slug, `has an unknown kind "${kind}"`);
+  if (project.company) {
+    if (kind !== "work") fail(slug, "names a company but isn't work");
+    if (!data.experience.some((c) => c.company === project.company)) {
+      fail(slug, `names "${project.company}", which isn't in experience`);
+    }
+  }
   if ((project.tags?.length ?? 0) > 7) fail(slug, "has more than 7 tags");
   if (project.detail !== false) {
     if (!project.outcome) fail(slug, "needs an outcome");

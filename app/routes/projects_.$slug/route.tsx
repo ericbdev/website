@@ -14,7 +14,7 @@ import { ArrowLeft, Linkedin } from "react-feather";
 
 import { NotFound, notFoundMeta } from "~/components/NotFound";
 import { Tags } from "~/components/Tags";
-import { caseStudies, decisionText, kindLabels, profile } from "~/data/profile";
+import { caseStudies, decisionText, profile, projectLabel } from "~/data/profile";
 import { CDN_CACHE } from "~/utils/cache";
 import { absoluteUrl, PERSON_ID, seo } from "~/utils/seo";
 
@@ -92,7 +92,7 @@ export default function Component() {
       </Link>
 
       <header className="mt-10">
-        <p className="text-sm text-gray-500">{kindLabels[project.kind]}</p>
+        <p className="text-sm text-gray-500">{projectLabel(project)}</p>
         <h1 className="mt-2 leading-tight text-4xl sm:text-5xl md:text-6xl font-light font-display">
           {project.name}
         </h1>

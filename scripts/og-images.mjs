@@ -28,7 +28,7 @@ const outDir = path.join(repo, "public/og");
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-// The site's kind labels (kindLabels in app/data/profile.ts).
+// The site's kind labels (kindLabels and projectLabel in app/data/profile.ts).
 const kindLabels = {
   work: "Work, anonymized",
   own: "Own project",
@@ -86,7 +86,11 @@ const cards = [
     .filter((p) => p.detail !== false)
     .map((p) => ({
       file: `${p.slug}.png`,
-      html: page({ eyebrow: kindLabels[p.kind], title: p.name, line: p.outcome }),
+      html: page({
+        eyebrow: p.kind === "work" && p.company ? `Work at ${p.company}` : kindLabels[p.kind],
+        title: p.name,
+        line: p.outcome,
+      }),
     })),
 ];
 
