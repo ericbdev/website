@@ -61,16 +61,26 @@ export const decisionText = ({ choice, over, because }: Decision) =>
 
 /** Who the work belongs to, shown on every card so a reader can tell. */
 export const kindLabels = {
-  work: "Work, anonymized",
+  work: "Work",
   own: "Own project",
   site: "This site",
 } as const;
 
 export type ProjectKind = keyof typeof kindLabels;
 
-/** The card's label: "Work at {company}" when the employer is named. */
-export const projectLabel = ({ kind, company }: { kind: ProjectKind; company?: string }) =>
-  kind === "work" && company ? `Work at ${company}` : kindLabels[kind];
+/** The card's label, e.g. "Work at Siteimprove · MarketMuse". */
+export const projectLabel = ({
+  kind,
+  company,
+  product,
+}: {
+  kind: ProjectKind;
+  company?: string;
+  product?: string;
+}) =>
+  kind === "work" && company
+    ? `Work at ${[company, product].filter(Boolean).join(" · ")}`
+    : kindLabels[kind];
 
 /** As stored in the JSON, where `kind` is a plain string until checked. */
 type ProjectData = {
@@ -78,11 +88,12 @@ type ProjectData = {
   slug: string;
   kind: string;
   /**
-   * Work only: the employer, when Eric is happy to name it. Names the
-   * company, never the product, team or internals. Must be a company in
-   * `experience`.
+   * Work only: the employer, as in `experience`. Work is listed under its
+   * company; only internals that could be IP are left out.
    */
   company?: string;
+  /** Work only: the product, as a role title in that company ends with it. */
+  product?: string;
   name: string;
   /** Context: one or two sentences. Also the CV's project line. */
   intro: string;
@@ -184,9 +195,16 @@ export const projects: Project[] = data.projects.map((project) => {
   if (!isKind(kind)) return fail(slug, `has an unknown kind "${kind}"`);
   if (project.company) {
     if (kind !== "work") fail(slug, "names a company but isn't work");
-    if (!data.experience.some((c) => c.company === project.company)) {
-      fail(slug, `names "${project.company}", which isn't in experience`);
+    const employer = data.experience.find((c) => c.company === project.company);
+    if (!employer) {
+      return fail(slug, `names "${project.company}", which isn't in experience`);
     }
+    const { product } = project;
+    if (product && !employer.roles.some((r) => r.title.endsWith(`— ${product}`))) {
+      fail(slug, `names "${product}", which no ${employer.company} role does`);
+    }
+  } else if (project.product) {
+    fail(slug, "names a product without its company");
   }
   if ((project.tags?.length ?? 0) > 7) fail(slug, "has more than 7 tags");
   if (project.detail !== false) {

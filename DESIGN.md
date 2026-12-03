@@ -139,8 +139,8 @@ shows, so a screen reader gets the point, not a list of boxes.
 </svg>
 ```
 
-Keep the labels anonymized like the rest of the work stories: roles, not
-company, product or service names.
+Keep work diagrams generic: roles, not internal service names or real
+architecture, since those could be IP.
 
 ### Lettering
 
@@ -179,7 +179,7 @@ for screen readers and search.
 | Highlight card (About) | Card (container), with the figure in `font-display font-light leading-tight text-4xl text-gray-800`, then the line in body text and the role in muted `text-sm` |
 | Working knowledge (About skills) | Plain `text-sm text-gray-600` items, no outline or teal, so they sit a tier below the Deep tags |
 | Link card (whole card is a link, e.g. "Selected work") | `rounded-lg border-[1.5px] border-gray-300 p-6 hover:border-accent-base` |
-| Kind label (Projects) | Muted `text-sm text-gray-500` above the title: *Work, anonymized*, *Own project* or *This site* |
+| Kind label (Projects) | Muted `text-sm text-gray-500` above the title: *Work at {company} · {product}*, *Own project* or *This site* |
 | Decision (case study) | `border-l-[1.5px] border-accent-base pl-4`, body text: a line, not a panel |
 | Icon link | `w-[44px] h-[44px] rounded-full text-accent-base hover:text-accent-dark`, with `aria-label` |
 | Focus | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-base` |

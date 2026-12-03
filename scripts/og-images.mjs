@@ -30,7 +30,7 @@ const esc = (s) =>
 
 // The site's kind labels (kindLabels and projectLabel in app/data/profile.ts).
 const kindLabels = {
-  work: "Work, anonymized",
+  work: "Work",
   own: "Own project",
   site: "This site",
 };
@@ -87,7 +87,10 @@ const cards = [
     .map((p) => ({
       file: `${p.slug}.png`,
       html: page({
-        eyebrow: p.kind === "work" && p.company ? `Work at ${p.company}` : kindLabels[p.kind],
+        eyebrow:
+          p.kind === "work" && p.company
+            ? `Work at ${[p.company, p.product].filter(Boolean).join(" · ")}`
+            : kindLabels[p.kind],
         title: p.name,
         line: p.outcome,
       }),

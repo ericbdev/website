@@ -290,12 +290,14 @@
     {
       "slug": "react-monolith",
       "kind": "work",
+      "company": "Siteimprove",
+      "product": "MarketMuse",
       "cv": false,
       "name": "Breaking up a legacy React monolith",
       "intro": "The product's frontend was one large Create React App application.",
       "outcome": "One large app, broken into small container-level features in Nx, layered so dependencies point one way.",
       "role": "Lead Frontend Developer. I moved it and kept it current through major Nx upgrades.",
-      "private": "A work story: company, product and service names are left out.",
+      "private": "Internals are left out, and the figure is generic.",
       "decisions": [
         {
           "choice": "a Next.js proof of concept",
@@ -335,6 +337,7 @@
       "slug": "service-template",
       "kind": "work",
       "company": "Siteimprove",
+      "product": "MarketMuse",
       "cv": false,
       "detail": false,
       "name": "Service template",
