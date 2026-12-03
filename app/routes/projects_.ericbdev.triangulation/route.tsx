@@ -8,6 +8,8 @@ import { Link } from "@remix-run/react";
 import cx from "classnames";
 import { GitHub, Twitter, Linkedin } from "react-feather";
 
+import { seo } from "~/utils/seo";
+
 import withMounted from "./withMounted";
 
 import AnimatedLogo from "./AnimatedLogo.client";
@@ -24,17 +26,13 @@ const iconLinkClassnames = cx([
   "duration-300",
 ]);
 
-export const meta: MetaFunction = () => [
-  { title: "Logo triangulation | @ericbdev" },
-  {
-    name: "description",
-    content:
+export const meta: MetaFunction = () =>
+  seo({
+    title: "Logo triangulation",
+    description:
       "The original ericbdev.com home page: a full-page scroller that triangulates the logo between the centre of the viewport and its slot in the header.",
-  },
-  { property: "og:title", content: "Logo triangulation | @ericbdev" },
-  { property: "og:type", content: "website" },
-  { property: "og:image", content: "/og-image.png" },
-];
+    path: "/projects/ericbdev/triangulation",
+  });
 
 export default function Component() {
   const main = useRef(null);

@@ -2,21 +2,15 @@ import type { MetaFunction } from "@remix-run/node";
 import { Link } from "@remix-run/react";
 
 import { profile } from "~/data/profile";
+import { seo } from "~/utils/seo";
 
 const description = `Personal projects by ${profile.name}, ${profile.headline.replace(
   " · ",
   ", "
 )}: apps and tools built outside of work.`;
 
-export const meta: MetaFunction = () => [
-  { title: "Projects | @ericbdev" },
-  { name: "description", content: description },
-  { property: "og:title", content: "Projects | @ericbdev" },
-  { property: "og:description", content: description },
-  { property: "og:type", content: "website" },
-  { name: "twitter:card", content: "summary_large_image" },
-  { name: "twitter:creator", content: "@ericbdev" },
-];
+export const meta: MetaFunction = () =>
+  seo({ title: "Projects", description, path: "/projects" });
 
 const projects = [
   {

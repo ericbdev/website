@@ -1,6 +1,7 @@
 import type { MetaFunction } from "@remix-run/node";
 
 import { bulletText, profile, siteLinks } from "~/data/profile";
+import { seo } from "~/utils/seo";
 
 import { Experience } from "./Experience";
 import { Highlights } from "./Highlights";
@@ -14,15 +15,8 @@ const description = `${profile.name}, ${profile.headline.replace(
   ", "
 )}. Experience, outcomes and skills across ${a}, ${b}, ${c} and ${d}.`;
 
-export const meta: MetaFunction = () => [
-  { title: "About | @ericbdev" },
-  { name: "description", content: description },
-  { property: "og:title", content: "About | @ericbdev" },
-  { property: "og:description", content: description },
-  { property: "og:type", content: "profile" },
-  { name: "twitter:card", content: "summary_large_image" },
-  { name: "twitter:creator", content: "@ericbdev" },
-];
+export const meta: MetaFunction = () =>
+  seo({ title: "About", description, path: "/about", type: "profile" });
 
 export default function Component() {
   return (
