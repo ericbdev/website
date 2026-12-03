@@ -303,7 +303,7 @@
           "because": "it settled the question before we paid for it: we decided not to use Next.js"
         },
         {
-          "choice": "one domain per sub-app, each with its own feature, state and data packages over a shared UI, following enterprise guidelines for multi-domain apps",
+          "choice": "one domain per sub-app, each with its own feature, state, data and UI packages over domain-agnostic components, following enterprise guidelines for multi-domain apps",
           "over": "letting any library import any other",
           "because": "dependencies only ever point one way"
         },
@@ -316,11 +316,11 @@
       "also": [
         "Made shared base packages isomorphic, working under both SSR and React Server Components.",
         "Code-split heavy features and the rich-text editor, lazy-loaded third-party scripts, and memoized expensive tables and heatmaps.",
-        "Upgraded the frontend to React 18, and sped up the test suite by moving Jest to SWC."
+        "Upgraded to React 18, and moved Jest to SWC for a faster test suite."
       ],
       "figure": {
         "title": "One app, scoped by domain",
-        "desc": "Before: one large Create React App application. After: still one app, in an Nx monorepo. Each domain is a sub-app with its own packages: one domain has two features over one state package and two data packages, another has a single feature. Every domain builds on a shared UI layer, and dependencies only point down. Deploys rebuild only the packages a change touched; the rest come from a cache."
+        "desc": "Before: one large Create React App application. After: still one app, in an Nx monorepo. Each domain is a sub-app with its own packages: in one, two features depend on a state package and two data packages, beside the domain's own UI; another domain has a single feature and its UI. Below every domain sit domain-agnostic components. Deploys rebuild only the packages a change touched; the rest come from a cache."
       },
       "tags": [
         "React",
