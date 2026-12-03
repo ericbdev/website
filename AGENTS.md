@@ -15,8 +15,9 @@ here anything the repo already says (stack, scripts, paths, types).
   every sentence comes from `profile.json`. The CV summary and cover-letter
   framing are the About intro (`valueStatement`, `approach`, `about`); the
   CV never carries a story the site doesn't tell. CV-only material is
-  limited to the verified reserves (`extraBullets`, `extraSkills`,
-  `extraProjects`) and links marked `"site": false`.
+  limited to the verified reserves (`extraBullets`, `extraSkills`) and
+  links marked `"site": false`; an application can also pick site-only
+  projects by slug (`cvProjects`).
 - **`DESIGN.md` is the design system.** Follow it, and tick its tracker as
   items land.
 - **The triangulation page is deliberate.** It keeps the original

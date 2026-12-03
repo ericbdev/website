@@ -50,6 +50,64 @@ export type SkillGroup = {
   plain?: boolean;
 };
 
+/**
+ * A case-study decision. The type forces the alternative it beat: the site
+ * and the CV both print "Chose {choice} over {over}, because {because}."
+ */
+export type Decision = { choice: string; over: string; because: string };
+
+export const decisionText = ({ choice, over, because }: Decision) =>
+  `Chose ${choice} over ${over}, because ${because}.`;
+
+/** Who the work belongs to, shown on every card so a reader can tell. */
+export const kindLabels = {
+  work: "Work, anonymized",
+  own: "Own project",
+  site: "This site",
+} as const;
+
+export type ProjectKind = keyof typeof kindLabels;
+
+/** As stored in the JSON, where `kind` is a plain string until checked. */
+type ProjectData = {
+  /** The URL segment: /projects/{slug}, and public/og/{slug}.png. */
+  slug: string;
+  kind: string;
+  name: string;
+  /** Context: one or two sentences. Also the CV's project line. */
+  intro: string;
+  /** Live site. */
+  href?: string;
+  /** How the CV labels the link. */
+  meta?: string;
+  metaHref?: string;
+  /** Public source. Private projects carry a `private` note instead. */
+  github?: string;
+  private?: string;
+  /** Printed on the CV unless false. */
+  cv?: boolean;
+  /** False for link-only cards with no case-study page. */
+  detail?: boolean;
+  /** One line: a sourced number or a verifiable fact. Leads the card. */
+  outcome?: string;
+  role?: string;
+  /** Two or three. They're also the project's bullets on the CV. */
+  decisions?: Decision[];
+  /** Short extras worth a line, under the decisions. Site only. */
+  also?: string[];
+  /** The case study's figure: its accessible title and description. */
+  figure?: { title: string; desc: string };
+  /** Further links, such as a related page on this site. */
+  links?: { label: string; href: string }[];
+  tags?: string[];
+};
+
+export type Project = Omit<ProjectData, "kind"> & { kind: ProjectKind };
+
+/** A project with its own page at /projects/{slug}. */
+export type CaseStudy = Project &
+  Required<Pick<Project, "outcome" | "role" | "decisions" | "figure">>;
+
 export type ProfileData = {
   name: string;
   headline: string;
@@ -70,6 +128,8 @@ export type ProfileData = {
   extraSkills?: string[];
   experience: Company[];
   education: { title: string; where: string };
+  /** In the order the Projects page shows them. */
+  projects: ProjectData[];
 };
 
 // Fails the typecheck if the JSON drifts from the shape the site and the CV
@@ -100,6 +160,40 @@ for (const { role } of data.highlights) {
     throw new Error(`app/data/profile.json: highlight role "${role}" isn't a role`);
   }
 }
+
+// A case study that's missing a part fails the build, naming the project,
+// rather than rendering a thin page.
+const fail = (slug: string, why: string): never => {
+  throw new Error(`app/data/profile.json: project "${slug}" ${why}`);
+};
+const isKind = (kind: string): kind is ProjectKind => kind in kindLabels;
+
+export const projects: Project[] = data.projects.map((project) => {
+  const { slug, kind } = project;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(slug, "needs a kebab-case slug");
+  if (!isKind(kind)) return fail(slug, `has an unknown kind "${kind}"`);
+  if ((project.tags?.length ?? 0) > 7) fail(slug, "has more than 7 tags");
+  if (project.detail !== false) {
+    if (!project.outcome) fail(slug, "needs an outcome");
+    if (!project.role) fail(slug, "needs a role");
+    const n = project.decisions?.length ?? 0;
+    if (n < 2 || n > 3) fail(slug, `needs 2-3 decisions, not ${n}`);
+    if (!project.figure) fail(slug, "needs a figure");
+    if (!project.href && !project.github && !project.private) {
+      fail(slug, "needs a link or a private note");
+    }
+  }
+  return { ...project, kind };
+});
+
+const slugs = new Set(projects.map(({ slug }) => slug));
+if (slugs.size !== projects.length) {
+  throw new Error("app/data/profile.json: project slugs must be unique");
+}
+
+export const caseStudies = projects.filter(
+  (project): project is CaseStudy => project.detail !== false
+);
 
 export const profile = {
   name: data.name,

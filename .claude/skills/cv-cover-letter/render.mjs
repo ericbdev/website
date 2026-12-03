@@ -48,6 +48,11 @@ const cv = { ...profile, ...app.cv }; // the application may override any CV fie
 // company with `cvCondensed: true` prints as one line under "Earlier roles".
 const forCv = (items = []) => items.filter((i) => typeof i === "string" || i.cv !== false);
 const text = (i) => (typeof i === "string" ? i : i.text);
+// The same sentence the case-study page prints (decisionText in app/data/profile.ts).
+const decisionText = ({ choice, over, because }) => `Chose ${choice} over ${over}, because ${because}.`;
+const fail = (why) => {
+  throw new Error(`application: ${why}`);
+};
 const years = (period) => (period.match(/\d{4}/g) ?? []).map(Number);
 const condensed = cv.experience.filter((c) => c.cvCondensed);
 const earlierBlock =
@@ -111,11 +116,16 @@ function resumeHtml() {
   const earlier = earlierBlock
     ? `<div class="company" style="margin-top:6px"><h3>Earlier roles</h3><span class="when">${esc(earlierBlock.period)}</span></div><div class="roles"><ul class="dash earlier">${earlierBlock.items.map((i) => `<li>${md(i)}</li>`).join("")}</ul></div>`
     : "";
-  const projects = (cv.projects ?? [])
+  // Projects marked `cv: false` are site-only (the work stories are already
+  // under Experience). An application can pick its own by slug, in order.
+  const projects = (app.cvProjects
+    ? app.cvProjects.map((slug) => cv.projects.find((p) => p.slug === slug) ?? fail(`no project "${slug}"`))
+    : forCv(cv.projects ?? [])
+  )
     .map((p) => {
       const name = p.href ? `<a href="${esc(p.href)}">${esc(p.name)}</a>` : esc(p.name);
       const meta = p.metaHref || p.href ? `<a class="when" href="${esc(p.metaHref ?? p.href)}">${esc(p.meta ?? "")}</a>` : `<span class="when">${esc(p.meta ?? "")}</span>`;
-      return `<div class="project"><div class="project-head"><h3>${name}</h3>${meta}</div><p>${md(p.intro)}</p>${p.bullets ? dash(p.bullets) : ""}${p.tags ? tags(p.tags) : ""}</div>`;
+      return `<div class="project"><div class="project-head"><h3>${name}</h3>${meta}</div><p>${md(p.intro)}</p>${p.decisions ? dash(p.decisions.map(decisionText)) : ""}${p.tags ? tags(p.tags) : ""}</div>`;
     })
     .join("");
   return `${head(`${cv.name} — Resume`)}<body>
