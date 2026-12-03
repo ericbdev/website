@@ -70,7 +70,7 @@ function CardBody({ project, to }: { project: Project; to?: string }) {
 
 export default function Component() {
   return (
-    <div className="mx-auto max-w-screen-lg px-6 py-16">
+    <div className="mx-auto w-full max-w-screen-lg px-4 py-16">
       <h1 className="leading-tight text-6xl font-light font-display mb-12">
         Projects
       </h1>

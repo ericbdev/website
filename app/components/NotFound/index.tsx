@@ -20,7 +20,7 @@ export function NotFound() {
         "mx-auto",
         "w-full",
         "max-w-screen-lg",
-        "px-6",
+        "px-4",
         "py-24",
         "flex",
         "flex-col",

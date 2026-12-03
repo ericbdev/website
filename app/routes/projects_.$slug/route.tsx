@@ -79,7 +79,7 @@ export default function Component() {
   const { linkedin } = profile.links;
 
   return (
-    <article className="mx-auto w-full max-w-screen-md px-6 py-16">
+    <article className="mx-auto w-full max-w-screen-md px-4 py-16">
       <Link
         to="/projects"
         className={`inline-flex items-center gap-1 text-sm ${textLink}`}
@@ -215,7 +215,7 @@ export function ErrorBoundary() {
   const error = useRouteError();
   if (isRouteErrorResponse(error) && error.status === 404) return <NotFound />;
   return (
-    <div className="mx-auto max-w-screen-lg px-6 py-24">
+    <div className="mx-auto w-full max-w-screen-lg px-4 py-24">
       <h1 className="text-5xl font-light font-display">Something went wrong</h1>
     </div>
   );
