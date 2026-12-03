@@ -5,6 +5,7 @@ import { ArrowRight, GitHub, Linkedin } from "react-feather";
 
 import { LogoFull } from "~/components/Logo/LogoFull";
 import { SELECTORS_HOME } from "~/config/domSelectors";
+import { focusRing, iconLink, outlineButton } from "~/config/ui";
 import { profile } from "~/data/profile";
 import { seo } from "~/utils/seo";
 
@@ -17,32 +18,6 @@ const description = `${profile.name}, ${profile.headline.replace(
 
 export const meta: MetaFunction = () =>
   seo({ description, path: "/", type: "profile" });
-
-const focusRing = cx([
-  "focus-visible:outline",
-  "focus-visible:outline-2",
-  "focus-visible:outline-offset-2",
-  "focus-visible:outline-accent-base",
-]);
-
-// Outlined pill, matching the tech tags on About and Projects.
-const outlineButton = cx([
-  "inline-flex",
-  "items-center",
-  "justify-center",
-  "gap-2",
-  "min-h-[44px]",
-  "px-6",
-  "rounded-full",
-  "border-[1.5px]",
-  "border-accent-base",
-  "text-accent-dark",
-  "hover:bg-accent-base",
-  "hover:text-white",
-  "transition-colors",
-  "duration-300",
-  focusRing,
-]);
 
 const proofLinks = [
   { to: "/projects", label: "Selected work" },
@@ -128,17 +103,9 @@ export default function Component() {
             rel="noreferrer"
             aria-label={github.label}
             className={cx([
-              "inline-flex",
-              "items-center",
-              "justify-center",
-              "w-[44px]",
-              "h-[44px]",
-              "rounded-full",
+              iconLink,
               "text-accent-base",
               "hover:text-accent-dark",
-              "transition-colors",
-              "duration-300",
-              focusRing,
             ])}
           >
             <GitHub aria-hidden size={24} strokeWidth={1.5} color="currentColor" />

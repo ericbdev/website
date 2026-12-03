@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "@remix-run/react";
 
 import { SELECTORS_HEADER } from "~/config/domSelectors";
 import { LogoShort } from "~/components/Logo/LogoShort";
+import { focusRing } from "~/config/ui";
 
 const wrapperClassNames = cx([
   "sticky",
@@ -37,10 +38,7 @@ const navLinkClassNames = ({ isActive }: { isActive: boolean }) =>
     "transition-colors",
     "duration-300",
     "hover:text-accent-dark",
-    "focus-visible:outline",
-    "focus-visible:outline-2",
-    "focus-visible:outline-offset-2",
-    "focus-visible:outline-accent-base",
+    focusRing,
     isActive && ["underline", "decoration-accent-base"],
   ]);
 
@@ -68,13 +66,7 @@ export function Header() {
           to="/"
           aria-label="Eric Bright, home"
           onClick={onLogoClick}
-          className={cx([
-            "rounded-sm",
-            "focus-visible:outline",
-            "focus-visible:outline-2",
-            "focus-visible:outline-offset-2",
-            "focus-visible:outline-accent-base",
-          ])}
+          className={cx(["rounded-sm", focusRing])}
         >
           <LogoShort
             aria-hidden

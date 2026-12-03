@@ -1,6 +1,7 @@
 import { Link } from "@remix-run/react";
 import cx from "classnames";
 
+import { textLink } from "~/config/ui";
 import { seo } from "~/utils/seo";
 
 /** Meta for any 404: titled, but kept out of search results. */
@@ -35,7 +36,7 @@ export function NotFound() {
       </p>
       <Link
         to="/"
-        className="text-accent-base hover:text-accent-dark underline underline-offset-2 transition-colors duration-300"
+        className={textLink}
       >
         &larr; Back to home
       </Link>

@@ -2,6 +2,7 @@ import type { HeadersFunction, MetaFunction } from "@remix-run/node";
 import { Link } from "@remix-run/react";
 
 import { Tags } from "~/components/Tags";
+import { focusRing, textLink } from "~/config/ui";
 import { profile, projectLabel, projects } from "~/data/profile";
 import type { Project } from "~/data/profile";
 import { CDN_CACHE } from "~/utils/cache";
@@ -20,11 +21,6 @@ export const meta: MetaFunction = () =>
 
 export const headers: HeadersFunction = () => CDN_CACHE;
 
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-base";
-
-const textLink =
-  "text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 text-sm";
 
 /** What a reader scans first: whose work it is, its name, what came of it. */
 function CardBody({ project }: { project: Project }) {
@@ -66,7 +62,7 @@ export default function Component() {
                     href={project.github ?? project.href}
                     target="_blank"
                     rel="noreferrer"
-                    className={`mt-5 self-start ${textLink}`}
+                    className={`mt-5 self-start text-sm ${textLink}`}
                   >
                     {project.meta ?? "Visit"}
                   </a>

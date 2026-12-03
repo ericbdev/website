@@ -8,6 +8,7 @@ import { Link } from "@remix-run/react";
 import cx from "classnames";
 import { GitHub, Twitter, Linkedin } from "react-feather";
 
+import { textLink } from "~/config/ui";
 import { seo } from "~/utils/seo";
 
 import withMounted from "./withMounted";
@@ -242,7 +243,7 @@ export default function Component() {
           <p className="mt-4">
             <Link
               to="/projects"
-              className="text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2"
+              className={textLink}
             >
               Back to projects
             </Link>
