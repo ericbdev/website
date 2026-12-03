@@ -6,11 +6,15 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  isRouteErrorResponse,
+  useRouteError,
 } from "@remix-run/react";
+import type { ReactNode } from "react";
 import cx from "classnames";
 
 import { Header } from "~/containers/Header";
 import { Footer } from "~/components/Footer";
+import { ErrorPage, NotFound } from "~/components/NotFound";
 import { SELECTORS_MAIN } from "~/config/domSelectors";
 import { focusRing } from "~/config/ui";
 import stylesheet from "./tailwind.css";
@@ -19,7 +23,9 @@ export const links: LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
 ];
 
-export default function App() {
+// The page shell, shared by the app and the root error boundary so an
+// unexpected error still shows the header and footer.
+function Document({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -74,7 +80,7 @@ export default function App() {
               tabIndex={-1}
               className={cx(["flex", "flex-col", "flex-1", "outline-none"])}
             >
-              <Outlet />
+              {children}
             </main>
             <ScrollRestoration />
           </div>
@@ -88,5 +94,23 @@ export default function App() {
         <LiveReload />
       </body>
     </html>
+  );
+}
+
+export default function App() {
+  return (
+    <Document>
+      <Outlet />
+    </Document>
+  );
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
+  return (
+    <Document>
+      {notFound ? <NotFound /> : <ErrorPage />}
+    </Document>
   );
 }

@@ -12,7 +12,7 @@ import {
 } from "@remix-run/react";
 import { ArrowLeft, Linkedin } from "react-feather";
 
-import { NotFound, notFoundMeta } from "~/components/NotFound";
+import { ErrorPage, NotFound, notFoundMeta } from "~/components/NotFound";
 import { Tags } from "~/components/Tags";
 import { focusRing, outlineButton, textLink } from "~/config/ui";
 import { caseStudies, decisionText, profile, projectLabel } from "~/data/profile";
@@ -214,9 +214,5 @@ export default function Component() {
 export function ErrorBoundary() {
   const error = useRouteError();
   if (isRouteErrorResponse(error) && error.status === 404) return <NotFound />;
-  return (
-    <div className="mx-auto w-full max-w-screen-lg px-4 py-24">
-      <h1 className="text-5xl font-light font-display">Something went wrong</h1>
-    </div>
-  );
+  return <ErrorPage />;
 }
