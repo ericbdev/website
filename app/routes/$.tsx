@@ -1,33 +1,13 @@
-import { Link } from "@remix-run/react";
-import cx from "classnames";
+import type { LoaderFunction, MetaFunction } from "@remix-run/node";
+import { json } from "@remix-run/node";
 
-export default function NotFound() {
-  return (
-    <div
-      className={cx([
-        "mx-auto",
-        "max-w-screen-lg",
-        "px-6",
-        "py-24",
-        "flex",
-        "flex-col",
-        "items-start",
-        "gap-6",
-      ])}
-    >
-      <p className="text-sm font-medium text-accent-dark">
-        404
-      </p>
-      <h1 className="text-5xl font-light font-display">Page not found</h1>
-      <p className="text-gray-500 text-lg">
-        That page doesn't exist. Head back home?
-      </p>
-      <Link
-        to="/"
-        className="text-accent-base hover:text-accent-dark underline underline-offset-2 transition-colors duration-300"
-      >
-        &larr; Back to home
-      </Link>
-    </div>
-  );
-}
+import { NotFound, notFoundMeta } from "~/components/NotFound";
+
+// Any path no other route matches. The 404 status keeps the "not found" page
+// out of search results and makes a mistyped shared link visible to checkers.
+export const loader: LoaderFunction = () => json(null, { status: 404 });
+
+export const meta: MetaFunction = ({ location }) =>
+  notFoundMeta(location.pathname);
+
+export default NotFound;

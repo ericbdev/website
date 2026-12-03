@@ -6,26 +6,17 @@ import { ArrowRight, GitHub, Linkedin } from "react-feather";
 import { LogoFull } from "~/components/Logo/LogoFull";
 import { SELECTORS_HOME } from "~/config/domSelectors";
 import { profile } from "~/data/profile";
+import { seo } from "~/utils/seo";
 
 import { LogoFlight } from "./LogoFlight";
 
-const title = `${profile.name} · ${profile.headline}`;
 const description = `${profile.name}, ${profile.headline.replace(
   " · ",
   ", "
 )}. ${profile.valueStatement}`;
 
-export const meta: MetaFunction = () => [
-  { title },
-  { name: "description", content: description },
-  { property: "og:title", content: title },
-  { property: "og:description", content: description },
-  { property: "og:type", content: "website" },
-  { property: "og:image", content: "/og-image.png" },
-  { name: "twitter:card", content: "summary_large_image" },
-  { name: "twitter:site", content: "@ericbdev" },
-  { name: "twitter:creator", content: "@ericbdev" },
-];
+export const meta: MetaFunction = () =>
+  seo({ description, path: "/", type: "profile" });
 
 const focusRing = cx([
   "focus-visible:outline",

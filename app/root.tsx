@@ -1,4 +1,4 @@
-import type { LinksFunction, MetaFunction } from "@remix-run/node";
+import type { LinksFunction } from "@remix-run/node";
 import {
   Links,
   LiveReload,
@@ -16,12 +16,6 @@ import stylesheet from "./tailwind.css";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
-];
-
-export const meta: MetaFunction = () => [
-  { property: "og:image", content: "/og-image.png" },
-  { name: "twitter:card", content: "summary_large_image" },
-  { name: "twitter:site", content: "@ericbdev" },
 ];
 
 export default function App() {

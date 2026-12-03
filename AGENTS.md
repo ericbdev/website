@@ -15,8 +15,9 @@ here anything the repo already says (stack, scripts, paths, types).
   every sentence comes from `profile.json`. The CV summary and cover-letter
   framing are the About intro (`valueStatement`, `approach`, `about`); the
   CV never carries a story the site doesn't tell. CV-only material is
-  limited to the verified reserves (`extraBullets`, `extraSkills`,
-  `extraProjects`) and links marked `"site": false`.
+  limited to the verified reserves (`extraBullets`, `extraSkills`) and
+  links marked `"site": false`; an application can also pick site-only
+  projects by slug (`cvProjects`).
 - **`DESIGN.md` is the design system.** Follow it, and tick its tracker as
   items land.
 - **The triangulation page is deliberate.** It keeps the original
@@ -38,9 +39,11 @@ conflict with a new request.
 - Ground every claim in the profile, the CV or Eric's own words. Never
   invent a metric, title or scope. When content is thin, ask.
 - Copy is plain, specific and short.
-- Work stories are anonymized: no company, product or internal service
-  names, and no real architecture. Keep the service template vague, with
-  no team counts or internals.
+- Work is listed under its company and product (Siteimprove ·
+  MarketMuse, via `company` and `product`). What stays out is anything
+  that could be IP: internal service names, real architecture and
+  internals. Diagrams of work are generic. Keep the service template
+  vague, with no team counts or internals.
 - Topic Model is Eric's own tool and IP; its source is private. Brew Map's
   source is private too, and it has no active users: he built it to plan
   trips and track his own visits. Don't claim users or link a repo.
@@ -150,3 +153,5 @@ production build in a real browser:
 - A local `origin/main` can be stale; `git fetch origin main` before using
   it as a baseline.
 - Vercel previews sit behind Vercel's login; verify locally instead.
+- Link-preview images are static. After changing a project's name,
+  outcome or kind, rerun `node scripts/og-images.mjs` and commit the PNGs.
