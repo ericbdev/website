@@ -1,6 +1,7 @@
 import type { MetaFunction } from "@remix-run/node";
 import { Link } from "@remix-run/react";
 
+import { textLink } from "~/config/ui";
 import { bulletText, profile, siteLinks } from "~/data/profile";
 import { seo } from "~/utils/seo";
 
@@ -21,8 +22,8 @@ export const meta: MetaFunction = () =>
 
 export default function Component() {
   return (
-    <div className="mx-auto max-w-screen-lg px-6 py-16">
-      <h1 className="leading-tight text-6xl font-light font-display mb-12">
+    <div className="mx-auto w-full max-w-screen-lg px-4 py-16">
+      <h1 className="leading-tight text-5xl md:text-6xl font-light font-display mb-12">
         About
       </h1>
 
@@ -53,7 +54,7 @@ export default function Component() {
         <Link
           to="/projects"
           prefetch="intent"
-          className="mt-6 inline-block text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2"
+          className={`mt-6 inline-block ${textLink}`}
         >
           Read the case studies
         </Link>
@@ -104,7 +105,7 @@ export default function Component() {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2"
+                className={textLink}
               >
                 {label}
               </a>

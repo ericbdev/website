@@ -170,6 +170,9 @@ for screen readers and search.
 
 ## Components
 
+Shared class strings for these live in `app/config/ui.ts` (`focusRing`,
+`textLink`, `outlineButton`, `iconLink`); use them rather than copying classes.
+
 | Component | Classes (core) |
 |---|---|
 | Outline button | `inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full border-[1.5px] border-accent-base text-accent-dark hover:bg-accent-base hover:text-white transition-colors duration-300` |
@@ -179,10 +182,12 @@ for screen readers and search.
 | Highlight card (About) | Card (container), with the figure in `font-display font-light leading-tight text-4xl text-gray-800`, then the line in body text and the role in muted `text-sm` |
 | Working knowledge (About skills) | Plain `text-sm text-gray-600` items, no outline or teal, so they sit a tier below the Deep tags |
 | Link card (whole card is a link, e.g. "Selected work") | `rounded-lg border-[1.5px] border-gray-300 p-6 hover:border-accent-base` |
+| Rich link card (Projects) | Link card, but only the title is the `<a>`, stretched over the card with `after:absolute after:inset-0`; the card draws the focus ring with `has-[:focus-visible]:outline…`, so the link is named by the title, not every tag |
 | Kind label (Projects) | Muted `text-sm text-gray-500` above the title: *Work at {company} · {product}*, *Own project* or *This site* |
 | Decision (case study) | `border-l-[1.5px] border-accent-base pl-4`, body text: a line, not a panel |
 | Icon link | `w-[44px] h-[44px] rounded-full text-accent-base hover:text-accent-dark`, with `aria-label` |
 | Focus | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-base` |
+| Skip link | First tab stop, `sr-only` until focused, then an outline button fixed at the top left |
 
 ## Tracker
 

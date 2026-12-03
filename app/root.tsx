@@ -6,19 +6,26 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  isRouteErrorResponse,
+  useRouteError,
 } from "@remix-run/react";
+import type { ReactNode } from "react";
 import cx from "classnames";
 
 import { Header } from "~/containers/Header";
 import { Footer } from "~/components/Footer";
+import { ErrorPage, NotFound } from "~/components/NotFound";
 import { SELECTORS_MAIN } from "~/config/domSelectors";
+import { focusRing } from "~/config/ui";
 import stylesheet from "./tailwind.css";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
 ];
 
-export default function App() {
+// The page shell, shared by the app and the root error boundary so an
+// unexpected error still shows the header and footer.
+function Document({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -42,13 +49,38 @@ export default function App() {
             id={SELECTORS_MAIN.SITE_ROOT}
             className={cx(["relative", "z-10", "flex", "flex-col", "flex-1"])}
           >
+            {/* First stop for keyboard users: past the header to the page. */}
+            <a
+              href={`#${SELECTORS_MAIN.MAIN}`}
+              className={cx([
+                "sr-only",
+                "focus:not-sr-only",
+                "focus:fixed",
+                "focus:left-4",
+                "focus:top-4",
+                "focus:z-[1002]",
+                "focus:inline-flex",
+                "focus:items-center",
+                "focus:min-h-[44px]",
+                "focus:px-6",
+                "focus:rounded-full",
+                "focus:border-[1.5px]",
+                "focus:border-accent-base",
+                "focus:bg-white",
+                "focus:text-accent-dark",
+                focusRing,
+              ])}
+            >
+              Skip to content
+            </a>
             <Header />
 
             <main
               id={SELECTORS_MAIN.MAIN}
-              className={cx(["flex", "flex-col", "flex-1"])}
+              tabIndex={-1}
+              className={cx(["flex", "flex-col", "flex-1", "outline-none"])}
             >
-              <Outlet />
+              {children}
             </main>
             <ScrollRestoration />
           </div>
@@ -62,5 +94,23 @@ export default function App() {
         <LiveReload />
       </body>
     </html>
+  );
+}
+
+export default function App() {
+  return (
+    <Document>
+      <Outlet />
+    </Document>
+  );
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
+  return (
+    <Document>
+      {notFound ? <NotFound /> : <ErrorPage />}
+    </Document>
   );
 }

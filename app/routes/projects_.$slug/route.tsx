@@ -12,8 +12,9 @@ import {
 } from "@remix-run/react";
 import { ArrowLeft, Linkedin } from "react-feather";
 
-import { NotFound, notFoundMeta } from "~/components/NotFound";
+import { ErrorPage, NotFound, notFoundMeta } from "~/components/NotFound";
 import { Tags } from "~/components/Tags";
+import { focusRing, outlineButton, textLink } from "~/config/ui";
 import { caseStudies, decisionText, profile, projectLabel } from "~/data/profile";
 import { CDN_CACHE } from "~/utils/cache";
 import { absoluteUrl, PERSON_ID, seo } from "~/utils/seo";
@@ -67,10 +68,6 @@ export const meta: MetaFunction<typeof loader> = ({ data, location }) => {
   ];
 };
 
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-base";
-const textLink = `text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 ${focusRing}`;
-const outlineButton = `inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-full border-[1.5px] border-accent-base text-accent-dark hover:bg-accent-base hover:text-white transition-colors duration-300 ${focusRing}`;
 const sectionTitle = "text-2xl font-light font-display text-accent-dark";
 
 export default function Component() {
@@ -82,7 +79,7 @@ export default function Component() {
   const { linkedin } = profile.links;
 
   return (
-    <article className="mx-auto w-full max-w-screen-md px-6 py-16">
+    <article className="mx-auto w-full max-w-screen-md px-4 py-16">
       <Link
         to="/projects"
         className={`inline-flex items-center gap-1 text-sm ${textLink}`}
@@ -217,9 +214,5 @@ export default function Component() {
 export function ErrorBoundary() {
   const error = useRouteError();
   if (isRouteErrorResponse(error) && error.status === 404) return <NotFound />;
-  return (
-    <div className="mx-auto max-w-screen-lg px-6 py-24">
-      <h1 className="text-5xl font-light font-display">Something went wrong</h1>
-    </div>
-  );
+  return <ErrorPage />;
 }

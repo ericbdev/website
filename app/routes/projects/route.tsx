@@ -1,7 +1,9 @@
 import type { HeadersFunction, MetaFunction } from "@remix-run/node";
 import { Link } from "@remix-run/react";
+import cx from "classnames";
 
 import { Tags } from "~/components/Tags";
+import { textLink } from "~/config/ui";
 import { profile, projectLabel, projects } from "~/data/profile";
 import type { Project } from "~/data/profile";
 import { CDN_CACHE } from "~/utils/cache";
@@ -20,19 +22,43 @@ export const meta: MetaFunction = () =>
 
 export const headers: HeadersFunction = () => CDN_CACHE;
 
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-base";
-
-const textLink =
-  "text-accent-base hover:text-accent-dark transition-colors duration-300 underline underline-offset-2 text-sm";
+// The title is the card's link, and its ::after stretches over the whole
+// card, so the card is one click target but a screen reader hears only the
+// project name, not every tag. The card draws the focus ring.
+const stretchedLink =
+  "after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none";
+const linkCard = cx([
+  "group",
+  "relative",
+  "flex",
+  "w-full",
+  "flex-col",
+  "rounded-lg",
+  "border-[1.5px]",
+  "border-gray-300",
+  "p-6",
+  "transition-colors",
+  "duration-300",
+  "hover:border-accent-base",
+  "has-[:focus-visible]:outline",
+  "has-[:focus-visible]:outline-2",
+  "has-[:focus-visible]:outline-offset-2",
+  "has-[:focus-visible]:outline-accent-base",
+]);
 
 /** What a reader scans first: whose work it is, its name, what came of it. */
-function CardBody({ project }: { project: Project }) {
+function CardBody({ project, to }: { project: Project; to?: string }) {
   return (
     <>
       <p className="text-sm text-gray-500">{projectLabel(project)}</p>
       <h2 className="mt-2 text-2xl font-light font-display text-accent-dark">
-        {project.name}
+        {to ? (
+          <Link to={to} prefetch="intent" className={stretchedLink}>
+            {project.name}
+          </Link>
+        ) : (
+          project.name
+        )}
       </h2>
       <p className="mt-3 text-base leading-relaxed text-gray-600">
         {project.outcome ?? project.intro}
@@ -44,8 +70,8 @@ function CardBody({ project }: { project: Project }) {
 
 export default function Component() {
   return (
-    <div className="mx-auto max-w-screen-lg px-6 py-16">
-      <h1 className="leading-tight text-6xl font-light font-display mb-12">
+    <div className="mx-auto w-full max-w-screen-lg px-4 py-16">
+      <h1 className="leading-tight text-5xl md:text-6xl font-light font-display mb-12">
         Projects
       </h1>
 
@@ -66,23 +92,22 @@ export default function Component() {
                     href={project.github ?? project.href}
                     target="_blank"
                     rel="noreferrer"
-                    className={`mt-5 self-start ${textLink}`}
+                    className={`mt-5 self-start text-sm ${textLink}`}
                   >
                     {project.meta ?? "Visit"}
                   </a>
                 ) : null}
               </div>
             ) : (
-              <Link
-                to={`/projects/${project.slug}`}
-                prefetch="intent"
-                className={`group flex w-full flex-col rounded-lg border-[1.5px] border-gray-300 p-6 transition-colors duration-300 hover:border-accent-base ${focusRing}`}
-              >
-                <CardBody project={project} />
-                <span className="mt-auto pt-5 text-sm text-accent-dark underline-offset-2 group-hover:underline">
+              <div className={linkCard}>
+                <CardBody project={project} to={`/projects/${project.slug}`} />
+                <span
+                  aria-hidden
+                  className="mt-auto pt-5 text-sm text-accent-dark underline-offset-2 group-hover:underline"
+                >
                   Read the case study
                 </span>
-              </Link>
+              </div>
             )}
           </li>
         ))}

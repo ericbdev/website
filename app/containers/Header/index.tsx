@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "@remix-run/react";
 
 import { SELECTORS_HEADER } from "~/config/domSelectors";
 import { LogoShort } from "~/components/Logo/LogoShort";
+import { focusRing } from "~/config/ui";
 
 const wrapperClassNames = cx([
   "sticky",
@@ -22,25 +23,29 @@ const listClassNames = cx([
   "flex",
   "flex-row",
   "items-end",
-  "justify-end ",
+  "justify-end",
   "ml-auto",
-  "gap-2",
+  "-mr-1",
+  "gap-1",
 ]);
 
 // The active page gets a teal underline: a line, like the wordmark, not a
 // filled pill. NavLink sets aria-current="page" on it as well.
+// Each link is padded to a 44px-tall target for thumbs, with its text kept
+// at the bottom so the words still sit on the logo's baseline.
 const navLinkClassNames = ({ isActive }: { isActive: boolean }) =>
   cx([
+    "inline-flex",
+    "items-end",
+    "min-h-[44px]",
+    "px-1",
     "rounded-sm",
     "underline-offset-4",
     "decoration-[1.5px]",
     "transition-colors",
     "duration-300",
     "hover:text-accent-dark",
-    "focus-visible:outline",
-    "focus-visible:outline-2",
-    "focus-visible:outline-offset-2",
-    "focus-visible:outline-accent-base",
+    focusRing,
     isActive && ["underline", "decoration-accent-base"],
   ]);
 
@@ -68,13 +73,7 @@ export function Header() {
           to="/"
           aria-label="Eric Bright, home"
           onClick={onLogoClick}
-          className={cx([
-            "rounded-sm",
-            "focus-visible:outline",
-            "focus-visible:outline-2",
-            "focus-visible:outline-offset-2",
-            "focus-visible:outline-accent-base",
-          ])}
+          className={cx(["rounded-sm", focusRing])}
         >
           <LogoShort
             aria-hidden
