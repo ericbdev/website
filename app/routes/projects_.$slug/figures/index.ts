@@ -1,7 +1,11 @@
 import type { ComponentType } from "react";
 
+import { TopicModel } from "./TopicModel";
+
 /** A case study's figure; its title and description come from the profile. */
 export type FigureProps = { id: string; title: string; desc: string };
 
 /** Figures by project slug. A case study without one renders no figure. */
-export const figures: Record<string, ComponentType<FigureProps>> = {};
+export const figures: Record<string, ComponentType<FigureProps>> = {
+  "topic-model": TopicModel,
+};
