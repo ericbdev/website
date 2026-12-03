@@ -17,8 +17,8 @@ const role = profile.headline.split(" · ")[0];
 
 /** The site-wide card: 1200×630, the size LinkedIn and X expect. */
 const DEFAULT_IMAGE = {
-  src: "/og-image.png",
-  alt: `The ericbdev wordmark: ${profile.name}, ${role}.`,
+  src: "/og/default.png",
+  alt: `The ericbdev wordmark over ${profile.name}, ${profile.headline}: ${profile.valueStatement}`,
 };
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).href;
