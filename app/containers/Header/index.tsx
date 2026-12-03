@@ -23,15 +23,22 @@ const listClassNames = cx([
   "flex",
   "flex-row",
   "items-end",
-  "justify-end ",
+  "justify-end",
   "ml-auto",
-  "gap-2",
+  "-mr-1",
+  "gap-1",
 ]);
 
 // The active page gets a teal underline: a line, like the wordmark, not a
 // filled pill. NavLink sets aria-current="page" on it as well.
+// Each link is padded to a 44px-tall target for thumbs, with its text kept
+// at the bottom so the words still sit on the logo's baseline.
 const navLinkClassNames = ({ isActive }: { isActive: boolean }) =>
   cx([
+    "inline-flex",
+    "items-end",
+    "min-h-[44px]",
+    "px-1",
     "rounded-sm",
     "underline-offset-4",
     "decoration-[1.5px]",

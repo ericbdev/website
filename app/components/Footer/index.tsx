@@ -1,12 +1,10 @@
 import cx from "classnames";
 import { GitHub, Twitter, Linkedin } from "react-feather";
 
-const iconClass = cx([
-  "text-gray-600",
-  "hover:text-accent-base",
-  "transition-colors",
-  "duration-300",
-]);
+import { iconLink } from "~/config/ui";
+
+// 44px icon links (DESIGN.md *Icon link*) around the small footer icons.
+const iconClass = cx([iconLink, "text-gray-600", "hover:text-accent-base"]);
 
 export function Footer() {
   return (
@@ -16,7 +14,7 @@ export function Footer() {
         "border-t",
         "border-gray-100",
         "mt-auto",
-        "py-6",
+        "py-3",
       ])}
     >
       <div
@@ -33,7 +31,7 @@ export function Footer() {
           &copy; {new Date().getFullYear()} Eric Bright
         </p>
 
-        <div className="flex flex-row gap-4">
+        <div className="-mr-[13px] flex flex-row">
           <a
             href="https://github.com/ericbdev/"
             target="_blank"
@@ -47,7 +45,7 @@ export function Footer() {
             href="https://twitter.com/ericbdev"
             target="_blank"
             rel="noreferrer"
-            aria-label="Twitter"
+            aria-label="Twitter / X"
             className={iconClass}
           >
             <Twitter size={18} color="currentColor" strokeWidth={1.5} />
