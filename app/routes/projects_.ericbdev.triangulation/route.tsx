@@ -272,7 +272,7 @@ function Story() {
           the options were inputs, and inputs change.
         </p>
         <p className={body}>
-          I realised that every one of them was just a point. If the code
+          I realized that every one of them was just a point. If the code
           only knew where the popover started and where it had to end up, one
           generic triangulation covered every setting, including the ones
           nobody had added yet. It was also the simplest thing that would
@@ -280,9 +280,9 @@ function Story() {
         </p>
       </section>
 
-      <section aria-labelledby="tri-maths" className="mt-14">
-        <h2 id="tri-maths" className={sectionTitle}>
-          The maths
+      <section aria-labelledby="tri-math" className="mt-14">
+        <h2 id="tri-math" className={sectionTitle}>
+          The math
         </h2>
         <p className={body}>
           Two points make a right triangle. The horizontal leg is how far
@@ -339,9 +339,9 @@ y = getTrxDelta(start.y, end.y, t);`}</code>
           Why it stuck with me
         </h2>
         <p className={body}>
-          I love maths and I love visuals, and this is where they meet: a
+          I love math and I love visuals, and this is where they meet: a
           line of arithmetic you can watch. Finding the general case first,
-          and letting the maths handle the details, is still how I like to
+          and letting the math handle the details, is still how I like to
           solve problems.
         </p>
       </section>
@@ -355,7 +355,7 @@ y = getTrxDelta(start.y, end.y, t);`}</code>
           alongside, it was a small step to take the idea further and hand
           you the whole stage: choose a preset, or put the collapse point
           anywhere you like. The popover starts in the centre, and the same
-          line of maths takes it there, shrinking as it goes.
+          line of math takes it there, shrinking as it goes.
         </p>
         <div className="mt-8">
           <Sandbox />

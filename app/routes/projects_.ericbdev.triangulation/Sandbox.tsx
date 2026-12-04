@@ -12,7 +12,7 @@ type Point = { x: number; y: number };
 /** The scroller's formula: from a towards b, t of the way there. */
 export const triangulate = (a: number, b: number, t: number) => a - (a - b) * t;
 
-// Positions are fractions of the stage, so the maths is the same at any size.
+// Positions are fractions of the stage, so the math is the same at any size.
 const START: Point = { x: 0.5, y: 0.5 };
 const PRESETS: { label: string; point: Point }[] = [
   { label: "Top left", point: { x: 0.1, y: 0.12 } },
