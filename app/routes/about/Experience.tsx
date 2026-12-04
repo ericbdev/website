@@ -12,10 +12,13 @@ export function Experience({ companies }: { companies: Company[] }) {
 
   return (
     <div className="flex flex-col gap-10">
-      {recent.map(({ company, period, roles }) => (
+      {recent.map(({ company, period, note, roles }) => (
         <div key={company}>
           <div className="flex items-baseline justify-between mb-4">
-            <h3 className="text-xl font-normal font-display">{company}</h3>
+            <div>
+              <h3 className="text-xl font-normal font-display">{company}</h3>
+              {note && <p className="mt-1 text-sm text-gray-500">{note}</p>}
+            </div>
             <span className="text-sm text-gray-500">{period}</span>
           </div>
           <div className="flex flex-col gap-6 pl-4 border-l border-gray-100">

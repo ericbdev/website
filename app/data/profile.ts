@@ -20,6 +20,8 @@ export type Role = {
 export type Company = {
   company: string;
   period: string;
+  /** One line under the company name, e.g. an acquisition. Site and CV. */
+  note?: string;
   /** Printed as one line under "Earlier roles" on the CV. */
   cvCondensed?: boolean;
   roles: Role[];
@@ -238,12 +240,13 @@ export const profile = {
   highlights: data.highlights,
   location: data.location,
   /** e.g. "Cornwall, Ontario · Eastern Time". Rendered only when set (#7). */
-  status: undefined as string | undefined,
+  status: data.location as string | undefined,
   /** Public URL of the PDF résumé. Rendered only when set (#7). */
   resumeUrl: undefined as string | undefined,
   links: {
     linkedin: findLink("www.linkedin.com"),
     github: findLink("github.com"),
+    twitter: findLink("twitter.com"),
   },
   skills: data.skills,
   experience: data.experience,

@@ -17,13 +17,13 @@
       "role": "Principal Software Engineer"
     },
     {
-      "figure": "~$10k a month",
+      "figure": "~$10k USD a month",
       "line": "Cut from authorization costs.",
       "role": "Principal Software Engineer"
     },
     {
       "figure": "3 → 1",
-      "line": "Products unified into one experience, leading two direct reports.",
+      "line": "Apps unified into one experience, managing two direct reports at a time.",
       "role": "Lead Frontend Developer"
     },
     {
@@ -139,13 +139,14 @@
     {
       "company": "Siteimprove",
       "period": "2019 – Present",
+      "note": "Joined MarketMuse in 2019; Siteimprove acquired it in 2024.",
       "roles": [
         {
           "title": "Principal Software Engineer — MarketMuse",
           "period": "2024 – Present",
           "bullets": [
-            "Wrote the AI engineering standards (agent skills and guardrails) that other teams adopt, and defined how leadership measures AI adoption, with reporting I built.",
-            "Wrote the design proposals and architecture decision records that teams align on before building.",
+            "Contributed to the company-wide AI engineering defaults (agent skills and guardrails), and built and maintain a dashboard that compares LLM usage across inference providers against org-wide GitHub activity.",
+            "Wrote the design proposals and architecture decision records my team aligns on before building.",
             "Cut the time to stand up a secure, observable, tested API from weeks to a day with a reusable service template.",
             "Cut authorization costs by nearly $10k USD a month.",
             "Brought distributed cloud services up to enterprise security requirements."
@@ -161,13 +162,10 @@
           "title": "Lead Frontend Developer — MarketMuse",
           "period": "2021 – 2024",
           "bullets": [
-            "Unified three products into one experience, leading two direct reports.",
+            "Unified MarketMuse's Connect, Research and Heatmap apps into one experience with a stateful, progressively loading frontend, managing four direct reports, two at a time.",
             "Broke up the legacy React monolith into an Nx monorepo, feature by feature, with shared packages that run under SSR and React Server Components, and CI that ships only what a change affects.",
             "Built an LLM-assisted writing service that pairs proprietary SEO data with OpenAI to help content creators.",
-            {
-              "text": "Built login and MFA security alerting, using geo-IP context to flag suspicious account activity.",
-              "cv": false
-            },
+            "Built login and MFA security alerting, using geo-IP context to flag suspicious account activity.",
             "Made the app faster to load and render by code-splitting heavy features and the rich-text editor, and lazy-loading third-party scripts."
           ],
           "extraBullets": [
@@ -183,8 +181,8 @@
           "title": "Senior JavaScript Developer — MarketMuse",
           "period": "2019 – 2021",
           "bullets": [
-            "Led a team of Python engineers rebuilding the backend-for-frontend layer from Node.js, making it more reliable.",
-            "Migrated 50k users off custom auth systems, eliminating account-sharing abuse."
+            "Technical lead for a team of Python engineers rebuilding the backend-for-frontend layer from Node.js, setting the why and what of each feature, and making it more reliable.",
+            "Migrated 50k users off custom auth systems, ending account-sharing abuse."
           ],
           "extraBullets": [
             "Created a Webpack templating system for painless transactional email updates."
@@ -258,9 +256,9 @@
       "private": "The source is private: Topic Model is my own tool and IP.",
       "decisions": [
         {
-          "choice": "measuring live runs in an evaluation harness",
+          "choice": "an evaluation harness that measures live runs",
           "over": "tuning the LLM judge by feel",
-          "because": "every change has to show it keeps the same results. That's how LLM calls fell by 77%"
+          "because": "every change has to prove it keeps the same results, and that's how LLM calls fell by 77%"
         },
         {
           "choice": "a Python NLP pipeline (spaCy, embeddings) to find topics and related terms, with an LLM only judging them",
@@ -281,7 +279,6 @@
         "Python",
         "FastAPI",
         "spaCy",
-        "AWS Bedrock",
         "OpenAI",
         "React",
         "Terraform"
@@ -305,7 +302,7 @@
           "because": "it settled the question before we paid for it: we decided not to use Next.js"
         },
         {
-          "choice": "one domain per sub-app, each with its own feature, state, data and UI packages over domain-agnostic components, following enterprise guidelines for multi-domain apps",
+          "choice": "one domain per sub-app, each with its own feature, state, data and UI packages, following enterprise guidelines for multi-domain apps",
           "over": "letting any library import any other",
           "because": "dependencies only ever point one way"
         },
