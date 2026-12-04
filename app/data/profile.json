@@ -142,7 +142,7 @@
       "note": "Joined MarketMuse in 2019; Siteimprove acquired it in 2024.",
       "roles": [
         {
-          "title": "Principal Software Engineer — MarketMuse",
+          "title": "Principal Software Engineer",
           "period": "2024 – Present",
           "bullets": [
             "Contributed to the company-wide AI engineering defaults (agent skills and guardrails), and built and maintain a dashboard that compares LLM usage across inference providers against org-wide GitHub activity.",
@@ -334,7 +334,6 @@
       "slug": "service-template",
       "kind": "work",
       "company": "Siteimprove",
-      "product": "MarketMuse",
       "cv": false,
       "name": "Service template",
       "intro": "A reusable template for new Python services on AWS Lambda.",
