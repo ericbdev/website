@@ -39,6 +39,8 @@ conflict with a new request.
 - Ground every claim in the profile, the CV or Eric's own words. Never
   invent a metric, title or scope. When content is thin, ask.
 - Copy is plain, specific and short.
+- Eric is Canadian: write Canadian English. "Math", never "maths";
+  "centre" and "colour", but "-ize" ("realize").
 - Work is listed under its company and product (Siteimprove ·
   MarketMuse, via `company` and `product`). Siteimprove acquired
   MarketMuse in 2024: work from 2024 on is plain Siteimprove, with no
