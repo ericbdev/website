@@ -2,7 +2,7 @@
 
 The site was audited with the portfolio-interview plugin: the source/evidence worker, plus an audit worker on a local build (Chromium at 320–1920 px, axe, no-JS, 404s, metadata). The decisions in `AGENTS.md` were respected: accepted teal, LinkedIn only, triangulation page, private Topic Model and Brew Map source.
 
-**How to use this doc:** annotate any section. For questions, write your answer as a comment on the question; for fixes, approve, reject or reword. Nothing has been changed on the site yet.
+**Status:** Eric answered all 17 questions and approved F1–F6. The answers and the changes they led to are under *Answers* at the end.
 
 **Result:** 0 critical, 0 high, 2 medium, 4 low. Layout, accessibility (apart from the accepted teal), no-JS, 404s, sitemap/robots and the contact policy all pass.
 
@@ -81,3 +81,27 @@ The `/about` "Find me" links (about 20px tall), "Read the case studies" (24px) a
 **Q16. MFA/geo-IP bullet is `cv:false`.** It shows on the site but not on the CV, which goes against "the CV inherits from the site". Intentional?
 
 **Q17. Service-template page.** It has no case study (`detail:false`). Do you want one, kept generic with no internals?
+
+---
+
+## Answers (2026-12-04)
+
+| # | Answer | Change |
+|---|---|---|
+| Q1 | Joined MarketMuse in 2019; Siteimprove acquired it in 2024. | New `experience[].note`, shown under the company on the site and the CV. |
+| Q2 | The standards and proposals cover my team; cross-org reach is still growing. | "…records my team aligns on before building." |
+| Q3 | Soften it. Contributed to the company-wide defaults, and built and maintain a dashboard comparing inference providers' LLM usage against org-wide GitHub stats. | Principal bullet rewritten to say that. |
+| Q4 | Weeks → 1 day is accurate. | Kept. |
+| Q5 | It's USD a month. | Highlight reads "~$10k USD a month". |
+| Q6 | "Ending" everywhere. | The bullet now says "ending". |
+| Q7 | Keep the 77%, trim the stack: no Bedrock. | The `AWS Bedrock` tag is gone from Topic Model, and the first decision is reworded (F4). |
+| Q8 | My themes. Keep. | Kept. |
+| Q9 | Merged MarketMuse's Connect, Research and Heatmap apps into one, with a stateful, progressively loading frontend refactor. Managed 4 reports, 2 at a time. | Lead bullet names the apps; highlight: "managing two direct reports at a time". |
+| Q10 | No numbers. | Kept structural. |
+| Q11 | A technical and feature lead (the why and the what), not a people manager. | "Technical lead for a team of Python engineers… setting the why and what of each feature". |
+| Q12 | None for now. | None. |
+| Q13 | Leave the earlier role periods blank. | None. |
+| Q14 | Location, worksFor and alumniOf can go public. | Person JSON-LD (F1) includes them, and the home hero shows "Cornwall, Ontario" (`status`). |
+| Q15 | Show it on the site. | Already on /about and in the footer; the footer and Person `sameAs` now read it from the profile. |
+| Q16 | Put the MFA bullet on the CV. | `cv:false` removed. |
+| Q17 | Draft a case study: a Cookiecutter template for Python on Lambda, with observability, tests and CI gates, and Terraform infra. Decisions: template over a setup guide, Lambda over containers. | New `/projects/service-template` with a generic figure and OG image. **Check that it is vague enough** (AGENTS.md: "Keep the service template vague"). |
