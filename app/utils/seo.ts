@@ -77,3 +77,26 @@ export function seo({
     { name: "twitter:image:alt", content: image.alt },
   ];
 }
+
+/**
+ * The #7 Person node, emitted on / and /about. Case studies point their
+ * `author` at its @id. No email or phone: LinkedIn is the contact route.
+ */
+export const personJsonLd = {
+  "script:ld+json": {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: profile.name,
+    jobTitle: role,
+    description: profile.valueStatement,
+    url: SITE_URL,
+    address: { "@type": "PostalAddress", addressLocality: profile.location },
+    worksFor: { "@type": "Organization", name: profile.experience[0].company },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: profile.education.where.replace(/,\s*\d{4}$/, ""),
+    },
+    sameAs: Object.values(profile.links).map(({ href }) => href),
+  },
+};

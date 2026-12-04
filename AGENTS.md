@@ -40,7 +40,10 @@ conflict with a new request.
   invent a metric, title or scope. When content is thin, ask.
 - Copy is plain, specific and short.
 - Work is listed under its company and product (Siteimprove ·
-  MarketMuse, via `company` and `product`). What stays out is anything
+  MarketMuse, via `company` and `product`). Siteimprove acquired
+  MarketMuse in 2024: work from 2024 on is plain Siteimprove, with no
+  "— MarketMuse" role suffix and no `product`; earlier work keeps
+  MarketMuse. What stays out is anything
   that could be IP: internal service names, real architecture and
   internals. Diagrams of work are generic. Keep the service template
   vague, with no team counts or internals.

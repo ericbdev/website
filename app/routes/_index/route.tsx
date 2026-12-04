@@ -7,7 +7,7 @@ import { LogoFull } from "~/components/Logo/LogoFull";
 import { SELECTORS_HOME } from "~/config/domSelectors";
 import { focusRing, iconLink, outlineButton } from "~/config/ui";
 import { profile } from "~/data/profile";
-import { seo } from "~/utils/seo";
+import { personJsonLd, seo } from "~/utils/seo";
 
 import { LogoFlight } from "./LogoFlight";
 
@@ -17,7 +17,7 @@ const description = `${profile.name}, ${profile.headline.replace(
 )}. ${profile.valueStatement}`;
 
 export const meta: MetaFunction = () =>
-  seo({ description, path: "/", type: "profile" });
+  [...seo({ description, path: "/", type: "profile" }), personJsonLd];
 
 const proofLinks = [
   { to: "/projects", label: "Selected work" },
@@ -115,9 +115,13 @@ export default function Component() {
       </section>
 
       <nav
-        aria-label="More about Eric"
+        aria-labelledby="home-more"
         className={cx(["border-t", "border-gray-100", "pt-10", "pb-16"])}
       >
+        {/* For screen-reader heading navigation; the cards say the rest. */}
+        <h2 id="home-more" className="sr-only">
+          More about Eric
+        </h2>
         <ul className={cx(["grid", "gap-6", "sm:grid-cols-2"])}>
           {proofLinks.map(({ to, label }) => (
             <li key={to}>

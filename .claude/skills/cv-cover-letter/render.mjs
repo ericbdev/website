@@ -107,7 +107,7 @@ function resumeHtml() {
   const experience = cv.experience
     .filter((c) => !c.cvCondensed)
     .map(
-      (c) => `<div class="company"><h3>${esc(c.company)}</h3><span class="when">${esc(c.period)}</span></div>
+      (c) => `<div class="company"><h3>${esc(c.company)}</h3><span class="when">${esc(c.period)}</span></div>${c.note ? `<p class="company-note">${esc(c.note)}</p>` : ""}
 <div class="roles">${c.roles
         .map((r) => `<div class="role"><div class="role-head"><strong>${esc(r.title)}</strong><span class="when">${esc(r.period)}</span></div>${dash(forCv(r.bullets).map(text))}</div>`)
         .join("")}</div>`,

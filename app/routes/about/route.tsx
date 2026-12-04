@@ -3,7 +3,7 @@ import { Link } from "@remix-run/react";
 
 import { textLink } from "~/config/ui";
 import { bulletText, profile, siteLinks } from "~/data/profile";
-import { seo } from "~/utils/seo";
+import { personJsonLd, seo } from "~/utils/seo";
 
 import { Experience } from "./Experience";
 import { Highlights } from "./Highlights";
@@ -18,7 +18,10 @@ const description = `${profile.name}, ${profile.headline.replace(
 )}. Experience, outcomes and skills across ${a}, ${b}, ${c} and ${d}.`;
 
 export const meta: MetaFunction = () =>
-  seo({ title: "About", description, path: "/about", type: "profile" });
+  [
+    ...seo({ title: "About", description, path: "/about", type: "profile" }),
+    personJsonLd,
+  ];
 
 export default function Component() {
   return (
@@ -54,7 +57,7 @@ export default function Component() {
         <Link
           to="/projects"
           prefetch="intent"
-          className={`mt-6 inline-block ${textLink}`}
+          className={`mt-6 inline-block py-1 ${textLink}`}
         >
           Read the case studies
         </Link>
@@ -98,14 +101,14 @@ export default function Component() {
         >
           Find me
         </h2>
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-1">
           {siteLinks.map(({ label, href }) => (
             <li key={label}>
               <a
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className={textLink}
+                className={`inline-block py-1 ${textLink}`}
               >
                 {label}
               </a>
