@@ -15,7 +15,7 @@ export function ServiceTemplate(props: FigureProps) {
   ];
   return (
     <Diagram {...props} width={340} height={384}>
-      <Node x={x} y={8} w={w} lines={["Service template (Cookiecutter)"]} />
+      <Node x={x} y={8} w={w} lines={["Service template"]} />
       <Arrow x1={cx} y1={48} x2={cx} y2={76} />
 
       <rect x={2} y={78} width={336} height={206} rx={8} strokeDasharray="4 6" />

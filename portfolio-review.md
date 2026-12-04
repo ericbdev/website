@@ -104,4 +104,4 @@ The `/about` "Find me" links (about 20px tall), "Read the case studies" (24px) a
 | Q14 | Location, worksFor and alumniOf can go public. | Person JSON-LD (F1) includes them, and the home hero shows "Cornwall, Ontario" (`status`). |
 | Q15 | Show it on the site. | Already on /about and in the footer; the footer and Person `sameAs` now read it from the profile. |
 | Q16 | Put the MFA bullet on the CV. | `cv:false` removed. |
-| Q17 | Draft a case study: a Cookiecutter template for Python on Lambda, with observability, tests and CI gates, and Terraform infra. Decisions: template over a setup guide, Lambda over containers. | New `/projects/service-template` with a generic figure and OG image. **Check that it is vague enough** (AGENTS.md: "Keep the service template vague"). |
+| Q17 | Draft a case study: a generated template for Python on Lambda, with observability, tests and CI gates, and Terraform infra. Decisions: template over a setup guide, Lambda over containers. | New `/projects/service-template` (no mention of Cookiecutter) with a generic figure and OG image. **Check that it is vague enough** (AGENTS.md: "Keep the service template vague"). |

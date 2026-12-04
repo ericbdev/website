@@ -343,7 +343,7 @@
       "private": "Internals are left out, and the figure is generic.",
       "decisions": [
         {
-          "choice": "a generated template (Cookiecutter)",
+          "choice": "a generated template",
           "over": "a setup guide each team follows by hand",
           "because": "every service starts the same, and no step gets skipped"
         },
@@ -360,7 +360,6 @@
       "tags": [
         "Python",
         "AWS Lambda",
-        "Cookiecutter",
         "Terraform",
         "pytest"
       ]
