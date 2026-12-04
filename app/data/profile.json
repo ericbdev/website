@@ -336,10 +336,34 @@
       "company": "Siteimprove",
       "product": "MarketMuse",
       "cv": false,
-      "detail": false,
       "name": "Service template",
-      "intro": "A reusable template for new services.",
-      "outcome": "Cut the time to stand up a secure, observable, tested API from weeks to a day."
+      "intro": "A reusable template for new Python services on AWS Lambda.",
+      "outcome": "Cut the time to stand up a secure, observable, tested API from weeks to a day.",
+      "role": "Principal Software Engineer. I built the template.",
+      "private": "Internals are left out, and the figure is generic.",
+      "decisions": [
+        {
+          "choice": "a generated template (Cookiecutter)",
+          "over": "a setup guide each team follows by hand",
+          "because": "every service starts the same, and no step gets skipped"
+        },
+        {
+          "choice": "serverless Python on AWS Lambda",
+          "over": "long-running containers",
+          "because": "a new API needs no cluster or capacity planning to go live"
+        }
+      ],
+      "figure": {
+        "title": "A new service, ready on day one",
+        "desc": "The template generates a Python service on AWS Lambda that arrives with three things built in: observability (logging, tracing and metrics), tests and CI gates, and secure infrastructure in Terraform. A new API is secure, observable and tested from its first deploy."
+      },
+      "tags": [
+        "Python",
+        "AWS Lambda",
+        "Cookiecutter",
+        "Terraform",
+        "pytest"
+      ]
     },
     {
       "slug": "brew-map",
