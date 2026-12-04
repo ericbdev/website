@@ -27,9 +27,9 @@ export const headers: HeadersFunction = () => CDN_CACHE;
 // project name, not every tag. The card draws the focus ring.
 const stretchedLink =
   "after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none";
-const linkCard = cx([
-  "group",
-  "relative",
+// Every card wears the same border, so the grid reads evenly whatever mix
+// of cards it holds; only a card that links somewhere adds a hover.
+const card = cx([
   "flex",
   "w-full",
   "flex-col",
@@ -37,6 +37,11 @@ const linkCard = cx([
   "border-[1.5px]",
   "border-gray-300",
   "p-6",
+]);
+const linkCard = cx([
+  card,
+  "group",
+  "relative",
   "transition-colors",
   "duration-300",
   "hover:border-accent-base",
@@ -85,7 +90,7 @@ export default function Component() {
           <li key={project.slug} className="flex">
             {project.detail === false ? (
               // Link-only: no page of its own, so the card isn't a link.
-              <div className="flex w-full flex-col rounded-lg border border-gray-100 p-6">
+              <div className={card}>
                 <CardBody project={project} />
                 {project.github ?? project.href ? (
                   <a

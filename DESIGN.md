@@ -47,7 +47,8 @@ Measured from `app/components/Logo/LogoFull.tsx` (viewBox 370 × 120):
 | ink | `black` / `gray-800` | Headings, the wordmark |
 | body | `gray-600`, `gray-700` | Paragraphs |
 | muted | `gray-500` | Dates, captions, labels. `gray-400` fails AA on white (2.53:1), so it isn't used for text |
-| hairline | `gray-100` | Card borders, dividers |
+| card border | `gray-300` | Every card's outline |
+| hairline | `gray-100` | Dividers only. Too faint to outline a card, so use it sparingly |
 | `accent-base` | `#1eb9c1` | Outlines, links, icons, hover fills |
 | `accent-dark` | `#178f95` | Teal text, link hover |
 | `accent-light` / `accent-lighter` | `#21ced7` / `#5fdfe6` | Reserved; currently unused |
@@ -84,9 +85,12 @@ comes from Eric's lettering (see *Lettering*), not from a loaded typeface.
 
 - Small outlined elements (pill buttons, tags) use a slightly heavier
   `border-[1.5px]`, so they hold their own beside the wordmark's stroke.
-  Cards that are links get the same `1.5px`, in `gray-300`, so they read
-  as something to press. Plain containers and dividers keep a `1px` hairline.
-- Hairlines are `border-gray-100`; interactive outlines are `border-accent-base`.
+  Every card gets the same `1.5px` border in `gray-300`, link or not, so a
+  grid of cards reads evenly. A card that is a link shows it with a teal
+  hover and its call to action, not a different border. Dividers keep a
+  `1px` hairline.
+- Hairlines are `border-gray-100`, for dividers only: on a card they're too
+  faint to see. Interactive outlines are `border-accent-base`.
 - Radius: `rounded-full` for buttons, tags and icon buttons; `rounded-lg`
   for cards.
 - No shadows.
@@ -178,7 +182,7 @@ Shared class strings for these live in `app/config/ui.ts` (`focusRing`,
 | Outline button | `inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full border-[1.5px] border-accent-base text-accent-dark hover:bg-accent-base hover:text-white transition-colors duration-300` |
 | Text link | `text-accent-base hover:text-accent-dark underline underline-offset-2 transition-colors duration-300` |
 | Tag | `px-3 py-1 rounded-full border-[1.5px] border-accent-base text-accent-dark text-sm font-medium` |
-| Card (container) | `rounded-lg border border-gray-100 p-6` |
+| Card (container) | `rounded-lg border-[1.5px] border-gray-300 p-6` |
 | Highlight card (About) | Card (container), with the figure in `font-display font-light leading-tight text-4xl text-gray-800`, then the line in body text and the role in muted `text-sm` |
 | Working knowledge (About skills) | Plain `text-sm text-gray-600` items, no outline or teal, so they sit a tier below the Deep tags |
 | Link card (whole card is a link, e.g. "Selected work") | `rounded-lg border-[1.5px] border-gray-300 p-6 hover:border-accent-base` |
