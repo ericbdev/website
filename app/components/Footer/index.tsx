@@ -2,9 +2,18 @@ import cx from "classnames";
 import { GitHub, Twitter, Linkedin } from "react-feather";
 
 import { iconLink } from "~/config/ui";
+import { profile } from "~/data/profile";
 
 // 44px icon links (DESIGN.md *Icon link*) around the small footer icons.
 const iconClass = cx([iconLink, "text-gray-600", "hover:text-accent-base"]);
+
+// From the profile, so the footer and the About links can't disagree.
+const { github, twitter, linkedin } = profile.links;
+const footerLinks = [
+  { ...github, Icon: GitHub },
+  { ...twitter, Icon: Twitter },
+  { ...linkedin, Icon: Linkedin },
+];
 
 export function Footer() {
   return (
@@ -28,37 +37,22 @@ export function Footer() {
         ])}
       >
         <p className="text-sm text-gray-600">
-          &copy; {new Date().getFullYear()} Eric Bright
+          &copy; {new Date().getFullYear()} {profile.name}
         </p>
 
         <div className="-mr-[13px] flex flex-row">
-          <a
-            href="https://github.com/ericbdev/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            className={iconClass}
-          >
-            <GitHub size={18} color="currentColor" strokeWidth={1.5} />
-          </a>
-          <a
-            href="https://twitter.com/ericbdev"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Twitter / X"
-            className={iconClass}
-          >
-            <Twitter size={18} color="currentColor" strokeWidth={1.5} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/eric-bright/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-            className={iconClass}
-          >
-            <Linkedin size={18} color="currentColor" strokeWidth={1.5} />
-          </a>
+          {footerLinks.map(({ href, label, Icon }) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              className={iconClass}
+            >
+              <Icon size={18} color="currentColor" strokeWidth={1.5} />
+            </a>
+          ))}
         </div>
       </div>
     </footer>

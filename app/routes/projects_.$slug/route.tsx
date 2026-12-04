@@ -82,7 +82,7 @@ export default function Component() {
     <article className="mx-auto w-full max-w-screen-md px-4 py-16">
       <Link
         to="/projects"
-        className={`inline-flex items-center gap-1 text-sm ${textLink}`}
+        className={`inline-flex items-center gap-1 py-1 text-sm ${textLink}`}
       >
         <ArrowLeft aria-hidden size={16} strokeWidth={1.5} />
         Projects
