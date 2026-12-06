@@ -1,3 +1,4 @@
+import { Tags } from "~/components/Tags";
 import type { SkillGroup } from "~/data/profile";
 
 // Skills in depth tiers: deep skills as outlined tags, working knowledge as
@@ -18,27 +19,18 @@ export function Skills({ groups }: { groups: SkillGroup[] }) {
             >
               {label}
             </p>
-            <ul
-              aria-labelledby={id}
-              className={
-                plain
-                  ? "flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm text-gray-600"
-                  : "flex flex-wrap gap-2"
-              }
-            >
-              {items.map((skill) => (
-                <li
-                  key={skill}
-                  className={
-                    plain
-                      ? undefined
-                      : "px-3 py-1 rounded-full border-[1.5px] border-accent-base text-accent-dark text-sm font-medium"
-                  }
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
+            {plain ? (
+              <ul
+                aria-labelledby={id}
+                className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm text-gray-600"
+              >
+                {items.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            ) : (
+              <Tags items={items} labelledBy={id} />
+            )}
           </div>
         );
       })}

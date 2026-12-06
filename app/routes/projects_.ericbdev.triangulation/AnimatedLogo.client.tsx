@@ -4,7 +4,7 @@ import cx from "classnames";
 import { SELECTORS_HEADER } from "~/config/domSelectors";
 import { LOGO_SIZES } from "~/config/constants";
 import { getRectangle } from "./getRectangle";
-import useWindowSize from "./useWindowSize";
+import { useWindowSize } from "~/hooks/useWindowSize";
 
 import { LogoFull } from "~/components/Logo/LogoFull";
 

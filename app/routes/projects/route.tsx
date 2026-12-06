@@ -1,24 +1,28 @@
 import type { HeadersFunction, MetaFunction } from "@remix-run/node";
-import { Link } from "@remix-run/react";
+import { json } from "@remix-run/node";
+import { Link, useLoaderData } from "@remix-run/react";
 import cx from "classnames";
 
 import { Tags } from "~/components/Tags";
-import { textLink } from "~/config/ui";
-import { profile, projectLabel, projects } from "~/data/profile";
-import type { Project } from "~/data/profile";
+import { card, cardHover, pageShell, pageTitle, textLink } from "~/config/ui";
+import type { ProjectCard } from "~/data/profile";
+import { projectList } from "~/data/profile.server";
 import { CDN_CACHE } from "~/utils/cache";
-import { seo } from "~/utils/seo";
+import { seo, siteFrom } from "~/utils/seo";
 
-const description = `Case studies by ${profile.name}, ${profile.headline.replace(
-  " · ",
-  ", "
-)}: ${projects
-  .filter(({ detail }) => detail !== false)
-  .map(({ name }) => name)
-  .join(", ")}.`;
+// Cached like the page, so a client-side visit to /projects hits the CDN too.
+export const loader = () => json(projectList, { headers: CDN_CACHE });
 
-export const meta: MetaFunction = () =>
-  seo({ title: "Projects", description, path: "/projects" });
+export const meta: MetaFunction<typeof loader> = ({ data, matches }) => {
+  const site = siteFrom(matches);
+  if (!site || !data) return [];
+  return seo({
+    site,
+    title: "Projects",
+    description: data.description,
+    path: "/projects",
+  });
+};
 
 export const headers: HeadersFunction = () => CDN_CACHE;
 
@@ -29,22 +33,12 @@ const stretchedLink =
   "after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none";
 // Every card wears the same border, so the grid reads evenly whatever mix
 // of cards it holds; only a card that links somewhere adds a hover.
-const card = cx([
-  "flex",
-  "w-full",
-  "flex-col",
-  "rounded-lg",
-  "border-[1.5px]",
-  "border-gray-300",
-  "p-6",
-]);
+const plainCard = cx(["flex", "w-full", "flex-col", card]);
 const linkCard = cx([
-  card,
+  plainCard,
+  cardHover,
   "group",
   "relative",
-  "transition-colors",
-  "duration-300",
-  "hover:border-accent-base",
   "has-[:focus-visible]:outline",
   "has-[:focus-visible]:outline-2",
   "has-[:focus-visible]:outline-offset-2",
@@ -52,10 +46,10 @@ const linkCard = cx([
 ]);
 
 /** What a reader scans first: whose work it is, its name, what came of it. */
-function CardBody({ project, to }: { project: Project; to?: string }) {
+function CardBody({ project, to }: { project: ProjectCard; to?: string }) {
   return (
     <>
-      <p className="text-sm text-gray-500">{projectLabel(project)}</p>
+      <p className="text-sm text-gray-500">{project.label}</p>
       <h2 className="mt-2 text-2xl font-light font-display text-accent-dark">
         {to ? (
           <Link to={to} prefetch="intent" className={stretchedLink}>
@@ -66,7 +60,7 @@ function CardBody({ project, to }: { project: Project; to?: string }) {
         )}
       </h2>
       <p className="mt-3 text-base leading-relaxed text-gray-600">
-        {project.outcome ?? project.intro}
+        {project.summary}
       </p>
       {project.tags ? <Tags items={project.tags} className="mt-5" /> : null}
     </>
@@ -74,9 +68,11 @@ function CardBody({ project, to }: { project: Project; to?: string }) {
 }
 
 export default function Component() {
+  const { projects } = useLoaderData<typeof loader>();
+
   return (
-    <div className="mx-auto w-full max-w-screen-lg px-4 py-16">
-      <h1 className="leading-tight text-5xl md:text-6xl font-light font-display mb-12">
+    <div className={cx(pageShell, "py-16")}>
+      <h1 className={cx(pageTitle, "mb-12")}>
         Projects
       </h1>
 
@@ -88,18 +84,19 @@ export default function Component() {
       <ul className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <li key={project.slug} className="flex">
-            {project.detail === false ? (
+            {!project.detail ? (
               // Link-only: no page of its own, so the card isn't a link.
-              <div className={card}>
+              <div className={plainCard}>
                 <CardBody project={project} />
-                {project.github ?? project.href ? (
+                {project.external ? (
+                  // Padded to a 24px target, like the About links.
                   <a
-                    href={project.github ?? project.href}
+                    href={project.external.href}
                     target="_blank"
                     rel="noreferrer"
-                    className={`mt-5 self-start text-sm ${textLink}`}
+                    className={cx("mt-4 inline-block self-start py-1 text-sm", textLink)}
                   >
-                    {project.meta ?? "Visit"}
+                    {project.external.label}
                   </a>
                 ) : null}
               </div>

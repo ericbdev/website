@@ -1,10 +1,14 @@
-// The site's typed view of app/data/profile.json, the single source of
-// profile data for both the website and the PDF résumé
-// (.claude/skills/cv-cover-letter/render.mjs). Edit the JSON, not this file.
-// One-off tailoring for an application belongs in that application's
-// .applications/*.json overrides, never in the shared profile.
-
-import json from "./profile.json";
+// The types of app/data/profile.json, the single source of profile data for
+// both the website and the PDF résumé
+// (.claude/skills/cv-cover-letter/render.mjs), and the shapes the pages get
+// from their loaders. Edit the JSON, not this file. One-off tailoring for an
+// application belongs in that application's .applications/*.json overrides,
+// never in the shared profile.
+//
+// Safe in the browser: no data, only types and pure helpers. The JSON is
+// read in profile.server.ts, so CV-only fields (extraBullets, extraSkills,
+// metaHref, the cv markers) never reach a client bundle; each loader sends
+// only what its page renders.
 
 /** A bullet is shown on the site and the CV, unless marked `cv: false`. */
 export type Bullet = string | { text: string; cv: boolean };
@@ -85,7 +89,7 @@ export const projectLabel = ({
     : kindLabels[kind];
 
 /** As stored in the JSON, where `kind` is a plain string until checked. */
-type ProjectData = {
+export type ProjectData = {
   /** The URL segment: /projects/{slug}, and public/og/{slug}.png. */
   slug: string;
   kind: string;
@@ -155,102 +159,71 @@ export type ProfileData = {
   projects: ProjectData[];
 };
 
-// Fails the typecheck if the JSON drifts from the shape the site and the CV
-// rely on, such as a missing field or a malformed bullet.
-const data: ProfileData = json;
-
 export const bulletText = (bullet: Bullet) =>
   typeof bullet === "string" ? bullet : bullet.text;
 
-/** Links the site shows, named for the site (GitHub, LinkedIn, …). */
-export const siteLinks = data.links
-  .filter((link) => link.site !== false)
-  .map((link) => ({ ...link, label: link.name ?? link.label }));
+// What the loaders send. Only fields a page renders, already worded for the
+// site (bullets as text, decisions as sentences, labels resolved).
 
-const findLink = (host: string) => {
-  const link = siteLinks.find(({ href }) => new URL(href).host === host);
-  if (!link) {
-    throw new Error(`app/data/profile.json: no link for ${host}`);
-  }
-  return link;
+/** A link as the site names it. */
+export type SiteLink = { label: string; href: string };
+
+/** The root loader's data: the footer, the shared meta and the Person node. */
+export type SiteInfo = {
+  name: string;
+  headline: string;
+  /** "Principal Software Engineer", the headline's first half. */
+  role: string;
+  valueStatement: string;
+  location: string;
+  links: { linkedin: SiteLink; github: SiteLink; twitter: SiteLink };
+  /** The current employer, for the Person node. */
+  worksFor: string;
+  /** The school, without its year, for the Person node. */
+  alumniOf: string;
 };
 
-// A highlight names the role it came from, so a renamed role fails the build
-// instead of leaving a stale card.
-const roleTitles = data.experience.flatMap((c) => c.roles.map((r) => r.title));
-for (const { role } of data.highlights) {
-  if (!roleTitles.some((title) => title.startsWith(role))) {
-    throw new Error(`app/data/profile.json: highlight role "${role}" isn't a role`);
-  }
-}
-
-// A case study that's missing a part fails the build, naming the project,
-// rather than rendering a thin page.
-const fail = (slug: string, why: string): never => {
-  throw new Error(`app/data/profile.json: project "${slug}" ${why}`);
-};
-const isKind = (kind: string): kind is ProjectKind => kind in kindLabels;
-
-export const projects: Project[] = data.projects.map((project) => {
-  const { slug, kind } = project;
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail(slug, "needs a kebab-case slug");
-  if (!isKind(kind)) return fail(slug, `has an unknown kind "${kind}"`);
-  if (project.company) {
-    if (kind !== "work") fail(slug, "names a company but isn't work");
-    const employer = data.experience.find((c) => c.company === project.company);
-    if (!employer) {
-      return fail(slug, `names "${project.company}", which isn't in experience`);
-    }
-    const { product } = project;
-    if (product && !employer.roles.some((r) => r.title.endsWith(`— ${product}`))) {
-      fail(slug, `names "${product}", which no ${employer.company} role does`);
-    }
-  } else if (project.product) {
-    fail(slug, "names a product without its company");
-  }
-  if ((project.tags?.length ?? 0) > 7) fail(slug, "has more than 7 tags");
-  if (project.detail !== false) {
-    if (!project.outcome) fail(slug, "needs an outcome");
-    if (!project.role) fail(slug, "needs a role");
-    const n = project.decisions?.length ?? 0;
-    if (n < 2 || n > 3) fail(slug, `needs 2-3 decisions, not ${n}`);
-    if (!project.figure) fail(slug, "needs a figure");
-    if (!project.href && !project.github && !project.private) {
-      fail(slug, "needs a link or a private note");
-    }
-  }
-  return { ...project, kind };
-});
-
-const slugs = new Set(projects.map(({ slug }) => slug));
-if (slugs.size !== projects.length) {
-  throw new Error("app/data/profile.json: project slugs must be unique");
-}
-
-export const caseStudies = projects.filter(
-  (project): project is CaseStudy => project.detail !== false
-);
-
-export const profile = {
-  name: data.name,
-  headline: data.headline,
-  valueStatement: data.valueStatement,
-  approach: data.approach,
-  about: data.about,
-  highlights: data.highlights,
-  location: data.location,
-  /** e.g. "Cornwall, Ontario · Eastern Time". Rendered only when set (#7). */
-  status: data.location as string | undefined,
-  /** Public URL of the PDF résumé. Rendered only when set (#7). */
-  resumeUrl: undefined as string | undefined,
-  links: {
-    linkedin: findLink("www.linkedin.com"),
-    github: findLink("github.com"),
-    twitter: findLink("twitter.com"),
-  },
-  skills: data.skills,
-  experience: data.experience,
-  education: data.education,
+/** A company on About: CV-only extras and markers removed. */
+export type SiteCompany = {
+  company: string;
+  period: string;
+  note?: string;
+  /** Shown in the condensed "Earlier roles" block. */
+  cvCondensed?: boolean;
+  roles: { title: string; period: string; bullets: string[] }[];
 };
 
-export type Profile = typeof profile;
+/** A card on /projects. */
+export type ProjectCard = {
+  slug: string;
+  label: string;
+  name: string;
+  /** The outcome, or the intro when there is none. */
+  summary: string;
+  tags?: string[];
+  /** True when the project has its own case-study page. */
+  detail: boolean;
+  /** Link-only cards: where the card's link goes, and its text. */
+  external?: SiteLink;
+};
+
+/** A case study, as its page prints it. */
+export type CaseStudyPage = {
+  slug: string;
+  label: string;
+  name: string;
+  outcome: string;
+  intro: string;
+  role: string;
+  /** "Chose … over …, because …." sentences. */
+  decisions: string[];
+  also?: string[];
+  figure: { title: string; desc: string };
+  href?: string;
+  github?: string;
+  private?: string;
+  links?: SiteLink[];
+  /** Work links back to the experience it came from. */
+  isWork: boolean;
+  tags?: string[];
+};

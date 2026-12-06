@@ -19,7 +19,7 @@
   /* The flying home logo sits above the sticky header (z-masthead) and
      tracks scroll 1:1, so it skips the transform easing. */
   .eb-logo--flyer {
-    z-index: 1001;
+    z-index: theme("zIndex.flyer");
     transition: none;
   }
 

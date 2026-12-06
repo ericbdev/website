@@ -10,39 +10,49 @@ import {
   useLoaderData,
   useRouteError,
 } from "@remix-run/react";
+import cx from "classnames";
 import { ArrowLeft, Linkedin } from "react-feather";
 
 import { ErrorPage, NotFound, notFoundMeta } from "~/components/NotFound";
 import { Tags } from "~/components/Tags";
-import { focusRing, outlineButton, textLink } from "~/config/ui";
-import { caseStudies, decisionText, profile, projectLabel } from "~/data/profile";
+import {
+  card,
+  cardHover,
+  focusRing,
+  outlineButton,
+  sectionTitle,
+  textLink,
+} from "~/config/ui";
+import { caseStudy } from "~/data/profile.server";
 import { CDN_CACHE } from "~/utils/cache";
-import { absoluteUrl, PERSON_ID, seo } from "~/utils/seo";
+import { absoluteUrl, PERSON_ID, seo, siteFrom } from "~/utils/seo";
+import { useSite } from "~/hooks/useSite";
 
 import { figures } from "./figures";
 
-const find = (slug?: string) => caseStudies.find((p) => p.slug === slug);
-
-// The profile is bundled, so the loader only checks the slug: an unknown
-// one is a real 404, and the page reads the case study from the profile
-// rather than shipping it twice in the HTML.
+// The case study as the page prints it, and the next one. An unknown slug
+// is a real 404.
 export const loader = ({ params }: LoaderFunctionArgs) => {
-  if (!find(params.slug)) {
+  const data = caseStudy(params.slug);
+  if (!data) {
     throw new Response(null, { status: 404, statusText: "Not Found" });
   }
-  return json({ slug: params.slug as string }, { headers: CDN_CACHE });
+  return json(data, { headers: CDN_CACHE });
 };
 
 export const headers: HeadersFunction = ({ loaderHeaders, errorHeaders }) =>
   errorHeaders ? {} : loaderHeaders;
 
-export const meta: MetaFunction<typeof loader> = ({ data, location }) => {
-  const project = find(data?.slug);
-  if (!project) return notFoundMeta(location.pathname);
+export const meta: MetaFunction<typeof loader> = ({ data, location, matches }) => {
+  const site = siteFrom(matches);
+  if (!site) return [];
+  if (!data) return notFoundMeta(site, location.pathname);
 
+  const project = data.study;
   const path = `/projects/${project.slug}`;
   return [
     ...seo({
+      site,
       title: project.name,
       description: `${project.outcome} ${project.intro}`,
       path,
@@ -68,28 +78,23 @@ export const meta: MetaFunction<typeof loader> = ({ data, location }) => {
   ];
 };
 
-const sectionTitle = "text-2xl font-light font-display text-accent-dark";
-
 export default function Component() {
-  const { slug } = useLoaderData<typeof loader>();
-  const index = caseStudies.findIndex((p) => p.slug === slug);
-  const project = caseStudies[index];
-  const next = caseStudies[(index + 1) % caseStudies.length];
+  const { study: project, next } = useLoaderData<typeof loader>();
+  const linkedin = useSite()?.links.linkedin;
   const Figure = figures[project.slug];
-  const { linkedin } = profile.links;
 
   return (
     <article className="mx-auto w-full max-w-screen-md px-4 py-16">
       <Link
         to="/projects"
-        className={`inline-flex items-center gap-1 py-1 text-sm ${textLink}`}
+        className={cx("inline-flex items-center gap-1 py-1 text-sm", textLink)}
       >
         <ArrowLeft aria-hidden size={16} strokeWidth={1.5} />
         Projects
       </Link>
 
       <header className="mt-10">
-        <p className="text-sm text-gray-500">{projectLabel(project)}</p>
+        <p className="text-sm text-gray-500">{project.label}</p>
         <h1 className="mt-2 leading-tight text-4xl sm:text-5xl md:text-6xl font-light font-display">
           {project.name}
         </h1>
@@ -114,10 +119,10 @@ export default function Component() {
         <ol className="mt-6 flex flex-col gap-4">
           {project.decisions.map((decision) => (
             <li
-              key={decision.choice}
+              key={decision}
               className="max-w-[65ch] border-l-[1.5px] border-accent-base pl-4 leading-relaxed text-gray-600"
             >
-              {decisionText(decision)}
+              {decision}
             </li>
           ))}
         </ol>
@@ -167,7 +172,7 @@ export default function Component() {
               </Link>
             </li>
           ))}
-          {project.kind === "work" ? (
+          {project.isWork ? (
             <li>
               <Link to="/about#about-experience" className={textLink}>
                 Where it fits in my experience
@@ -182,20 +187,22 @@ export default function Component() {
       </section>
 
       <nav aria-label="Next steps" className="mt-16 flex flex-col gap-6 border-t border-gray-100 pt-10">
-        <a
-          href={linkedin.href}
-          target="_blank"
-          rel="noreferrer"
-          className={`self-start ${outlineButton}`}
-        >
-          <Linkedin aria-hidden size={18} strokeWidth={1.5} />
-          Message me on {linkedin.label}
-        </a>
-        {next.slug !== project.slug ? (
+        {linkedin ? (
+          <a
+            href={linkedin.href}
+            target="_blank"
+            rel="noreferrer"
+            className={cx("self-start", outlineButton)}
+          >
+            <Linkedin aria-hidden size={18} strokeWidth={1.5} />
+            Message me on {linkedin.label}
+          </a>
+        ) : null}
+        {next ? (
           <Link
             to={`/projects/${next.slug}`}
             prefetch="intent"
-            className={`block rounded-lg border-[1.5px] border-gray-300 p-6 transition-colors duration-300 hover:border-accent-base ${focusRing}`}
+            className={cx("block", card, cardHover, focusRing)}
           >
             <span className="text-sm text-gray-500">Next case study</span>
             <span className="mt-2 block text-2xl font-light font-display text-accent-dark">

@@ -53,3 +53,45 @@ export const iconLink = cx([
   "duration-300",
   focusRing,
 ]);
+
+/** DESIGN.md *Card*: the one outline every card wears. */
+export const card = cx(["rounded-lg", "border-[1.5px]", "border-gray-300", "p-6"]);
+
+/** A card that links somewhere: the border turns teal on hover. */
+export const cardHover = cx([
+  "transition-colors",
+  "duration-300",
+  "hover:border-accent-base",
+]);
+
+/** DESIGN.md *Tag*: an outlined pill. */
+export const tag = cx([
+  "px-3",
+  "py-1",
+  "rounded-full",
+  "border-[1.5px]",
+  "border-accent-base",
+  "text-accent-dark",
+  "text-sm",
+  "font-medium",
+]);
+
+/** The centred column every content page sits in; pages add their own py. */
+export const pageShell = cx(["mx-auto", "w-full", "max-w-screen-lg", "px-4"]);
+
+/** A page's light display h1, as on About and Projects. */
+export const pageTitle = cx([
+  "leading-tight",
+  "text-5xl",
+  "md:text-6xl",
+  "font-light",
+  "font-display",
+]);
+
+/** A section's h2: light and teal, never bold. */
+export const sectionTitle = cx([
+  "text-2xl",
+  "font-light",
+  "font-display",
+  "text-accent-dark",
+]);

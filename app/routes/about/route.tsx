@@ -1,41 +1,49 @@
 import type { MetaFunction } from "@remix-run/node";
-import { Link } from "@remix-run/react";
+import { json } from "@remix-run/node";
+import { Link, useLoaderData } from "@remix-run/react";
+import cx from "classnames";
 
-import { textLink } from "~/config/ui";
-import { bulletText, profile, siteLinks } from "~/data/profile";
-import { personJsonLd, seo } from "~/utils/seo";
+import { pageShell, pageTitle, sectionTitle, textLink } from "~/config/ui";
+import { about } from "~/data/profile.server";
+import { personJsonLd, seo, siteFrom } from "~/utils/seo";
 
 import { Experience } from "./Experience";
 import { Highlights } from "./Highlights";
 import { Skills } from "./Skills";
 
-// About's own description, not the home pitch: what the page covers, and
-// the first of the deep skills.
-const [a, b, c, d] = profile.skills[0].items;
-const description = `${profile.name}, ${profile.headline.replace(
-  " · ",
-  ", "
-)}. Experience, outcomes and skills across ${a}, ${b}, ${c} and ${d}.`;
+export const loader = () => json(about);
 
-export const meta: MetaFunction = () =>
-  [
-    ...seo({ title: "About", description, path: "/about", type: "profile" }),
-    personJsonLd,
+export const meta: MetaFunction<typeof loader> = ({ data, matches }) => {
+  const site = siteFrom(matches);
+  if (!site || !data) return [];
+  return [
+    ...seo({
+      site,
+      title: "About",
+      description: data.description,
+      path: "/about",
+      type: "profile",
+    }),
+    personJsonLd(site),
   ];
+};
 
 export default function Component() {
+  const { valueStatement, intro, highlights, experience, skills, education, links } =
+    useLoaderData<typeof loader>();
+
   return (
-    <div className="mx-auto w-full max-w-screen-lg px-4 py-16">
-      <h1 className="leading-tight text-5xl md:text-6xl font-light font-display mb-12">
+    <div className={cx(pageShell, "py-16")}>
+      <h1 className={cx(pageTitle, "mb-12")}>
         About
       </h1>
 
       {/* The intro is also the CV summary (cv-cover-letter/render.mjs). */}
       <div className="mb-14 max-w-[65ch]">
         <p className="text-lg leading-relaxed text-gray-700 mb-4">
-          {profile.valueStatement}
+          {valueStatement}
         </p>
-        {[profile.approach, ...profile.about.map(bulletText)].map((text) => (
+        {intro.map((text) => (
           <p
             key={text}
             className="text-base leading-relaxed text-gray-600 mb-4 last:mb-0"
@@ -48,16 +56,16 @@ export default function Component() {
       <section aria-labelledby="about-highlights" className="mb-14">
         <h2
           id="about-highlights"
-          className="text-2xl font-light font-display mb-6 text-accent-dark"
+          className={cx(sectionTitle, "mb-6")}
         >
           Highlights
         </h2>
-        <Highlights items={profile.highlights} />
+        <Highlights items={highlights} />
         {/* The numbers live here; the case studies show how they happened. */}
         <Link
           to="/projects"
           prefetch="intent"
-          className={`mt-6 inline-block py-1 ${textLink}`}
+          className={cx("mt-6 inline-block py-1", textLink)}
         >
           Read the case studies
         </Link>
@@ -66,49 +74,49 @@ export default function Component() {
       <section aria-labelledby="about-experience" className="mb-14">
         <h2
           id="about-experience"
-          className="text-2xl font-light font-display mb-8 text-accent-dark"
+          className={cx(sectionTitle, "mb-8")}
         >
           Experience
         </h2>
-        <Experience companies={profile.experience} />
+        <Experience companies={experience} />
       </section>
 
       <section aria-labelledby="about-skills" className="mb-14">
         <h2
           id="about-skills"
-          className="text-2xl font-light font-display mb-6 text-accent-dark"
+          className={cx(sectionTitle, "mb-6")}
         >
           Skills
         </h2>
-        <Skills groups={profile.skills} />
+        <Skills groups={skills} />
       </section>
 
       <section aria-labelledby="about-education" className="mb-14">
         <h2
           id="about-education"
-          className="text-2xl font-light font-display mb-4 text-accent-dark"
+          className={cx(sectionTitle, "mb-4")}
         >
           Education
         </h2>
-        <p className="text-gray-700">{profile.education.title}</p>
-        <p className="text-sm text-gray-500">{profile.education.where}</p>
+        <p className="text-gray-700">{education.title}</p>
+        <p className="text-sm text-gray-500">{education.where}</p>
       </section>
 
       <section aria-labelledby="about-links">
         <h2
           id="about-links"
-          className="text-2xl font-light font-display mb-4 text-accent-dark"
+          className={cx(sectionTitle, "mb-4")}
         >
           Find me
         </h2>
         <ul className="flex flex-col gap-1">
-          {siteLinks.map(({ label, href }) => (
+          {links.map(({ label, href }) => (
             <li key={label}>
               <a
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className={`inline-block py-1 ${textLink}`}
+                className={cx("inline-block py-1", textLink)}
               >
                 {label}
               </a>

@@ -1,23 +1,39 @@
 import type { MetaFunction } from "@remix-run/node";
-import { Link } from "@remix-run/react";
+import { json } from "@remix-run/node";
+import { Link, useLoaderData } from "@remix-run/react";
 import cx from "classnames";
 import { ArrowRight, GitHub, Linkedin } from "react-feather";
 
 import { LogoFull } from "~/components/Logo/LogoFull";
 import { SELECTORS_HOME } from "~/config/domSelectors";
-import { focusRing, iconLink, outlineButton } from "~/config/ui";
-import { profile } from "~/data/profile";
-import { personJsonLd, seo } from "~/utils/seo";
+import { card, cardHover, focusRing, iconLink, outlineButton } from "~/config/ui";
+import { home } from "~/data/profile.server";
+import { personJsonLd, seo, siteFrom } from "~/utils/seo";
+import { useSite } from "~/hooks/useSite";
 
 import { LogoFlight } from "./LogoFlight";
 
-const description = `${profile.name}, ${profile.headline.replace(
-  " · ",
-  ", "
-)}. ${profile.valueStatement}`;
+export const loader = () => json(home);
 
-export const meta: MetaFunction = () =>
-  [...seo({ description, path: "/", type: "profile" }), personJsonLd];
+export const meta: MetaFunction<typeof loader> = ({ data, matches }) => {
+  const site = siteFrom(matches);
+  if (!site || !data) return [];
+  return [
+    ...seo({ site, description: data.description, path: "/", type: "profile" }),
+    personJsonLd(site),
+  ];
+};
+
+const proofLinkClassNames = cx([
+  "flex",
+  "items-center",
+  "justify-between",
+  card,
+  cardHover,
+  "text-lg",
+  "text-gray-700",
+  focusRing,
+]);
 
 const proofLinks = [
   { to: "/projects", label: "Selected work" },
@@ -25,7 +41,10 @@ const proofLinks = [
 ];
 
 export default function Component() {
-  const { linkedin, github } = profile.links;
+  const { approach, status, resumeUrl } = useLoaderData<typeof loader>();
+  const site = useSite();
+  if (!site) return null;
+  const { linkedin, github } = site.links;
 
   return (
     <div className="layout--outer w-full">
@@ -61,30 +80,30 @@ export default function Component() {
           id="home-title"
           className="font-display font-light leading-tight text-4xl md:text-5xl"
         >
-          {profile.name}
+          {site.name}
         </h1>
 
         <p className="mt-3 text-lg md:text-xl text-accent-dark">
-          {profile.headline}
+          {site.headline}
         </p>
 
         <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-gray-600">
-          {profile.valueStatement}
+          {site.valueStatement}
         </p>
 
-        {profile.approach ? (
+        {approach ? (
           <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-gray-600">
-            {profile.approach}
+            {approach}
           </p>
         ) : null}
 
-        {profile.status ? (
-          <p className="mt-4 text-sm text-gray-500">{profile.status}</p>
+        {status ? (
+          <p className="mt-4 text-sm text-gray-500">{status}</p>
         ) : null}
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          {profile.resumeUrl ? (
-            <a href={profile.resumeUrl} className={outlineButton}>
+          {resumeUrl ? (
+            <a href={resumeUrl} className={outlineButton}>
               Résumé (PDF)
             </a>
           ) : null}
@@ -127,21 +146,7 @@ export default function Component() {
             <li key={to}>
               <Link
                 to={to}
-                className={cx([
-                  "flex",
-                  "items-center",
-                  "justify-between",
-                  "rounded-lg",
-                  "border-[1.5px]",
-                  "border-gray-300",
-                  "hover:border-accent-base",
-                  "p-6",
-                  "text-lg",
-                  "text-gray-700",
-                  "transition-colors",
-                  "duration-300",
-                  focusRing,
-                ])}
+                className={proofLinkClassNames}
               >
                 {label}
                 <ArrowRight

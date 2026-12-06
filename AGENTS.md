@@ -18,6 +18,18 @@ here anything the repo already says (stack, scripts, paths, types).
   limited to the verified reserves (`extraBullets`, `extraSkills`) and
   links marked `"site": false`; an application can also pick site-only
   projects by slug (`cvProjects`).
+- **The profile reaches pages through loaders.** Only
+  `app/data/profile.server.ts` imports `profile.json`; each route's loader
+  sends just what the page renders, worded for the site. That keeps
+  CV-only material (`extraBullets`, `extraSkills`, `metaHref`, the `cv`
+  markers) and the profile checks out of the browser. Shared bits (name,
+  headline, links) come from the root loader: `useSite()` in components,
+  `siteFrom(matches)` in `meta`. `app/data/profile.ts` holds only types and
+  pure helpers, so it's safe to import anywhere.
+- **Code is grouped by kind.** Hooks go in `app/hooks/`, one `useX.ts`
+  each, as named exports; shared components in `app/components/`;
+  `app/utils/` is for plain functions only. A small hook that is private to
+  one component (not exported) can stay in that component's file.
 - **`DESIGN.md` is the design system.** Follow it, and tick its tracker as
   items land.
 - **The triangulation page is deliberate.** It keeps the original
@@ -153,8 +165,10 @@ production build in a real browser:
 - `yarn remove` re-resolves unrelated lockfile entries. To drop a
   dependency, delete its `yarn.lock` entry by hand and confirm with
   `yarn install --frozen-lockfile`.
-- `yarn start` stops with a directory-import error on `build` (seen on Node
-  22); serve with `npx remix-serve build/index.js`.
+- `yarn validate` runs typecheck, lint and build. Don't name a script
+  `check`: `yarn check` is a Yarn 1 built-in and silently runs instead.
+- Remix caches CSS in `.cache`: after editing `tailwind.config.ts`,
+  `rm -rf .cache` before building, or the old classes ship.
 - A local `origin/main` can be stale; `git fetch origin main` before using
   it as a baseline.
 - Vercel previews sit behind Vercel's login; verify locally instead.
