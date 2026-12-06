@@ -2,7 +2,7 @@ import cx from "classnames";
 import { GitHub, Twitter, Linkedin } from "react-feather";
 
 import { iconLink } from "~/config/ui";
-import { useSite } from "~/utils/site";
+import { useSite } from "~/hooks/useSite";
 
 // 44px icon links (DESIGN.md *Icon link*) around the small footer icons.
 const iconClass = cx([iconLink, "text-gray-600", "hover:text-accent-base"]);

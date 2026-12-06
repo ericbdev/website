@@ -9,7 +9,7 @@ import { SELECTORS_HOME } from "~/config/domSelectors";
 import { card, cardHover, focusRing, iconLink, outlineButton } from "~/config/ui";
 import { home } from "~/data/profile.server";
 import { personJsonLd, seo, siteFrom } from "~/utils/seo";
-import { useSite } from "~/utils/site";
+import { useSite } from "~/hooks/useSite";
 
 import { LogoFlight } from "./LogoFlight";
 

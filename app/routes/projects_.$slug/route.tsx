@@ -26,7 +26,7 @@ import {
 import { caseStudy } from "~/data/profile.server";
 import { CDN_CACHE } from "~/utils/cache";
 import { absoluteUrl, PERSON_ID, seo, siteFrom } from "~/utils/seo";
-import { useSite } from "~/utils/site";
+import { useSite } from "~/hooks/useSite";
 
 import { figures } from "./figures";
 
