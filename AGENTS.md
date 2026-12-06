@@ -26,10 +26,10 @@ here anything the repo already says (stack, scripts, paths, types).
   headline, links) come from the root loader: `useSite()` in components,
   `siteFrom(matches)` in `meta`. `app/data/profile.ts` holds only types and
   pure helpers, so it's safe to import anywhere.
-- **Code is grouped by kind.** Shared hooks go in `app/hooks/` (one
-  `useX.ts` each), shared components in `app/components/`; `app/utils/`
-  is for plain functions only. A hook or component used by one route stays
-  in that route's folder.
+- **Code is grouped by kind.** Hooks go in `app/hooks/`, one `useX.ts`
+  each, as named exports; shared components in `app/components/`;
+  `app/utils/` is for plain functions only. A small hook that is private to
+  one component (not exported) can stay in that component's file.
 - **`DESIGN.md` is the design system.** Follow it, and tick its tracker as
   items land.
 - **The triangulation page is deliberate.** It keeps the original
