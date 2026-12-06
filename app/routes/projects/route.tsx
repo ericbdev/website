@@ -72,36 +72,40 @@ export default function Component() {
       </p>
 
       <ul className="grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <li key={project.slug} className="flex">
-            {project.detail === false ? (
-              // Link-only: no page of its own, so the card isn't a link.
-              <div className={plainCard}>
-                <CardBody project={project} />
-                {project.github ?? project.href ? (
-                  <a
-                    href={project.github ?? project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`mt-5 self-start text-sm ${textLink}`}
+        {projects.map((project) => {
+          const external = project.github ?? project.href;
+          return (
+            <li key={project.slug} className="flex">
+              {project.detail === false ? (
+                // Link-only: no page of its own, so the card isn't a link.
+                <div className={plainCard}>
+                  <CardBody project={project} />
+                  {external ? (
+                    // Padded to a 24px target, like the About links.
+                    <a
+                      href={external}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={cx("mt-4 inline-block self-start py-1 text-sm", textLink)}
+                    >
+                      {project.meta ?? "Visit"}
+                    </a>
+                  ) : null}
+                </div>
+              ) : (
+                <div className={linkCard}>
+                  <CardBody project={project} to={`/projects/${project.slug}`} />
+                  <span
+                    aria-hidden
+                    className="mt-auto pt-5 text-sm text-accent-dark underline-offset-2 group-hover:underline"
                   >
-                    {project.meta ?? "Visit"}
-                  </a>
-                ) : null}
-              </div>
-            ) : (
-              <div className={linkCard}>
-                <CardBody project={project} to={`/projects/${project.slug}`} />
-                <span
-                  aria-hidden
-                  className="mt-auto pt-5 text-sm text-accent-dark underline-offset-2 group-hover:underline"
-                >
-                  Read the case study
-                </span>
-              </div>
-            )}
-          </li>
-        ))}
+                    Read the case study
+                  </span>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
