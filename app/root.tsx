@@ -1,4 +1,5 @@
 import type { LinksFunction } from "@remix-run/node";
+import { json } from "@remix-run/node";
 import {
   Links,
   LiveReload,
@@ -17,7 +18,13 @@ import { Footer } from "~/components/Footer";
 import { ErrorPage, NotFound } from "~/components/NotFound";
 import { SELECTORS_MAIN } from "~/config/domSelectors";
 import { focusRing } from "~/config/ui";
+import { site } from "~/data/profile.server";
 import stylesheet from "./tailwind.css";
+
+// What every page shares: the footer links, and the name and headline the
+// meta and the Person node use. Read once per document; client navigations
+// don't refetch it.
+export const loader = () => json({ site });
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },

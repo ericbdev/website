@@ -11,7 +11,7 @@ import { ArrowLeft, GitHub, Twitter, Linkedin } from "react-feather";
 
 import { TRIANGULATION_PATH } from "~/config/constants";
 import { textLink } from "~/config/ui";
-import { seo } from "~/utils/seo";
+import { seo, siteFrom } from "~/utils/seo";
 
 import withMounted from "./withMounted";
 
@@ -31,13 +31,17 @@ const iconLinkClassnames = cx([
   "duration-300",
 ]);
 
-export const meta: MetaFunction = () =>
-  seo({
+export const meta: MetaFunction = ({ matches }) => {
+  const site = siteFrom(matches);
+  if (!site) return [];
+  return seo({
+    site,
     title: "Logo triangulation",
     description:
       "One formula that moves anything from where it is to wherever it should go: the story of ericbdev.com's original scroller, and a sandbox where you pick the collapse point.",
     path: TRIANGULATION_PATH,
   });
+};
 
 export default function Component() {
   const main = useRef(null);

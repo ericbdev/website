@@ -1,7 +1,7 @@
 import type { LoaderFunction } from "@remix-run/node";
 
 import { TRIANGULATION_PATH } from "~/config/constants";
-import { caseStudies } from "~/data/profile";
+import { caseStudySlugs } from "~/data/profile.server";
 import { SITE_URL } from "~/utils/seo";
 
 const routes = [
@@ -9,7 +9,7 @@ const routes = [
   { path: "/about", priority: "0.8", changefreq: "monthly" },
   { path: "/projects", priority: "0.8", changefreq: "monthly" },
   // Every case study in the profile, so a new one is listed when it ships.
-  ...caseStudies.map(({ slug }) => ({
+  ...caseStudySlugs.map((slug) => ({
     path: `/projects/${slug}`,
     priority: "0.7",
     changefreq: "monthly",

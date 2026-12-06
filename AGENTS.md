@@ -18,6 +18,14 @@ here anything the repo already says (stack, scripts, paths, types).
   limited to the verified reserves (`extraBullets`, `extraSkills`) and
   links marked `"site": false`; an application can also pick site-only
   projects by slug (`cvProjects`).
+- **The profile reaches pages through loaders.** Only
+  `app/data/profile.server.ts` imports `profile.json`; each route's loader
+  sends just what the page renders, worded for the site. That keeps
+  CV-only material (`extraBullets`, `extraSkills`, `metaHref`, the `cv`
+  markers) and the profile checks out of the browser. Shared bits (name,
+  headline, links) come from the root loader: `useSite()` in components,
+  `siteFrom(matches)` in `meta`. `app/data/profile.ts` holds only types and
+  pure helpers, so it's safe to import anywhere.
 - **`DESIGN.md` is the design system.** Follow it, and tick its tracker as
   items land.
 - **The triangulation page is deliberate.** It keeps the original

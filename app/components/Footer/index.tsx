@@ -2,20 +2,22 @@ import cx from "classnames";
 import { GitHub, Twitter, Linkedin } from "react-feather";
 
 import { iconLink } from "~/config/ui";
-import { profile } from "~/data/profile";
+import { useSite } from "~/utils/site";
 
 // 44px icon links (DESIGN.md *Icon link*) around the small footer icons.
 const iconClass = cx([iconLink, "text-gray-600", "hover:text-accent-base"]);
 
-// From the profile, so the footer and the About links can't disagree.
-const { github, twitter, linkedin } = profile.links;
-const footerLinks = [
-  { ...github, Icon: GitHub },
-  { ...twitter, Icon: Twitter },
-  { ...linkedin, Icon: Linkedin },
-];
-
 export function Footer() {
+  // From the profile, so the footer and the About links can't disagree.
+  const site = useSite();
+  if (!site) return null;
+  const { github, twitter, linkedin } = site.links;
+  const footerLinks = [
+    { ...github, Icon: GitHub },
+    { ...twitter, Icon: Twitter },
+    { ...linkedin, Icon: Linkedin },
+  ];
+
   return (
     <footer
       className={cx([
@@ -39,7 +41,7 @@ export function Footer() {
         {/* The CDN can serve a page rendered last year for a while after
             1 January, so the client's year may differ from the HTML's. */}
         <p className="text-sm text-gray-600" suppressHydrationWarning>
-          &copy; {new Date().getFullYear()} {profile.name}
+          &copy; {new Date().getFullYear()} {site.name}
         </p>
 
         {/* -13px = (44px target - 18px icon) / 2: the last icon, not its

@@ -1,28 +1,37 @@
 import type { MetaFunction } from "@remix-run/node";
-import { Link } from "@remix-run/react";
+import { json } from "@remix-run/node";
+import { Link, useLoaderData } from "@remix-run/react";
 import cx from "classnames";
 
 import { pageShell, pageTitle, sectionTitle, textLink } from "~/config/ui";
-import { bulletText, profile, siteLinks } from "~/data/profile";
-import { headlineText, personJsonLd, seo } from "~/utils/seo";
+import { about } from "~/data/profile.server";
+import { personJsonLd, seo, siteFrom } from "~/utils/seo";
 
 import { Experience } from "./Experience";
 import { Highlights } from "./Highlights";
 import { Skills } from "./Skills";
 
-// About's own description, not the home pitch: what the page covers, and
-// the first of the deep skills.
-const topSkills = profile.skills[0].items.slice(0, 4);
-const skillList = `${topSkills.slice(0, -1).join(", ")} and ${topSkills.at(-1)}`;
-const description = `${profile.name}, ${headlineText}. Experience, outcomes and skills across ${skillList}.`;
+export const loader = () => json(about);
 
-export const meta: MetaFunction = () =>
-  [
-    ...seo({ title: "About", description, path: "/about", type: "profile" }),
-    personJsonLd,
+export const meta: MetaFunction<typeof loader> = ({ data, matches }) => {
+  const site = siteFrom(matches);
+  if (!site || !data) return [];
+  return [
+    ...seo({
+      site,
+      title: "About",
+      description: data.description,
+      path: "/about",
+      type: "profile",
+    }),
+    personJsonLd(site),
   ];
+};
 
 export default function Component() {
+  const { valueStatement, intro, highlights, experience, skills, education, links } =
+    useLoaderData<typeof loader>();
+
   return (
     <div className={cx(pageShell, "py-16")}>
       <h1 className={cx(pageTitle, "mb-12")}>
@@ -32,9 +41,9 @@ export default function Component() {
       {/* The intro is also the CV summary (cv-cover-letter/render.mjs). */}
       <div className="mb-14 max-w-[65ch]">
         <p className="text-lg leading-relaxed text-gray-700 mb-4">
-          {profile.valueStatement}
+          {valueStatement}
         </p>
-        {[profile.approach, ...profile.about.map(bulletText)].map((text) => (
+        {intro.map((text) => (
           <p
             key={text}
             className="text-base leading-relaxed text-gray-600 mb-4 last:mb-0"
@@ -51,7 +60,7 @@ export default function Component() {
         >
           Highlights
         </h2>
-        <Highlights items={profile.highlights} />
+        <Highlights items={highlights} />
         {/* The numbers live here; the case studies show how they happened. */}
         <Link
           to="/projects"
@@ -69,7 +78,7 @@ export default function Component() {
         >
           Experience
         </h2>
-        <Experience companies={profile.experience} />
+        <Experience companies={experience} />
       </section>
 
       <section aria-labelledby="about-skills" className="mb-14">
@@ -79,7 +88,7 @@ export default function Component() {
         >
           Skills
         </h2>
-        <Skills groups={profile.skills} />
+        <Skills groups={skills} />
       </section>
 
       <section aria-labelledby="about-education" className="mb-14">
@@ -89,8 +98,8 @@ export default function Component() {
         >
           Education
         </h2>
-        <p className="text-gray-700">{profile.education.title}</p>
-        <p className="text-sm text-gray-500">{profile.education.where}</p>
+        <p className="text-gray-700">{education.title}</p>
+        <p className="text-sm text-gray-500">{education.where}</p>
       </section>
 
       <section aria-labelledby="about-links">
@@ -101,7 +110,7 @@ export default function Component() {
           Find me
         </h2>
         <ul className="flex flex-col gap-1">
-          {siteLinks.map(({ label, href }) => (
+          {links.map(({ label, href }) => (
             <li key={label}>
               <a
                 href={href}

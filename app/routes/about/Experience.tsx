@@ -1,11 +1,11 @@
-import { bulletText, type Company } from "~/data/profile";
+import type { SiteCompany } from "~/data/profile";
 
 const years = (period: string) => (period.match(/\d{4}/g) ?? []).map(Number);
 
 // Companies, each with its roles on a hairline rail. Companies marked
 // `cvCondensed` share one "Earlier roles" block, one entry each, as the CV
 // prints them (.claude/skills/cv-cover-letter/render.mjs).
-export function Experience({ companies }: { companies: Company[] }) {
+export function Experience({ companies }: { companies: SiteCompany[] }) {
   const recent = companies.filter((c) => !c.cvCondensed);
   const earlier = companies.filter((c) => c.cvCondensed);
   const earlierYears = earlier.flatMap((c) => years(c.period));
@@ -36,7 +36,7 @@ export function Experience({ companies }: { companies: Company[] }) {
                       key={i}
                       className="text-sm text-gray-600 leading-relaxed pl-4 relative before:content-['–'] before:absolute before:left-0 before:text-accent-base"
                     >
-                      {bulletText(bullet)}
+                      {bullet}
                     </li>
                   ))}
                 </ul>
@@ -62,7 +62,7 @@ export function Experience({ companies }: { companies: Company[] }) {
               >
                 <span className="font-medium text-gray-800">{company}</span>,{" "}
                 {period}:{" "}
-                {roles.flatMap((role) => role.bullets.map(bulletText)).join(" ")}
+                {roles.flatMap((role) => role.bullets).join(" ")}
               </li>
             ))}
           </ul>

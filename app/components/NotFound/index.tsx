@@ -2,11 +2,13 @@ import { Link } from "@remix-run/react";
 import cx from "classnames";
 
 import { pageShell, textLink } from "~/config/ui";
+import type { SiteInfo } from "~/data/profile";
 import { seo } from "~/utils/seo";
 
 /** Meta for any 404: titled, but kept out of search results. */
-export const notFoundMeta = (path: string) =>
+export const notFoundMeta = (site: SiteInfo, path: string) =>
   seo({
+    site,
     title: "Page not found",
     description: "That page doesn't exist.",
     path,
