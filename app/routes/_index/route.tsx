@@ -5,19 +5,27 @@ import { ArrowRight, GitHub, Linkedin } from "react-feather";
 
 import { LogoFull } from "~/components/Logo/LogoFull";
 import { SELECTORS_HOME } from "~/config/domSelectors";
-import { focusRing, iconLink, outlineButton } from "~/config/ui";
+import { card, cardHover, focusRing, iconLink, outlineButton } from "~/config/ui";
 import { profile } from "~/data/profile";
-import { personJsonLd, seo } from "~/utils/seo";
+import { headlineText, personJsonLd, seo } from "~/utils/seo";
 
 import { LogoFlight } from "./LogoFlight";
 
-const description = `${profile.name}, ${profile.headline.replace(
-  " · ",
-  ", "
-)}. ${profile.valueStatement}`;
+const description = `${profile.name}, ${headlineText}. ${profile.valueStatement}`;
 
 export const meta: MetaFunction = () =>
   [...seo({ description, path: "/", type: "profile" }), personJsonLd];
+
+const proofLinkClassNames = cx([
+  "flex",
+  "items-center",
+  "justify-between",
+  card,
+  cardHover,
+  "text-lg",
+  "text-gray-700",
+  focusRing,
+]);
 
 const proofLinks = [
   { to: "/projects", label: "Selected work" },
@@ -127,21 +135,7 @@ export default function Component() {
             <li key={to}>
               <Link
                 to={to}
-                className={cx([
-                  "flex",
-                  "items-center",
-                  "justify-between",
-                  "rounded-lg",
-                  "border-[1.5px]",
-                  "border-gray-300",
-                  "hover:border-accent-base",
-                  "p-6",
-                  "text-lg",
-                  "text-gray-700",
-                  "transition-colors",
-                  "duration-300",
-                  focusRing,
-                ])}
+                className={proofLinkClassNames}
               >
                 {label}
                 <ArrowRight

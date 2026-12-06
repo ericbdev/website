@@ -3,17 +3,13 @@ import { Link } from "@remix-run/react";
 import cx from "classnames";
 
 import { Tags } from "~/components/Tags";
-import { textLink } from "~/config/ui";
-import { profile, projectLabel, projects } from "~/data/profile";
+import { card, cardHover, pageShell, pageTitle, textLink } from "~/config/ui";
+import { caseStudies, profile, projectLabel, projects } from "~/data/profile";
 import type { Project } from "~/data/profile";
 import { CDN_CACHE } from "~/utils/cache";
-import { seo } from "~/utils/seo";
+import { headlineText, seo } from "~/utils/seo";
 
-const description = `Case studies by ${profile.name}, ${profile.headline.replace(
-  " · ",
-  ", "
-)}: ${projects
-  .filter(({ detail }) => detail !== false)
+const description = `Case studies by ${profile.name}, ${headlineText}: ${caseStudies
   .map(({ name }) => name)
   .join(", ")}.`;
 
@@ -29,22 +25,12 @@ const stretchedLink =
   "after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none";
 // Every card wears the same border, so the grid reads evenly whatever mix
 // of cards it holds; only a card that links somewhere adds a hover.
-const card = cx([
-  "flex",
-  "w-full",
-  "flex-col",
-  "rounded-lg",
-  "border-[1.5px]",
-  "border-gray-300",
-  "p-6",
-]);
+const plainCard = cx(["flex", "w-full", "flex-col", card]);
 const linkCard = cx([
-  card,
+  plainCard,
+  cardHover,
   "group",
   "relative",
-  "transition-colors",
-  "duration-300",
-  "hover:border-accent-base",
   "has-[:focus-visible]:outline",
   "has-[:focus-visible]:outline-2",
   "has-[:focus-visible]:outline-offset-2",
@@ -75,8 +61,8 @@ function CardBody({ project, to }: { project: Project; to?: string }) {
 
 export default function Component() {
   return (
-    <div className="mx-auto w-full max-w-screen-lg px-4 py-16">
-      <h1 className="leading-tight text-5xl md:text-6xl font-light font-display mb-12">
+    <div className={cx(pageShell, "py-16")}>
+      <h1 className={cx(pageTitle, "mb-12")}>
         Projects
       </h1>
 
@@ -90,7 +76,7 @@ export default function Component() {
           <li key={project.slug} className="flex">
             {project.detail === false ? (
               // Link-only: no page of its own, so the card isn't a link.
-              <div className={card}>
+              <div className={plainCard}>
                 <CardBody project={project} />
                 {project.github ?? project.href ? (
                   <a

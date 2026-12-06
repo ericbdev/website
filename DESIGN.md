@@ -175,7 +175,8 @@ for screen readers and search.
 ## Components
 
 Shared class strings for these live in `app/config/ui.ts` (`focusRing`,
-`textLink`, `outlineButton`, `iconLink`); use them rather than copying classes.
+`textLink`, `outlineButton`, `iconLink`, `card`, `cardHover`, `tag`,
+`pageShell`, `pageTitle`, `sectionTitle`); use them rather than copying classes.
 
 | Component | Classes (core) |
 |---|---|

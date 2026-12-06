@@ -1,3 +1,4 @@
+import { card } from "~/config/ui";
 import type { Highlight } from "~/data/profile";
 
 // Outcome cards: a light numeral, the outcome, and the role it came from.
@@ -5,7 +6,7 @@ export function Highlights({ items }: { items: Highlight[] }) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2">
       {items.map(({ figure, line, role }) => (
-        <li key={figure} className="rounded-lg border-[1.5px] border-gray-300 p-6">
+        <li key={figure} className={card}>
           <p className="font-display font-light leading-tight text-4xl text-gray-800">
             {figure}
           </p>

@@ -1,9 +1,10 @@
 import type { MetaFunction } from "@remix-run/node";
 import { Link } from "@remix-run/react";
+import cx from "classnames";
 
-import { textLink } from "~/config/ui";
+import { pageShell, pageTitle, sectionTitle, textLink } from "~/config/ui";
 import { bulletText, profile, siteLinks } from "~/data/profile";
-import { personJsonLd, seo } from "~/utils/seo";
+import { headlineText, personJsonLd, seo } from "~/utils/seo";
 
 import { Experience } from "./Experience";
 import { Highlights } from "./Highlights";
@@ -11,11 +12,9 @@ import { Skills } from "./Skills";
 
 // About's own description, not the home pitch: what the page covers, and
 // the first of the deep skills.
-const [a, b, c, d] = profile.skills[0].items;
-const description = `${profile.name}, ${profile.headline.replace(
-  " · ",
-  ", "
-)}. Experience, outcomes and skills across ${a}, ${b}, ${c} and ${d}.`;
+const topSkills = profile.skills[0].items.slice(0, 4);
+const skillList = `${topSkills.slice(0, -1).join(", ")} and ${topSkills.at(-1)}`;
+const description = `${profile.name}, ${headlineText}. Experience, outcomes and skills across ${skillList}.`;
 
 export const meta: MetaFunction = () =>
   [
@@ -25,8 +24,8 @@ export const meta: MetaFunction = () =>
 
 export default function Component() {
   return (
-    <div className="mx-auto w-full max-w-screen-lg px-4 py-16">
-      <h1 className="leading-tight text-5xl md:text-6xl font-light font-display mb-12">
+    <div className={cx(pageShell, "py-16")}>
+      <h1 className={cx(pageTitle, "mb-12")}>
         About
       </h1>
 
@@ -48,7 +47,7 @@ export default function Component() {
       <section aria-labelledby="about-highlights" className="mb-14">
         <h2
           id="about-highlights"
-          className="text-2xl font-light font-display mb-6 text-accent-dark"
+          className={cx(sectionTitle, "mb-6")}
         >
           Highlights
         </h2>
@@ -57,7 +56,7 @@ export default function Component() {
         <Link
           to="/projects"
           prefetch="intent"
-          className={`mt-6 inline-block py-1 ${textLink}`}
+          className={cx("mt-6 inline-block py-1", textLink)}
         >
           Read the case studies
         </Link>
@@ -66,7 +65,7 @@ export default function Component() {
       <section aria-labelledby="about-experience" className="mb-14">
         <h2
           id="about-experience"
-          className="text-2xl font-light font-display mb-8 text-accent-dark"
+          className={cx(sectionTitle, "mb-8")}
         >
           Experience
         </h2>
@@ -76,7 +75,7 @@ export default function Component() {
       <section aria-labelledby="about-skills" className="mb-14">
         <h2
           id="about-skills"
-          className="text-2xl font-light font-display mb-6 text-accent-dark"
+          className={cx(sectionTitle, "mb-6")}
         >
           Skills
         </h2>
@@ -86,7 +85,7 @@ export default function Component() {
       <section aria-labelledby="about-education" className="mb-14">
         <h2
           id="about-education"
-          className="text-2xl font-light font-display mb-4 text-accent-dark"
+          className={cx(sectionTitle, "mb-4")}
         >
           Education
         </h2>
@@ -97,7 +96,7 @@ export default function Component() {
       <section aria-labelledby="about-links">
         <h2
           id="about-links"
-          className="text-2xl font-light font-display mb-4 text-accent-dark"
+          className={cx(sectionTitle, "mb-4")}
         >
           Find me
         </h2>
@@ -108,7 +107,7 @@ export default function Component() {
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className={`inline-block py-1 ${textLink}`}
+                className={cx("inline-block py-1", textLink)}
               >
                 {label}
               </a>

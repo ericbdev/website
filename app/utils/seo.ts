@@ -100,3 +100,6 @@ export const personJsonLd = {
     sameAs: Object.values(profile.links).map(({ href }) => href),
   },
 };
+
+/** The headline as running text: "Principal Software Engineer, Full Stack". */
+export const headlineText = profile.headline.replace(" · ", ", ");

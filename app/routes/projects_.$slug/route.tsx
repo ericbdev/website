@@ -10,11 +10,19 @@ import {
   useLoaderData,
   useRouteError,
 } from "@remix-run/react";
+import cx from "classnames";
 import { ArrowLeft, Linkedin } from "react-feather";
 
 import { ErrorPage, NotFound, notFoundMeta } from "~/components/NotFound";
 import { Tags } from "~/components/Tags";
-import { focusRing, outlineButton, textLink } from "~/config/ui";
+import {
+  card,
+  cardHover,
+  focusRing,
+  outlineButton,
+  sectionTitle,
+  textLink,
+} from "~/config/ui";
 import { caseStudies, decisionText, profile, projectLabel } from "~/data/profile";
 import { CDN_CACHE } from "~/utils/cache";
 import { absoluteUrl, PERSON_ID, seo } from "~/utils/seo";
@@ -68,8 +76,6 @@ export const meta: MetaFunction<typeof loader> = ({ data, location }) => {
   ];
 };
 
-const sectionTitle = "text-2xl font-light font-display text-accent-dark";
-
 export default function Component() {
   const { slug } = useLoaderData<typeof loader>();
   const index = caseStudies.findIndex((p) => p.slug === slug);
@@ -82,7 +88,7 @@ export default function Component() {
     <article className="mx-auto w-full max-w-screen-md px-4 py-16">
       <Link
         to="/projects"
-        className={`inline-flex items-center gap-1 py-1 text-sm ${textLink}`}
+        className={cx("inline-flex items-center gap-1 py-1 text-sm", textLink)}
       >
         <ArrowLeft aria-hidden size={16} strokeWidth={1.5} />
         Projects
@@ -186,7 +192,7 @@ export default function Component() {
           href={linkedin.href}
           target="_blank"
           rel="noreferrer"
-          className={`self-start ${outlineButton}`}
+          className={cx("self-start", outlineButton)}
         >
           <Linkedin aria-hidden size={18} strokeWidth={1.5} />
           Message me on {linkedin.label}
@@ -195,7 +201,7 @@ export default function Component() {
           <Link
             to={`/projects/${next.slug}`}
             prefetch="intent"
-            className={`block rounded-lg border-[1.5px] border-gray-300 p-6 transition-colors duration-300 hover:border-accent-base ${focusRing}`}
+            className={cx("block", card, cardHover, focusRing)}
           >
             <span className="text-sm text-gray-500">Next case study</span>
             <span className="mt-2 block text-2xl font-light font-display text-accent-dark">
