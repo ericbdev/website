@@ -12,7 +12,7 @@ import {
 import type { ReactNode } from "react";
 import cx from "classnames";
 
-import { Header } from "~/containers/Header";
+import { Header } from "~/components/Header";
 import { Footer } from "~/components/Footer";
 import { ErrorPage, NotFound } from "~/components/NotFound";
 import { SELECTORS_MAIN } from "~/config/domSelectors";
@@ -58,7 +58,7 @@ function Document({ children }: { children: ReactNode }) {
                 "focus:fixed",
                 "focus:left-4",
                 "focus:top-4",
-                "focus:z-[1002]",
+                "focus:z-skip",
                 "focus:inline-flex",
                 "focus:items-center",
                 "focus:min-h-[44px]",

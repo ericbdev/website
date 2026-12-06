@@ -211,7 +211,7 @@ they're fixed.
 - [x] Footer icons: `strokeWidth={1.5}` (`app/components/Footer/index.tsx:44, 53, 62`) (#19).
 - [x] About muted labels moved from `gray-400` to `gray-500` for contrast (`about/route.tsx:61, 89, 97, 126`) (#19).
 - [ ] Footer text was darkened to `gray-600` for contrast; consider `gray-500` as the muted tone.
-- [x] Nav: the active link has a 1.5px teal underline, plus `aria-current="page"` from `NavLink` (`app/containers/Header/index.tsx:30-45`) (#19).
+- [x] Nav: the active link has a 1.5px teal underline, plus `aria-current="page"` from `NavLink` (`app/components/Header/index.tsx:30-45`) (#19).
 - [x] Diagrams: rules and the accessible SVG pattern are recorded above (#19).
 - [x] About: highlights as outlined cards with light numerals, and skills in two tiers (Deep tags, plain working knowledge) (#9).
 - [x] Projects: link cards with kind labels; case studies with monoline

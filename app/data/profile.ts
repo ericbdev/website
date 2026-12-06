@@ -252,5 +252,3 @@ export const profile = {
   experience: data.experience,
   education: data.education,
 };
-
-export type Profile = typeof profile;

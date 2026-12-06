@@ -1,14 +1,6 @@
 import type { Config } from "tailwindcss";
-const LOGO_SIZES = {
-  short: {
-    width: 212,
-    height: 120,
-  },
-  full: {
-    width: 370,
-    height: 120,
-  },
-};
+
+import { LOGO_SIZES } from "./app/config/constants";
 
 const config = {
   content: ["./app/**/*.{js,jsx,ts,tsx}"],
@@ -30,9 +22,11 @@ const config = {
         "logo-eb--short": `${LOGO_SIZES.short.width / 2}px`,
       },
       zIndex: {
-        root: "100",
         masthead: "1000",
-        main: "500",
+        // The home page's flying logo, above the sticky header.
+        flyer: "1001",
+        // The skip link, above everything while it has focus.
+        skip: "1002",
       },
       fontFamily: {
         display: ["system-ui", "sans-serif"],
