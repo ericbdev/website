@@ -153,8 +153,10 @@ production build in a real browser:
 - `yarn remove` re-resolves unrelated lockfile entries. To drop a
   dependency, delete its `yarn.lock` entry by hand and confirm with
   `yarn install --frozen-lockfile`.
-- `yarn start` stops with a directory-import error on `build` (seen on Node
-  22); serve with `npx remix-serve build/index.js`.
+- `yarn validate` runs typecheck, lint and build. Don't name a script
+  `check`: `yarn check` is a Yarn 1 built-in and silently runs instead.
+- Remix caches CSS in `.cache`: after editing `tailwind.config.ts`,
+  `rm -rf .cache` before building, or the old classes ship.
 - A local `origin/main` can be stale; `git fetch origin main` before using
   it as a baseline.
 - Vercel previews sit behind Vercel's login; verify locally instead.
