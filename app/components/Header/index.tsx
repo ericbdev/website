@@ -67,8 +67,8 @@ export function Header() {
   };
 
   return (
-    <div className={wrapperClassNames}>
-      <nav className={cx(innerClassNames)}>
+    <header className={wrapperClassNames}>
+      <nav aria-label="Main" className={innerClassNames}>
         <Link
           to="/"
           aria-label="Eric Bright, home"
@@ -105,6 +105,6 @@ export function Header() {
           </li>
         </ul>
       </nav>
-    </div>
+    </header>
   );
 }

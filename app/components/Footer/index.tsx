@@ -36,10 +36,14 @@ export function Footer() {
           "gap-4",
         ])}
       >
-        <p className="text-sm text-gray-600">
+        {/* The CDN can serve a page rendered last year for a while after
+            1 January, so the client's year may differ from the HTML's. */}
+        <p className="text-sm text-gray-600" suppressHydrationWarning>
           &copy; {new Date().getFullYear()} {profile.name}
         </p>
 
+        {/* -13px = (44px target - 18px icon) / 2: the last icon, not its
+            target, lines up with the content edge. */}
         <div className="-mr-[13px] flex flex-row">
           {footerLinks.map(({ href, label, Icon }) => (
             <a
