@@ -9,6 +9,7 @@ import { Link } from "@remix-run/react";
 import cx from "classnames";
 import { ArrowLeft, GitHub, Twitter, Linkedin } from "react-feather";
 
+import { TRIANGULATION_PATH } from "~/config/constants";
 import { textLink } from "~/config/ui";
 import { seo } from "~/utils/seo";
 
@@ -35,7 +36,7 @@ export const meta: MetaFunction = () =>
     title: "Logo triangulation",
     description:
       "One formula that moves anything from where it is to wherever it should go: the story of ericbdev.com's original scroller, and a sandbox where you pick the collapse point.",
-    path: "/projects/ericbdev/triangulation",
+    path: TRIANGULATION_PATH,
   });
 
 export default function Component() {

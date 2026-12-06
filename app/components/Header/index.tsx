@@ -2,6 +2,7 @@ import cx from "classnames";
 import type { MouseEvent } from "react";
 import { Link, NavLink, useLocation } from "@remix-run/react";
 
+import { TRIANGULATION_PATH } from "~/config/constants";
 import { SELECTORS_HEADER } from "~/config/domSelectors";
 import { LogoShort } from "~/components/Logo/LogoShort";
 import { focusRing } from "~/config/ui";
@@ -53,7 +54,7 @@ export function Header() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   // The triangulation exercise flies its own logo into this slot.
-  const isLab = pathname === "/projects/ericbdev/triangulation";
+  const isLab = pathname === TRIANGULATION_PATH;
 
   // On the home page the logo link scrolls back to the top, which replays
   // the logo flight in reverse.

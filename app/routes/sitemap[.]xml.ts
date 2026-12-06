@@ -1,5 +1,6 @@
 import type { LoaderFunction } from "@remix-run/node";
 
+import { TRIANGULATION_PATH } from "~/config/constants";
 import { caseStudies } from "~/data/profile";
 import { SITE_URL } from "~/utils/seo";
 
@@ -13,7 +14,7 @@ const routes = [
     priority: "0.7",
     changefreq: "monthly",
   })),
-  { path: "/projects/ericbdev/triangulation", priority: "0.3", changefreq: "yearly" },
+  { path: TRIANGULATION_PATH, priority: "0.3", changefreq: "yearly" },
 ];
 
 export const loader: LoaderFunction = () => {
