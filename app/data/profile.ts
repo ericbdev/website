@@ -178,9 +178,9 @@ export type SiteInfo = {
   location: string;
   links: { linkedin: SiteLink; github: SiteLink; twitter: SiteLink };
   /** The current employer, for the Person node. */
-  worksFor: string;
+  employer: string;
   /** The school, without its year, for the Person node. */
-  alumniOf: string;
+  school: string;
 };
 
 /** A company on About: CV-only extras and markers removed. */

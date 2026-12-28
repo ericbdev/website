@@ -101,8 +101,8 @@ export const personJsonLd = (site: SiteInfo) => ({
     description: site.valueStatement,
     url: SITE_URL,
     address: { "@type": "PostalAddress", addressLocality: site.location },
-    worksFor: { "@type": "Organization", name: site.worksFor },
-    alumniOf: { "@type": "CollegeOrUniversity", name: site.alumniOf },
+    worksFor: { "@type": "Organization", name: site.employer },
+    alumniOf: { "@type": "CollegeOrUniversity", name: site.school },
     sameAs: Object.values(site.links).map(({ href }) => href),
   },
 });

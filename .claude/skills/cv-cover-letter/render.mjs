@@ -46,7 +46,7 @@ const cv = { ...profile, ...app.cv }; // the application may override any CV fie
 // The shared profile also feeds the website, so some entries are marked for
 // one or the other: a link or bullet with `cv: false` is site-only, and a
 // company with `cvCondensed: true` prints as one line under "Earlier roles".
-const forCv = (items = []) => items.filter((i) => typeof i === "string" || i.cv !== false);
+const cvItems = (items = []) => items.filter((i) => typeof i === "string" || i.cv !== false);
 const text = (i) => (typeof i === "string" ? i : i.text);
 // The same sentence the case-study page prints (decisionText in app/data/profile.ts).
 const decisionText = ({ choice, over, because }) => `Chose ${choice} over ${over}, because ${because}.`;
@@ -60,13 +60,13 @@ const earlierBlock =
   (condensed.length
     ? {
         period: `${Math.min(...condensed.flatMap((c) => years(c.period)))} – ${Math.max(...condensed.flatMap((c) => years(c.period)))}`,
-        items: condensed.map((c) => `**${c.company}**, ${c.period}: ${c.roles.flatMap((r) => forCv(r.bullets).map(text)).join(" ")}`),
+        items: condensed.map((c) => `**${c.company}**, ${c.period}: ${c.roles.flatMap((r) => cvItems(r.bullets).map(text)).join(" ")}`),
       }
     : null);
 // The summary is the About page's intro, so the CV says what the site says:
 // value statement, approach, then the `about` paragraphs not marked `cv: false`.
 const summary =
-  app.summary ?? cv.summary ?? [cv.valueStatement, cv.approach, ...forCv(cv.about).map(text)].filter(Boolean).join(" ");
+  app.summary ?? cv.summary ?? [cv.valueStatement, cv.approach, ...cvItems(cv.about).map(text)].filter(Boolean).join(" ");
 const fill = (s) => s.replaceAll("{company}", app.company ?? "").replaceAll("{role}", app.role ?? "");
 
 // --- helpers ---------------------------------------------------------------
@@ -92,7 +92,7 @@ const head = (title, extraCss = "") => `<!doctype html><html lang="en"><head><me
 
 function masthead({ withProfiles }) {
   const line1 = [esc(cv.location), contact.phone && esc(contact.phone), contact.email && `<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>`].filter(Boolean);
-  const cvLinks = forCv(cv.links);
+  const cvLinks = cvItems(cv.links);
   const links = withProfiles ? cvLinks : cvLinks.slice(0, 1);
   const line2 = links.map(link);
   const lines = withProfiles
@@ -109,7 +109,7 @@ function resumeHtml() {
     .map(
       (c) => `<div class="company"><h3>${esc(c.company)}</h3><span class="when">${esc(c.period)}</span></div>${c.note ? `<p class="company-note">${esc(c.note)}</p>` : ""}
 <div class="roles">${c.roles
-        .map((r) => `<div class="role"><div class="role-head"><strong>${esc(r.title)}</strong><span class="when">${esc(r.period)}</span></div>${dash(forCv(r.bullets).map(text))}</div>`)
+        .map((r) => `<div class="role"><div class="role-head"><strong>${esc(r.title)}</strong><span class="when">${esc(r.period)}</span></div>${dash(cvItems(r.bullets).map(text))}</div>`)
         .join("")}</div>`,
     )
     .join("");
@@ -120,7 +120,7 @@ function resumeHtml() {
   // under Experience). An application can pick its own by slug, in order.
   const projects = (app.cvProjects
     ? app.cvProjects.map((slug) => cv.projects.find((p) => p.slug === slug) ?? fail(`no project "${slug}"`))
-    : forCv(cv.projects ?? [])
+    : cvItems(cv.projects ?? [])
   )
     .map((p) => {
       const name = p.href ? `<a href="${esc(p.href)}">${esc(p.name)}</a>` : esc(p.name);
