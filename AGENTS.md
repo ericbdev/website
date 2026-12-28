@@ -30,7 +30,7 @@ here anything the repo already says (stack, scripts, paths, types).
   each, as named exports; shared components in `app/components/`;
   `app/utils/` is for plain functions only. A small hook that is private to
   one component (not exported) can stay in that component's file.
-- Naming: Complete prepositional names like `HandlerForRequest` are allowed; avoid orphaned `Of`/`For` stubs and generic-noun forms (`thingOf`, `handlerFor`, `forRequest`). See `.claude/skills/naming-hygiene/SKILL.md`.
+- Naming: give names built on `Of`/`For` both sides (`HandlerForRequest`); member functions like `registry.ownerOf(id)` are exempt. When naming or renaming an identifier, or before finalizing a code diff, follow `.claude/skills/naming-hygiene/SKILL.md`.
 - **`DESIGN.md` is the design system.** Follow it, and tick its tracker as
   items land.
 - **The triangulation page is deliberate.** It keeps the original
