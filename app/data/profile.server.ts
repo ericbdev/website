@@ -115,8 +115,8 @@ export const site: SiteInfo = {
     github: findLink("github.com"),
     twitter: findLink("twitter.com"),
   },
-  worksFor: data.experience[0].company,
-  alumniOf: data.education.where.replace(/,\s*\d{4}$/, ""),
+  employer: data.experience[0].company,
+  school: data.education.where.replace(/,\s*\d{4}$/, ""),
 };
 
 /** The home page. */
